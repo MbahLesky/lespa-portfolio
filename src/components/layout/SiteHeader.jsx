@@ -56,7 +56,7 @@ export function SiteHeader({ revealed = false }) {
             alt="Lespa"
             width={80}
             height={60}
-            priority
+            preload
             className="h-10 w-auto"
           />
         </a>
