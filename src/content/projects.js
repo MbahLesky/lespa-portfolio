@@ -92,9 +92,9 @@ export const projects = [
     // lifted slightly for AA on #0E1110.
     accentVar: "--project-pikamgo",
     image: "/pikamgo_images/pikngo-01-cover.webp",
-    imageAlt: "The PiknGo logo beside three angled phones showing the delivery app.",
+    imageAlt: "The PikamGo logo beside three angled phones showing the delivery app.",
     hoverImage: "/pikamgo_images/pikngo-06-brand-in-use.webp",
-    hoverImageAlt: "The PiknGo mark on t-shirts, a cap, a cup and packaging.",
+    hoverImageAlt: "The PikamGo mark on t-shirts, a cap, a cup and packaging.",
     backdrop: "/pikamgo_images/pikngo-06-brand-in-use.webp",
   },
   {
