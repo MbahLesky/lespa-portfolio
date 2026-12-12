@@ -1,5 +1,5 @@
 /**
- * Selected Work — 6 projects, copy verbatim from
+ * Selected Work — 8 projects, copy verbatim from
  * /docs/lespa-restructure-copy.md §3.
  *
  * `accentVar` names the CSS variable holding that project's own primary brand
@@ -23,18 +23,18 @@
 export const projects = [
   {
     slug: "monilog",
-    name: "Monilog",
+    name: "Moniilog",
     tags: ["Brand", "Product Design", "Mobile App", "Web App"],
     subtext:
       "A personal finance app for people without reliable internet or a bank account. Works offline, no sign-up required. I designed and built it myself, brand to code.",
     // Monilog mint — docs/monilog-case-study-final.md: "Mint #2DD4BF carries movement".
     accentVar: "--project-monilog",
-    liveUrl: "https://monilog.vercel.app",
-    image: "/monilog_images/phone_mockup.webp",
-    imageAlt: "Monilog's mobile app screens beside its brand mark.",
-    hoverImage: "/monilog_images/monilog-logo-green.webp",
-    hoverImageAlt: "Monilog's mark sketched by hand.",
-    backdrop: "/monilog_images/monilog_sketch.webp",
+    liveUrl: "https://moniilog.com",
+    image: "/moniilog_images/moniilog-01-cover.webp",
+    imageAlt: "Moniilog on a laptop and two phones, with the brand mark on dark teal.",
+    hoverImage: "/moniilog_images/moniilog-04-mobile-light.webp",
+    hoverImageAlt: "Three Moniilog Android screens on a light background.",
+    backdrop: "/moniilog_images/moniilog-04-mobile-light.webp",
   },
   {
     slug: "diwa",
@@ -45,11 +45,11 @@ export const projects = [
     // Diwa blue — sampled from the delivered mark, lifted to clear AA on #0E1110.
     accentVar: "--project-diwa",
     liveUrl: "https://diwa-air.com",
-    image: "/diwa_images/diwa_logo_on_dress.webp",
-    imageAlt: "The Diwa mark applied to a garment.",
-    hoverImage: "/diwa_images/diwa_fullmark_on_white.webp",
-    hoverImageAlt: "Diwa's annotated concept sheet.",
-    backdrop: "/diwa_images/diwa_concepts.webp",
+    image: "/diwa_images/diwa-06-brand-in-use.webp",
+    imageAlt: "The Diwa mark on a delivery van, uniforms, a tote bag and a cooler.",
+    hoverImage: "/diwa_images/diwa-02-before-after.webp",
+    hoverImageAlt: "Three old Diwa logos beside the single new mark.",
+    backdrop: "/diwa_images/diwa-02-before-after.webp",
   },
   {
     slug: "ronixe",
@@ -62,11 +62,11 @@ export const projects = [
     // doc, so this is a warm neutral standing in until the real value arrives.
     accentVar: "--project-ronixe",
     liveUrl: "https://ronixe.com",
-    image: "/ronixe_images/ronixe_wordmark.webp",
-    imageAlt: "The Ronixe wordmark and icon lockup.",
-    hoverImage: "/ronixe_images/ronixe-icon-dark.webp",
-    hoverImageAlt: "The Ronixe icon on its dark theme.",
-    backdrop: "/ronixe_images/ronixe-icon-dark.webp",
+    image: "/ronixe_images/ronixe-01-cover.webp",
+    imageAlt: "The Ronixe wordmark beside a 3D render of its orange R icon.",
+    hoverImage: "/ronixe_images/ronixe-05-stationery-3d.webp",
+    hoverImageAlt: "Ronixe business cards, letterhead and staff badge in 3D.",
+    backdrop: "/ronixe_images/ronixe-05-stationery-3d.webp",
   },
   {
     slug: "qiroke",
@@ -76,11 +76,11 @@ export const projects = [
       "Brand and web design for a tech collective I co-founded, offering five services under one identity.",
     // Qiroke aqua — sampled from the delivered icon.
     accentVar: "--project-qiroke",
-    image: "/qiroke_images/qiroke_brand_design.webp",
-    imageAlt: "The Qiroke icon, a flowing Q.",
-    hoverImage: "/qiroke_images/qiroke_fullmark.webp",
-    hoverImageAlt: "The Qiroke icon, a flowing Q.",
-    backdrop: "/qiroke_images/qiroke_homepage.webp",
+    image: "/qiroke_images/qiroke-06-stationery-digital-light.webp",
+    imageAlt: "Qiroke proposal, business card, badge, web page and social posts on a light background.",
+    hoverImage: "/qiroke_images/qiroke-02-brand-board.webp",
+    hoverImageAlt: "The Qiroke logo, colour palette and typefaces.",
+    backdrop: "/qiroke_images/qiroke-02-brand-board.webp",
   },
   {
     slug: "pikamgo",
@@ -91,11 +91,39 @@ export const projects = [
     // PikamGo International Orange — docs/pikamgo-case-study.md (#FF5900),
     // lifted slightly for AA on #0E1110.
     accentVar: "--project-pikamgo",
-    image: "/pikamgo_images/pikamgo_t-shirt.webp",
-    imageAlt: "PikamGo's delivery tracking screens.",
-    hoverImage: "/pikamgo_images/pikamgo_wordmark_primary.webp",
-    hoverImageAlt: "The PikamGo wordmark on dark.",
-    backdrop: "/pikamgo_images/pikamgo-wordmark-dark.webp",
+    image: "/pikamgo_images/pikngo-01-cover.webp",
+    imageAlt: "The PiknGo logo beside three angled phones showing the delivery app.",
+    hoverImage: "/pikamgo_images/pikngo-06-brand-in-use.webp",
+    hoverImageAlt: "The PiknGo mark on t-shirts, a cap, a cup and packaging.",
+    backdrop: "/pikamgo_images/pikngo-06-brand-in-use.webp",
+  },
+  {
+    slug: "seed",
+    name: "SEED",
+    tags: ["Logo Design", "Brand Identity"],
+    subtext:
+      "Logo for a Bamenda tech start-up that grows digital skills. Two chevrons form an S, with seeds sprouting at the edges.",
+    // SEED Skill Blue — sampled from the delivered mark (#4A92CE).
+    accentVar: "--project-seed",
+    image: "/seed_images/seed-01-cover.webp",
+    imageAlt: "The SEED mark rendered in 3D on dark navy.",
+    hoverImage: "/seed_images/seed-05-brand-in-use.webp",
+    hoverImageAlt: "SEED business cards, a badge and the app icon in 3D.",
+    backdrop: "/seed_images/seed-05-brand-in-use.webp",
+  },
+  {
+    slug: "smiledom",
+    name: "SmileDom",
+    tags: ["UI/UX Design", "Mobile App"],
+    subtext:
+      "A preventive healthcare app in Douala. Consult a doctor, book home visits and stay healthy before illness starts.",
+    // SmileDom lime — from the brand board (#BFD101).
+    accentVar: "--project-smiledom",
+    image: "/smiledom_images/smiledom-01-cover.webp",
+    imageAlt: "The SmileDom logo beside three angled phones showing the app.",
+    hoverImage: "/smiledom_images/smiledom-03-patient-journey.webp",
+    hoverImageAlt: "SmileDom screens from sign-in to a doctor chat.",
+    backdrop: "/smiledom_images/smiledom-03-patient-journey.webp",
   },
   {
     slug: "yisi",

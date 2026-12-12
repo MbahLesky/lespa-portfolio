@@ -99,6 +99,8 @@
   --project-qiroke: #60c4bc;
   --project-pikamgo: #ff6a1f;
   --project-yisi: #f9931f;
+  --project-seed: #4a92ce;
+  --project-smiledom: #bfd101;
 
   /**
    * Translucent shades. Tailwind's slash-opacity syntax cannot be applied to a
