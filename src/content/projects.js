@@ -91,11 +91,11 @@ export const projects = [
     // PikamGo International Orange — docs/pikamgo-case-study.md (#FF5900),
     // lifted slightly for AA on #0E1110.
     accentVar: "--project-pikamgo",
-    image: "/pikamgo_images/pikngo-01-cover.webp",
+    image: "/pikamgo_images/pikamgo-01-cover.webp",
     imageAlt: "The PikamGo logo beside three angled phones showing the delivery app.",
-    hoverImage: "/pikamgo_images/pikngo-06-brand-in-use.webp",
+    hoverImage: "/pikamgo_images/pikamgo-06-brand-in-use.webp",
     hoverImageAlt: "The PikamGo mark on t-shirts, a cap, a cup and packaging.",
-    backdrop: "/pikamgo_images/pikngo-06-brand-in-use.webp",
+    backdrop: "/pikamgo_images/pikamgo-06-brand-in-use.webp",
   },
   {
     slug: "seed",
