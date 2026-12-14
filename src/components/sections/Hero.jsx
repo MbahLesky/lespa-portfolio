@@ -66,6 +66,12 @@ export function Hero({ onIntroComplete, content }) {
         transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] },
       };
 
+  // The hero photo is the page's largest paint, so it slides in without
+  // starting invisible: hiding it until hydration pushed LCP past 4 s.
+  const fadeUpNoFade = reducedMotion
+    ? {}
+    : { initial: { y: 20 }, animate: { y: 0 } };
+
   return (
     <section
       id="hero"
@@ -132,7 +138,7 @@ export function Hero({ onIntroComplete, content }) {
 
           {/* Right Column: Main Image (Mbah Lesky) & Founder Badge */}
           <motion.div
-            {...fadeUp}
+            {...fadeUpNoFade}
             transition={{ duration: 0.7, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
             className="relative flex flex-col items-center lg:items-end"
           >
@@ -143,7 +149,8 @@ export function Hero({ onIntroComplete, content }) {
                   src={heroImageSrc}
                   alt={heroImageAlt}
                   fill
-                  priority
+                  preload
+                  fetchPriority="high"
                   sizes="(min-width: 1024px) 420px, 100vw"
                   className="object-cover object-top transition-transform duration-500 hover:scale-[1.02]"
                 />

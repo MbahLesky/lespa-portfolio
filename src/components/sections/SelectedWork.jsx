@@ -93,13 +93,6 @@ export function SelectedWork({ projects: initialProjects }) {
                   <div className="grid h-full items-center md:grid-cols-12">
                     <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#070b09] p-3 md:col-span-7 md:h-full">
                       <div className="relative h-full w-full overflow-hidden rounded-lg">
-                        <Image
-                          src={project.image}
-                          alt={project.imageAlt || project.name}
-                          fill
-                          sizes="(min-width: 1024px) 700px, 100vw"
-                          className="object-cover transition-transform duration-500 group-hover:scale-105"
-                        />
                         {imageSrc && (
                           <Image
                             src={imageSrc}
@@ -107,7 +100,7 @@ export function SelectedWork({ projects: initialProjects }) {
                             fill
                             placeholder={lqip ? "blur" : "empty"}
                             blurDataURL={lqip || undefined}
-                            sizes="(min-width: 1024px) 700px, 100vw"
+                            sizes="(min-width: 1024px) 700px, (min-width: 768px) 58vw, 100vw"
                             className="object-cover transition-transform duration-500 group-hover:scale-105"
                           />
                         )}
@@ -157,13 +150,6 @@ export function SelectedWork({ projects: initialProjects }) {
                   <div className="flex h-full flex-col">
                     <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#070b09] p-3">
                       <div className="relative h-full w-full overflow-hidden rounded-lg">
-                        <Image
-                          src={project.image}
-                          alt={project.imageAlt || project.name}
-                          fill
-                          sizes="(min-width: 1024px) 600px, 100vw"
-                          className="object-cover transition-transform duration-500 group-hover:scale-105"
-                        />
                         {imageSrc && (
                           <Image
                             src={imageSrc}
@@ -171,7 +157,7 @@ export function SelectedWork({ projects: initialProjects }) {
                             fill
                             placeholder={lqip ? "blur" : "empty"}
                             blurDataURL={lqip || undefined}
-                            sizes="(min-width: 1024px) 600px, 100vw"
+                            sizes="(min-width: 1024px) 600px, (min-width: 640px) 50vw, 100vw"
                             className="object-cover transition-transform duration-500 group-hover:scale-105"
                           />
                         )}
