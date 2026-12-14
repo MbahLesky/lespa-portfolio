@@ -45,7 +45,7 @@ Live at   ronixe.com
 Ronixe is a software development company in Bamenda, Cameroon — web, mobile, e-commerce, UI/UX, API integration, ongoing support. Their own positioning is "we build applications from conception to launch." The mark needed to say technical and forward-moving without leaning on the two clichés every dev agency reaches for: a literal `</>` code bracket, or a generic rocket.
 
 ### 04 — Before (annotated)
-*No prior identity existed — this was greenfield, not a redesign.* Skip the annotated-before block; state this directly.
+This was a redesign. Ronixe's previous logo was a plain white "Ronixe" wordmark with no standalone icon. Show it here, annotated: no icon for favicons or app icons, and nothing in the mark that said software or momentum.
 
 ### 05 — What I Did
 Designed the full identity system: wordmark, standalone icon (usable alone as a favicon/app icon), and a combined lockup — each built for both light and dark surfaces, since the product itself ships dark-themed.
@@ -73,7 +73,7 @@ The icon had to hold up at favicon size and as a full lockup on a marketing site
 Live in production at [ronixe.com](https://ronixe.com) — the mark appears in the site header, favicon, and social meta images, running on the dark theme it was built for.
 
 ### 10 — Before ↔ After slider
-*Skip — no before-state exists (see block 04).*
+Use `ronixe-02-before-after`: the old white wordmark beside the new mark.
 
 ### 11 — Outcomes
 Unlike brand work that ends at a guidelines PDF, this one is verifiable: the mark is live, in production, on a real client's real site — not a mockup. That's the proof point for this page.

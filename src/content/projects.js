@@ -54,9 +54,9 @@ export const projects = [
   {
     slug: "ronixe",
     name: "Ronixe",
-    tags: ["Logo Design"],
+    tags: ["Logo Redesign"],
     subtext:
-      "Logo Design for a software development company. A wordmark and icon built around momentum, live on their site today.",
+      "Logo redesign for a software development company. A new wordmark and icon built around momentum, live on their site today.",
     // TODO: asset needed — assets doc §3, "per-project primary brand color (hex
     // value)". Ronixe's mark is monochrome and no brand hex is recorded in any
     // doc, so this is a warm neutral standing in until the real value arrives.
@@ -102,7 +102,7 @@ export const projects = [
     name: "SEED",
     tags: ["Logo Design", "Brand Identity"],
     subtext:
-      "Logo for a Bamenda tech start-up that grows digital skills. Two chevrons form an S, with seeds sprouting at the edges.",
+      "Logo redesign for a Bamenda tech start-up that grows digital skills. Two chevrons form an S, with seeds sprouting at the edges.",
     // SEED Skill Blue — sampled from the delivered mark (#4A92CE).
     accentVar: "--project-seed",
     image: "/seed_images/seed-01-cover.webp",

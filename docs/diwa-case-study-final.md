@@ -4,6 +4,8 @@ Tier: Full case study · Homepage: Featured slot
 
 ---
 
+> **Update (Dec 2026):** Lespa confirmed the before/after can be shown. Diwa's previous logos may appear next to the new mark (as in `diwa-02-before-after`). The rules below about hiding the earlier marks no longer apply. Still don't quote the creative brief itself.
+
 ## GROUND RULES APPLIED
 
 **Removed:** the audit block, the before/after slider, all images of previous logo directions, everything sourced from the creative brief.
