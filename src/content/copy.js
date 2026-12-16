@@ -337,7 +337,9 @@ export const socials = [
   { label: "GitHub", href: "https://github.com/MbahLesky", username: "MbahLesky" },
   { label: "Facebook", href: "https://www.facebook.com/iamlespa", username: "iamlespa" },
   { label: "X", href: "https://x.com/iamlespa", username: "iamlespa" },
+  { label: "Instagram", href: "https://www.instagram.com/iamlespa", username: "iamlespa" },
   { label: "TikTok", href: "https://www.tiktok.com/@iamlespa", username: "iamlespa" },
   { label: "Behance", href: "https://www.behance.net/iamlespa", username: "iamlespa" },
   { label: "Dribbble", href: "https://dribbble.com/iamlespa", username: "iamlespa" },
+  { label: "Pinterest", href: "https://www.pinterest.com/IamLespa/", username: "IamLespa" },
 ];

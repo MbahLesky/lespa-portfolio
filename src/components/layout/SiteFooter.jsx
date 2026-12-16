@@ -2,7 +2,7 @@
 
 import { useId, useState } from "react";
 import Image from "next/image";
-import { ChevronUp, Dribbble, Facebook, Github, Linkedin } from "lucide-react";
+import { ChevronUp, Dribbble, Facebook, Github, Instagram, Linkedin } from "lucide-react";
 
 import { footer, socials } from "@/content/copy";
 
@@ -25,6 +25,7 @@ const ICONS = {
   GitHub: Github,
   Facebook: Facebook,
   Dribbble: Dribbble,
+  Instagram: Instagram,
 };
 
 export function SiteFooter() {
@@ -92,10 +93,10 @@ export function SiteFooter() {
 }
 
 /**
- * TODO: asset needed — assets doc §8, "Social icon set (7)". lucide-react covers
- * LinkedIn, GitHub, Facebook and Dribbble; it has no X, TikTok or Behance mark,
- * so those three show an initial in the same tile rather than a stand-in logo.
- * Swap all seven for the real icon set when it lands.
+ * TODO: asset needed — assets doc §8, "Social icon set". lucide-react covers
+ * LinkedIn, GitHub, Facebook, Instagram and Dribbble; it has no X, TikTok,
+ * Behance or Pinterest mark, so those show an initial in the same tile rather
+ * than a stand-in logo. Swap them all for the real icon set when it lands.
  */
 function SocialLink({ social }) {
   const Icon = ICONS[social.label];
