@@ -172,8 +172,23 @@ export function buildJsonLd() {
     })),
   };
 
+  // Lexa for Lespa: the AI assistant that answers questions about Lespa's work.
+  const assistant = {
+    "@type": "WebApplication",
+    "@id": "https://ai.iamlespa.com/#lexa",
+    name: "Lexa for Lespa",
+    alternateName: ["Lexa", "Lexa AI", "Lespa AI assistant"],
+    url: "https://ai.iamlespa.com/",
+    description: `AI assistant that answers questions about ${personName} (${siteName}): projects, services, experience and how to hire.`,
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Web",
+    inLanguage: ["en", "fr"],
+    creator: { "@id": `${siteUrl}/#person` },
+    publisher: { "@id": `${siteUrl}/#person` },
+  };
+
   return {
     "@context": "https://schema.org",
-    "@graph": [person, organization, website, profilePage, breadcrumbs, work],
+    "@graph": [person, organization, website, profilePage, breadcrumbs, work, assistant],
   };
 }

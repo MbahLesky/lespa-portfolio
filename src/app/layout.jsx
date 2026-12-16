@@ -1,4 +1,5 @@
 import localFont from "next/font/local";
+import Script from "next/script";
 import { Analytics } from "@vercel/analytics/react";
 
 import { SiteFooter } from "@/components/layout/SiteFooter";
@@ -65,6 +66,10 @@ export const metadata = {
     "creative technologist",
     "digital creative studio",
     "Lesky Mbah",
+    "Lexa",
+    "Lexa AI",
+    "Lexa for Lespa",
+    "Lespa AI assistant",
   ],
   category: "Design & Development",
   alternates: {
@@ -154,6 +159,8 @@ export default function RootLayout({ children }) {
         {children}
         <SiteFooter />
         <Analytics />
+        {/* Lexa for Lespa: the AI assistant chat bubble, served from ai.iamlespa.com. */}
+        <Script src="https://ai.iamlespa.com/widget.js" data-api="https://ai.iamlespa.com" strategy="lazyOnload" />
       </body>
     </html>
   );
