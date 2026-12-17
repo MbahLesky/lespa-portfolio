@@ -7,7 +7,7 @@
 
 ```
 Ronixe
-[Brand Identity]
+[Logo Redesign]
 
 A mark for a software company that had to say
 "launch" without using a rocket or a bracket.
@@ -34,7 +34,7 @@ Image: `ronixe_full_dark` lockup, centered on white/neutral background.
 
 ### 02 — Meta bar (sticky under nav)
 ```
-Role      Brand Identity Design
+Role      Logo Redesign
 Scope     Wordmark, standalone icon, full lockup — light & dark variants
 Tools     Adobe Illustrator
 Year      2026

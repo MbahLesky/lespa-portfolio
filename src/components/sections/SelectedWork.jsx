@@ -2,11 +2,13 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { projects as fallbackProjects } from "@/content/projects";
 import { urlForImage } from "@/sanity/image";
+import { getCaseStudy } from "@/content/caseStudies";
 
 export function SelectedWork({ projects: initialProjects }) {
   const reducedMotion = useReducedMotion();
@@ -68,6 +70,8 @@ export function SelectedWork({ projects: initialProjects }) {
             const imageSrc = getImageSrc(project);
             const imageAlt = getImageAlt(project);
             const lqip = project.coverImage?.asset?.metadata?.lqip;
+            const hasCaseStudy = Boolean(getCaseStudy(project.slug));
+            const caseStudyHref = `/work/${project.slug}`;
 
             return (
               <motion.div
@@ -92,7 +96,12 @@ export function SelectedWork({ projects: initialProjects }) {
                   /* Featured Wide Card: 2-column internal layout on medium+ screens */
                   <div className="grid h-full items-center md:grid-cols-12">
                     <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#070b09] p-3 md:col-span-7 md:h-full">
-                      <div className="relative h-full w-full overflow-hidden rounded-lg">
+                      <Link
+                        href={hasCaseStudy ? caseStudyHref : "#work"}
+                        tabIndex={-1}
+                        aria-hidden="true"
+                        className="relative block h-full w-full overflow-hidden rounded-lg"
+                      >
                         {imageSrc && (
                           <Image
                             src={imageSrc}
@@ -104,7 +113,7 @@ export function SelectedWork({ projects: initialProjects }) {
                             className="object-cover transition-transform duration-500 group-hover:scale-105"
                           />
                         )}
-                      </div>
+                      </Link>
                     </div>
 
                     <div className="flex flex-col justify-between p-6 sm:p-8 md:col-span-5">
@@ -129,9 +138,19 @@ export function SelectedWork({ projects: initialProjects }) {
                         </p>
                       </div>
 
-                      {/* Live Link */}
-                      {project.liveUrl ? (
-                        <div className="mt-6 pt-4 border-t border-white/5">
+                      {/* Case study + live links */}
+                      {hasCaseStudy || project.liveUrl ? (
+                        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 pt-4 border-t border-white/5">
+                          {hasCaseStudy ? (
+                            <Link
+                              href={caseStudyHref}
+                              className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#00ff88] hover:underline"
+                            >
+                              <span>View case study</span>
+                              <ArrowRight className="h-3.5 w-3.5" />
+                            </Link>
+                          ) : null}
+                          {project.liveUrl ? (
                           <a
                             href={project.liveUrl}
                             target="_blank"
@@ -141,6 +160,7 @@ export function SelectedWork({ projects: initialProjects }) {
                             <span>Live Project</span>
                             <ArrowUpRight className="h-3.5 w-3.5" />
                           </a>
+                          ) : null}
                         </div>
                       ) : null}
                     </div>
@@ -149,7 +169,12 @@ export function SelectedWork({ projects: initialProjects }) {
                   /* Standard Card: Stacked layout */
                   <div className="flex h-full flex-col">
                     <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#070b09] p-3">
-                      <div className="relative h-full w-full overflow-hidden rounded-lg">
+                      <Link
+                        href={hasCaseStudy ? caseStudyHref : "#work"}
+                        tabIndex={-1}
+                        aria-hidden="true"
+                        className="relative block h-full w-full overflow-hidden rounded-lg"
+                      >
                         {imageSrc && (
                           <Image
                             src={imageSrc}
@@ -161,7 +186,7 @@ export function SelectedWork({ projects: initialProjects }) {
                             className="object-cover transition-transform duration-500 group-hover:scale-105"
                           />
                         )}
-                      </div>
+                      </Link>
                     </div>
 
                     <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
@@ -186,9 +211,19 @@ export function SelectedWork({ projects: initialProjects }) {
                         </p>
                       </div>
 
-                      {/* Live Link */}
-                      {project.liveUrl ? (
-                        <div className="mt-4 pt-4 border-t border-white/5">
+                      {/* Case study + live links */}
+                      {hasCaseStudy || project.liveUrl ? (
+                        <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3 pt-4 border-t border-white/5">
+                          {hasCaseStudy ? (
+                            <Link
+                              href={caseStudyHref}
+                              className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#00ff88] hover:underline"
+                            >
+                              <span>View case study</span>
+                              <ArrowRight className="h-3.5 w-3.5" />
+                            </Link>
+                          ) : null}
+                          {project.liveUrl ? (
                           <a
                             href={project.liveUrl}
                             target="_blank"
@@ -198,6 +233,7 @@ export function SelectedWork({ projects: initialProjects }) {
                             <span>Live Project</span>
                             <ArrowUpRight className="h-3.5 w-3.5" />
                           </a>
+                          ) : null}
                         </div>
                       ) : null}
                     </div>
@@ -206,6 +242,23 @@ export function SelectedWork({ projects: initialProjects }) {
               </motion.div>
             );
           })}
+        </div>
+
+        <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3">
+          <Link
+            href="/work"
+            className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#00ff88] hover:underline"
+          >
+            <span>All case studies</span>
+            <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+          <Link
+            href="/work#downloads"
+            className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-content-secondary hover:text-[#00ff88] hover:underline"
+          >
+            <span>Download high-quality images</span>
+            <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
         </div>
       </div>
     </section>
