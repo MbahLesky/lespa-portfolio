@@ -35,6 +35,14 @@ const config: Config = {
         border: "var(--border)",
         "border-strong": "var(--border-strong)",
         warm: "var(--accent-warm)",
+        bone: {
+          DEFAULT: "var(--bone)",
+          text: "var(--bone-text)",
+          muted: "var(--bone-muted)",
+        },
+        forest: "var(--forest)",
+        indigo: "var(--indigo)",
+        raised: "var(--raised)",
         content: {
           DEFAULT: "var(--text-primary)",
           secondary: "var(--text-secondary)",

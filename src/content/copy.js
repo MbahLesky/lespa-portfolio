@@ -343,3 +343,146 @@ export const socials = [
   { label: "Dribbble", href: "https://dribbble.com/iamlespa", username: "iamlespa" },
   { label: "Pinterest", href: "https://www.pinterest.com/IamLespa/", username: "IamLespa" },
 ];
+
+/**
+ * 2026 "Calm signal" refresh — copy for the redesigned sections.
+ *
+ * These lines come from the approved brand refresh proposal. Where a section
+ * reuses copy from above (process steps, the chat, the bio, the role split, the
+ * boundaries), it reads it from there, so the locked copy stays the source.
+ */
+export const links = {
+  whatsapp: "https://wa.me/237679682626",
+  email: "mailto:mbahlesky2@gmail.com",
+};
+
+export const heroRefresh = {
+  eyebrow: "Graphic designer + software engineer · Bamenda, Cameroon",
+  headline: "Brands and products that feel like you. Designed and built by one person.",
+  subtext:
+    "I'm Lespa. I design your identity, then build the website or app it lives in, so nothing gets lost between the designer and the developer.",
+  ctas: {
+    primary: { label: "Start a project", href: "#contact" },
+    secondary: { label: "Chat on WhatsApp", href: links.whatsapp },
+  },
+  availability: "Taking new projects. I reply within a day.",
+  badge: { name: "Mbah Lesky", role: "Designer and developer" },
+};
+
+/** The proof strip under the hero. `brands` is filled from the project list. */
+export const proof = [
+  { value: "Since 2019", label: "building for the web" },
+  { value: "{count} brands", label: "in the portfolio" },
+  { value: "Design + code", label: "one person, start to finish" },
+  { value: "By hand", label: "no templates, no AI logos" },
+];
+
+export const introRefresh = {
+  eyebrow: "01 · Intro",
+  heading: "Design and code, as one job.",
+};
+
+export const servicesRefresh = {
+  eyebrow: "03 · Services",
+  heading: "What I do",
+  aside: "Each service can stand alone, or I can take your project from the first logo sketch to the app in the store.",
+  cards: [
+    {
+      tag: "Branding",
+      label: "Graphic design",
+      body: "Logos, visuals and full brand systems for individuals and businesses. Not just a logo on its own, but everything that has to work together around it.",
+      points: ["Logo and identity", "Colours, type and guidelines", "Social and print assets"],
+    },
+    {
+      tag: "Engineering",
+      label: "Web development",
+      body: "Websites for individuals and businesses, from one-page sites to full platform web apps, all built by hand. No templates, no page builders.",
+      points: ["Next.js and React", "Landing pages to web apps", "Fast, findable, maintainable"],
+    },
+    {
+      tag: "Mobile",
+      label: "Mobile development",
+      body: "Custom Android and iOS apps for productivity or business use, designed and built from the same brand system.",
+      points: ["Flutter for Android and iOS", "UI/UX from wireframe to build", "Supabase or Firebase backends"],
+    },
+  ],
+  lexa: {
+    heading: "Not sure which you need?",
+    body: "Lexa can explain the packages, prices and timelines in a minute.",
+    cta: "Ask Lexa",
+  },
+};
+
+export const workRefresh = {
+  eyebrow: "02 · Work",
+  heading: "Selected work",
+  body: "Brands, websites and apps, designed and built for businesses in Cameroon and beyond.",
+  featuredLabel: "Featured case study",
+};
+
+export const processRefresh = {
+  eyebrow: "04 · Process",
+  heading: "Five steps, no shortcuts",
+  aside: "Pick a step to read it. Each one gets its own time, because that is how it comes out right.",
+};
+
+export const aboutRefresh = {
+  eyebrow: "05 · About",
+  heading: "I'm Mbah Lesky. You can call me Lespa.",
+  body: "A graphic designer and software engineer based in Bamenda, Cameroon. I taught myself all of it. No mentor, no bootcamp, just building things, breaking them and building again, until design and development stopped feeling like two jobs and became one.",
+  stats: [
+    { value: "2019", label: "first websites" },
+    { value: "{count} brands", label: "in the portfolio" },
+    { value: "Teacher", label: "web dev and design" },
+  ],
+  timelineHeading: "How I got here",
+  timeline: [
+    { year: "2019", title: "Building websites", body: "They worked, but I didn't like how they looked, mine or most other people's." },
+    { year: "2021", title: "Graphic design", body: "Chasing better colours, fonts and structure. But the feel was still missing." },
+    { year: "2022", title: "UI/UX", body: "A nice interface isn't the same as an easy one, so I learned to make it both." },
+    { year: "Late 2022", title: "Flutter and mobile", body: "The same brands, now on Android and iOS. Design and code became one job." },
+  ],
+  roleLabels: ["By day", "By night"],
+  roleHeadings: ["A part designer", "A part coder"],
+  dontDoTitles: ["AI doesn't think for me", "No templates", "No rushing"],
+  toolsLine: "Figma · Illustrator · Photoshop · InDesign · Affinity · Canva · HTML, CSS, JavaScript · React · Next.js · Tailwind CSS · Flutter · Firebase · Supabase",
+};
+
+export const lexaRefresh = {
+  eyebrow: "Meet Lexa",
+  heading: "Questions at midnight? Lexa answers for me.",
+  body: "Ask about services, prices, timelines or how we'd work together. Lexa knows my work and passes you to me when you're ready, here or on WhatsApp.",
+  cta: "Ask Lexa",
+  sample: {
+    question: "What do you need to start a brand identity?",
+    answer: "Your business name, what you do and who it's for. Lespa then sends a proposal before any design starts. Want me to connect you?",
+    chips: ["Yes, connect me", "See the process"],
+  },
+};
+
+export const contactRefresh = {
+  eyebrow: "06 · Contact",
+  heading: "Let's build something that lasts.",
+  body: "Have something to design or build? Tell me about it. I read every message myself.",
+  availability: {
+    title: "Taking new projects",
+    detail: "Replies within a day",
+  },
+  location: "Mile III Nkwen, Bamenda, North West, Cameroon",
+  formHeading: "Start a project",
+  needsLabel: "What do you need?",
+  needs: ["Brand identity", "Website", "Mobile app", "UI/UX design", "Not sure yet"],
+  lexa: { label: "Questions first?", value: "Ask Lexa, any time" },
+};
+
+export const footerRefresh = {
+  tagline: "Brands and products that feel like you, designed and built by hand in Bamenda.",
+  site: [
+    { label: "Work", href: "/#work" },
+    { label: "Services", href: "/#what-i-do" },
+    { label: "Process", href: "/#process" },
+    { label: "About", href: "/#about" },
+    { label: "Contact", href: "/#contact" },
+  ],
+  credit: "Designed and built by hand",
+};

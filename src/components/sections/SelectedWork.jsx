@@ -3,16 +3,18 @@
 import { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, Download } from "lucide-react";
 
-import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { CornerFrame } from "@/components/brand/CornerFrame";
+import { Eyebrow } from "@/components/brand/Eyebrow";
+import { workRefresh } from "@/content/copy";
 import { projects as fallbackProjects } from "@/content/projects";
 import { CATEGORIES, caseStudies } from "@/content/caseStudies";
 import { urlForImage } from "@/sanity/image";
 
 /**
- * Selected Work — every project, filterable by category.
+ * Selected Work — one featured case study, then every other project, filterable
+ * by category (2026 refresh: the first case study is the flagship).
  *
  * The list and the images come from the case studies (src/content/caseStudies.js),
  * so each card shows that project's best case-study image and links to its page.
@@ -67,9 +69,9 @@ function buildItems(sanityProjects) {
 }
 
 export function SelectedWork({ projects: sanityProjects }) {
-  const reducedMotion = useReducedMotion();
   const [filter, setFilter] = useState("All");
   const items = useMemo(() => buildItems(sanityProjects), [sanityProjects]);
+  const [featured, ...rest] = items;
 
   const counts = useMemo(() => {
     const c = { All: items.length };
@@ -77,83 +79,60 @@ export function SelectedWork({ projects: sanityProjects }) {
     return c;
   }, [items]);
 
-  const visible = filter === "All" ? items : items.filter((i) => i.category === filter);
-
-  const fadeUp = reducedMotion
-    ? {}
-    : {
-        initial: { opacity: 0, y: 24 },
-        whileInView: { opacity: 1, y: 0 },
-        viewport: { once: true, margin: "-60px" },
-        transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] },
-      };
+  const matches = (item) => filter === "All" || item.category === filter;
+  const visible = rest.filter(matches);
+  const showFeatured = featured && matches(featured);
 
   return (
-    <section id="work" className="snap-section relative overflow-hidden py-20 md:py-28">
-      <div className="relative mx-auto w-full max-w-content px-6 md:px-8">
-        <motion.div {...fadeUp} className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <div>
-            <span className="font-mono text-xs uppercase tracking-widest text-accent">
-              {"// 02. SELECTED WORK"}
-            </span>
-            <h2 className="mt-3 font-heading text-3xl font-bold tracking-tight text-content sm:text-4xl lg:text-5xl">
-              Selected Work
-            </h2>
-            <p className="mt-3 max-w-reading text-content-secondary">
-              Brand identities, logo redesigns and the apps I designed and built.
-            </p>
-          </div>
+    <section id="work" className="py-20 md:py-28">
+      <div className="mx-auto w-full max-w-content px-6 md:px-8">
+        <Eyebrow>{workRefresh.eyebrow}</Eyebrow>
+        <h2 className="mt-4 font-heading text-4xl font-semibold tracking-[-0.015em] text-content lg:text-5xl">
+          {workRefresh.heading}
+        </h2>
+        <p className="mt-4 max-w-reading text-content-secondary">{workRefresh.body}</p>
 
-          {/* Category filter */}
-          <div role="tablist" aria-label="Filter projects by category" className="flex flex-wrap gap-2">
-            {["All", ...CATEGORIES].map((cat) => {
-              const active = filter === cat;
-              return (
-                <button
-                  key={cat}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setFilter(cat)}
-                  className={`rounded-full border px-4 py-2 font-mono text-xs uppercase tracking-wider transition-colors duration-fast ${
-                    active
-                      ? "border-accent bg-accent text-action-fg"
-                      : "border-border text-content-secondary hover:border-accent hover:text-accent"
-                  }`}
-                >
-                  {cat}
-                  <span className={`ml-2 ${active ? "opacity-80" : "opacity-60"}`}>{counts[cat]}</span>
-                </button>
-              );
-            })}
-          </div>
-        </motion.div>
+        <div role="tablist" aria-label="Filter projects by category" className="mt-8 flex flex-wrap gap-2">
+          {["All", ...CATEGORIES].map((cat) => {
+            const active = filter === cat;
+            return (
+              <button
+                key={cat}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setFilter(cat)}
+                className={`rounded-full border px-4 py-2 text-sm transition-colors duration-fast ${
+                  active
+                    ? "border-action bg-action text-action-fg"
+                    : "border-border-strong text-content-secondary hover:border-accent hover:text-content"
+                }`}
+              >
+                {cat}
+                <span className={`ml-2 ${active ? "opacity-70" : "opacity-60"}`}>{counts[cat]}</span>
+              </button>
+            );
+          })}
+        </div>
 
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {visible.map((project, idx) => (
-            <ProjectCard
-              key={project.slug}
-              project={project}
-              featured={false}
-              delay={reducedMotion ? 0 : (idx % 3) * 0.06}
-              reducedMotion={reducedMotion}
-            />
+        {showFeatured ? <FeaturedCard project={featured} /> : null}
+
+        <div className="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+          {visible.map((project) => (
+            <ProjectCard key={project.slug} project={project} />
           ))}
         </div>
 
-        <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3">
-          <Link
-            href="/work"
-            className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-accent hover:underline"
-          >
+        <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm">
+          <Link href="/work" className="inline-flex items-center gap-2 font-semibold text-accent hover:underline">
             <span>All case studies</span>
-            <ArrowRight className="h-3.5 w-3.5" />
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
           <Link
             href="/work#downloads"
-            className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-content-secondary hover:text-accent hover:underline"
+            className="inline-flex items-center gap-2 text-content-secondary hover:text-accent hover:underline"
           >
-            <Download className="h-3.5 w-3.5" />
+            <Download className="h-4 w-4" aria-hidden="true" />
             <span>Download high-quality images</span>
           </Link>
         </div>
@@ -162,60 +141,93 @@ export function SelectedWork({ projects: sanityProjects }) {
   );
 }
 
-function ProjectCard({ project, featured, delay, reducedMotion }) {
-  const style = project.accentVar ? { "--project": `var(${project.accentVar})` } : undefined;
-  const motionProps = reducedMotion
-    ? {}
-    : {
-        initial: { opacity: 0, y: 20 },
-        whileInView: { opacity: 1, y: 0 },
-        viewport: { once: true, margin: "-40px" },
-        transition: { duration: 0.45, delay, ease: [0.16, 1, 0.3, 1] },
-      };
+const projectStyle = (project) => (project.accentVar ? { "--project": `var(${project.accentVar})` } : undefined);
 
+/** The flagship: a wide image and the case study beside it. */
+function FeaturedCard({ project }) {
   return (
-    <motion.article
-      {...motionProps}
-      style={style}
-      className={`project-card group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-surface ${
-        featured ? "sm:col-span-2" : ""
-      }`}
+    <article
+      style={projectStyle(project)}
+      className="project-card group relative mt-10 grid items-center gap-8 rounded-xl border border-transparent bg-surface p-4 sm:p-6 lg:grid-cols-12"
     >
-      {/* Image: rounded inset, crossfades to a second image on hover */}
-      <div className="p-3 pb-0">
-        <div
-          className={`relative w-full overflow-hidden rounded-xl bg-background ${
-            featured ? "aspect-[16/10]" : "aspect-[4/3]"
-          }`}
-        >
-          {project.image && (
+      <div className="relative p-3 text-project lg:col-span-7">
+        <CornerFrame size={10} />
+        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg bg-background">
+          {project.image ? (
             <Image
               src={project.image}
               alt={project.imageAlt}
               fill
-              sizes={featured ? "(min-width: 1024px) 760px, (min-width: 640px) 100vw, 100vw" : "(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw"}
+              sizes="(min-width: 1024px) 680px, 100vw"
+              className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+            />
+          ) : null}
+        </div>
+      </div>
+      <div className="flex flex-col gap-4 lg:col-span-5 lg:pr-4">
+        <span className="eyebrow text-project">{workRefresh.featuredLabel}</span>
+        <h3 className="font-heading text-4xl font-semibold leading-tight text-content">
+          {project.href ? (
+            <Link href={project.href} className="after:absolute after:inset-0 after:content-['']">
+              {project.name}
+            </Link>
+          ) : (
+            project.name
+          )}
+        </h3>
+        <p className="leading-relaxed text-content-secondary">{project.subtext}</p>
+        <Tags tags={project.tags} />
+        <div className="flex flex-wrap items-center gap-6 text-sm font-semibold">
+          <span className="inline-flex items-center gap-2 text-project">
+            Read the case study <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </span>
+          {project.liveUrl ? (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="relative z-10 inline-flex items-center gap-1.5 font-normal text-content-secondary hover:text-project"
+            >
+              Live project <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+          ) : null}
+        </div>
+      </div>
+    </article>
+  );
+}
+
+/** Grid card. No box: the image carries a corner frame in the project's colour. */
+function ProjectCard({ project }) {
+  return (
+    <article style={projectStyle(project)} className="group relative flex flex-col gap-4">
+      <div className="relative p-3 text-project">
+        <CornerFrame size={12} />
+        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-md bg-surface">
+          {project.image ? (
+            <Image
+              src={project.image}
+              alt={project.imageAlt}
+              fill
+              sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw"
               className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
             />
-          )}
-          {project.hoverImage && (
+          ) : null}
+          {project.hoverImage ? (
             <Image
               src={project.hoverImage}
               alt=""
               aria-hidden="true"
               fill
-              sizes={featured ? "(min-width: 1024px) 760px, 100vw" : "(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw"}
+              sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw"
               className="object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100"
             />
-          )}
-          <span className="glass-strong absolute left-3 top-3 rounded-full border border-border px-3 py-1 font-mono text-[0.65rem] uppercase tracking-wider text-content">
-            {project.category}
-          </span>
+          ) : null}
         </div>
       </div>
-
-      <div className="flex flex-1 flex-col p-5 sm:p-6">
-        <div className="flex items-start justify-between gap-4">
-          <h3 className="font-heading text-xl font-semibold text-content sm:text-2xl">
+      <div className="flex flex-col gap-2 px-3">
+        <div className="flex items-baseline justify-between gap-4">
+          <h3 className="font-heading text-2xl font-semibold text-content">
             {project.href ? (
               <Link href={project.href} className="after:absolute after:inset-0 after:content-['']">
                 {project.name}
@@ -224,43 +236,34 @@ function ProjectCard({ project, featured, delay, reducedMotion }) {
               project.name
             )}
           </h3>
-          <span
-            aria-hidden="true"
-            className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-border text-content-secondary transition-all duration-300 group-hover:border-project group-hover:bg-project group-hover:text-background"
-          >
-            <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:rotate-45" />
-          </span>
+          <span className="shrink-0 text-sm text-project">{project.category}</span>
         </div>
-
-        <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-content-secondary">
-          {project.subtext}
-        </p>
-
-        <div className="mt-4 flex flex-wrap gap-1.5">
-          {project.tags?.slice(0, 4).map((tag) => (
-            <span
-              key={tag}
-              className="rounded-full bg-project-faint px-2.5 py-1 font-mono text-[0.65rem] uppercase tracking-wider text-project"
-            >
-              {tag}
-            </span>
-          ))}
-        </div>
-
+        <p className="line-clamp-3 text-sm leading-relaxed text-content-secondary">{project.subtext}</p>
         {project.liveUrl ? (
-          <div className="mt-auto pt-5">
-            <a
-              href={project.liveUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="relative z-10 inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-content-secondary hover:text-project"
-            >
-              {project.liveUrl.replace(/^https?:\/\//, "")}
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </a>
-          </div>
+          <a
+            href={project.liveUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="relative z-10 mt-1 inline-flex w-fit items-center gap-1.5 text-sm text-content-secondary hover:text-project"
+          >
+            {project.liveUrl.replace(/^https?:\/\//, "")}
+            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </a>
         ) : null}
       </div>
-    </motion.article>
+    </article>
+  );
+}
+
+function Tags({ tags }) {
+  if (!tags?.length) return null;
+  return (
+    <ul className="flex flex-wrap gap-2">
+      {tags.slice(0, 4).map((tag) => (
+        <li key={tag} className="rounded-full bg-raised px-3 py-1 text-xs text-content-secondary">
+          {tag}
+        </li>
+      ))}
+    </ul>
   );
 }
