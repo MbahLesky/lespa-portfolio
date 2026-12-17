@@ -74,7 +74,7 @@ export default async function CaseStudyPage({ params }) {
           </div>
 
           {cover && (
-            <div className="relative mt-10 aspect-[4/3] w-full overflow-hidden rounded-xl border border-white/5 bg-[#070b09]">
+            <div style={{ aspectRatio: study.aspect || "4 / 3" }} className="relative mt-10 w-full overflow-hidden rounded-xl border border-white/5 bg-[#070b09]">
               <Image
                 src={cover.src}
                 alt={cover.alt}
@@ -135,7 +135,7 @@ export default async function CaseStudyPage({ params }) {
             <section aria-label={`${study.name} images`} className="mt-16 grid gap-6">
               {rest.map((image) => (
                 <figure key={image.src}>
-                  <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-white/5 bg-[#070b09]">
+                  <div style={{ aspectRatio: study.aspect || "4 / 3" }} className="relative w-full overflow-hidden rounded-xl border border-white/5 bg-[#070b09]">
                     <Image
                       src={image.src}
                       alt={image.alt}

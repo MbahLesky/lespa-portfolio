@@ -350,28 +350,58 @@ export const caseStudies = [
     accentVar: "--project-yisi",
     tagline: "A wordmark built entirely from cutlery.",
     summary:
-      "Full brand identity for Yisi Catering Services, from logo to brand system to assets.",
-    tags: ["Brand Identity"],
+      "Full brand identity for Yisi Catering Services, caterers of traditional and modern Cameroonian meals for weddings, corporate events and house parties. Logo, brand guide, mockups, print, social media and the website.",
+    tags: ["Brand Identity", "Logo Design", "Web Design"],
     meta: [
       ["Client", "Yisi Catering Services, Cameroon"],
-      ["Role", "Brand identity designer"],
-      ["Scope", "Logo, brand identity, brand assets"],
+      ["Role", "Brand identity designer and web developer"],
+      ["Scope", "Logo, brand guide, mockups, menu, flyer, social posts, website"],
+      ["Stack", "Next.js, Vercel"],
       ["Year", "2025"],
     ],
+    liveUrl: "https://yisi-catering-services.vercel.app",
+    aspect: "16/10",
     sections: [
       {
-        heading: "What I did",
+        heading: "The mark",
         body: [
           "Yisi needed a name-led mark people remember, without a separate icon. So the name is the icon: the Y becomes a fork, the I a spoon, the S a place-setting curve and the last I another fork, all resting on a plate, with a chef's hat as the dot.",
-          "The identity carries through orange, inverted and dark-surface versions of the wordmark, a hand-drawn food pattern, and touchpoints like the contact card.",
+          "Three versions, one for each background: on cream or white, on Chef Black, and white on Yisi Orange. Nobody recolours the logo themselves.",
+        ],
+      },
+      {
+        heading: "The system",
+        body: [
+          "Warm, bold and appetising: Yisi Orange #F7931E as the main colour, Sunrise for accents, Chef Black for text and Cream for backgrounds, with Pepper and Eru Green in small doses. Three fonts with one job each: Fredoka for headings because it echoes the round letters in the logo, DM Sans for menus and paragraphs, and Kaushan Script only for the tagline, \"Taste Excellence, Served Fresh\".",
+          "A doodle pattern of hats, cups, spoons and leaves ties everything together, with dish tags that mark each meal as traditional, modern or loved by all.",
+        ],
+      },
+      {
+        heading: "Brand in use",
+        body: [
+          "Stationery, staff badges, chef jackets and aprons, takeaway packaging, a roll-up banner and table cards for events, and a delivery van. The team already wore black and orange, so the uniform builds on what they had. Then a printed menu with seven categories, an A5 flyer, social posts and stories, all filled from one menu file so the dishes and prices never disagree.",
+        ],
+      },
+      {
+        heading: "The website",
+        body: [
+          "An animated Next.js site on Vercel: a hero with rotating dishes, the menu with category tabs, events and an enquiry form that opens WhatsApp with the message ready. It runs on the same colours, fonts and menu data as the print work.",
         ],
       },
     ],
     images: [
-      { src: "/yisi_images/yisi_logo_orange.webp", alt: "The Yisi wordmark, drawn from cutlery." },
-      { src: "/yisi_images/yisi_artboard.webp", alt: "The Yisi wordmark drawn out on its artboard." },
+      img("yisi", "yisi-01-cover", "The Yisi brand guide cover: the cutlery wordmark on a doodle pattern."),
+      img("yisi", "yisi-02-logo", "Three versions of the Yisi logo, with clear space and minimum size."),
+      img("yisi", "yisi-03-colour", "The Yisi colour palette, led by Yisi Orange."),
+      img("yisi", "yisi-04-typography", "Yisi typography: Fredoka, DM Sans and Kaushan Script."),
+      img("yisi", "yisi-05-graphic-elements", "The Yisi doodle pattern, buttons, dish tags and dish badge."),
+      img("yisi", "yisi-06-stationery", "Yisi business cards, quotation sheet and staff badge."),
+      img("yisi", "yisi-07-uniform", "Yisi chef jacket, apron and cap, next to the team at an event."),
+      img("yisi", "yisi-08-packaging", "Yisi meal box, juice cup and carry bag."),
+      img("yisi", "yisi-09-event", "A Yisi roll-up banner, buffet labels and a table card."),
+      img("yisi", "yisi-10-van", "The Yisi delivery van."),
     ],
-    download: null,
+    download: download("yisi", 8, 10),
   },
   {
     slug: "lespa",

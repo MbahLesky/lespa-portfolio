@@ -4,6 +4,8 @@ const nextConfig: NextConfig = {
   reactCompiler: true,
 
   images: {
+    // AVIF first: about 20–30% smaller than WebP at the same quality.
+    formats: ["image/avif", "image/webp"],
     remotePatterns: [
       {
         protocol: "https",
