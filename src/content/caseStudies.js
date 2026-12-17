@@ -7,17 +7,16 @@
  * Dec 2026 (Ronixe and SEED are logo redesigns, Diwa's old logos may be shown,
  * Yisi is a 2025 client identity, SmileDom ran 2022–2024).
  *
- * Images live in /public/work/<slug>/ as web-sized WebP (1800px wide). The
- * full-resolution PNG sets (2400×1800) are too heavy for the repo, so each
- * project's set is a zip attached to the GitHub release named in DOWNLOAD_BASE.
+ * Images live in /public/work/<folder>/ as web-sized WebP (1800px wide). The
+ * full-resolution PNG sets (2400×1800) are one zip per project in
+ * /public/downloads/, linked from each page and from /work#downloads.
  * No image here shows an email address, phone number or other personal detail.
  *
  * Slugs match src/content/projects.js and the Sanity `project` slugs, so the
  * Selected Work cards can link to /work/<slug> whichever source they came from.
  */
 
-export const DOWNLOAD_RELEASE_TAG = "portfolio-images-v1";
-export const DOWNLOAD_BASE = `https://github.com/MbahLesky/lespa-portfolio/releases/download/${DOWNLOAD_RELEASE_TAG}`;
+export const DOWNLOAD_BASE = "/downloads";
 
 const img = (slug, file, alt) => ({ src: `/work/${slug}/${file}.webp`, alt });
 const download = (slug, sizeMB, count) => ({
