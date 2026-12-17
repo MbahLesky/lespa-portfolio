@@ -56,7 +56,7 @@ export default async function CaseStudyPage({ params }) {
           >
             {"// Case study"} {String(index).padStart(2, "0")}
           </Link>
-          <h1 className="mt-4 font-heading text-4xl font-semibold tracking-tight text-white sm:text-5xl lg:text-6xl">
+          <h1 className="mt-4 font-heading text-4xl font-semibold tracking-tight text-content sm:text-5xl lg:text-6xl">
             {study.name}
           </h1>
           <p className="mt-4 max-w-reading text-lg text-content-secondary sm:text-xl">
@@ -74,7 +74,7 @@ export default async function CaseStudyPage({ params }) {
           </div>
 
           {cover && (
-            <div style={{ aspectRatio: study.aspect || "4 / 3" }} className="relative mt-10 w-full overflow-hidden rounded-xl border border-white/5 bg-[#070b09]">
+            <div style={{ aspectRatio: study.aspect || "4 / 3" }} className="relative mt-10 w-full overflow-hidden rounded-xl border border-border bg-background">
               <Image
                 src={cover.src}
                 alt={cover.alt}
@@ -90,7 +90,7 @@ export default async function CaseStudyPage({ params }) {
           <div className="mt-12 grid gap-10 md:grid-cols-12">
             <dl className="grid content-start gap-4 md:col-span-4">
               {study.meta.map(([label, value]) => (
-                <div key={label} className="border-b border-white/5 pb-3">
+                <div key={label} className="border-b border-border pb-3">
                   <dt className="font-mono text-[0.7rem] uppercase tracking-widest text-project">
                     {label}
                   </dt>
@@ -117,7 +117,7 @@ export default async function CaseStudyPage({ params }) {
               <p className="text-lg leading-relaxed text-content sm:text-xl">{study.summary}</p>
               {study.sections.map((section) => (
                 <section key={section.heading} className="mt-10">
-                  <h2 className="font-heading text-2xl font-semibold text-white">
+                  <h2 className="font-heading text-2xl font-semibold text-content">
                     {section.heading}
                   </h2>
                   {section.body.map((para, i) => (
@@ -135,7 +135,7 @@ export default async function CaseStudyPage({ params }) {
             <section aria-label={`${study.name} images`} className="mt-16 grid gap-6">
               {rest.map((image) => (
                 <figure key={image.src}>
-                  <div style={{ aspectRatio: study.aspect || "4 / 3" }} className="relative w-full overflow-hidden rounded-xl border border-white/5 bg-[#070b09]">
+                  <div style={{ aspectRatio: study.aspect || "4 / 3" }} className="relative w-full overflow-hidden rounded-xl border border-border bg-background">
                     <Image
                       src={image.src}
                       alt={image.alt}
@@ -155,7 +155,7 @@ export default async function CaseStudyPage({ params }) {
           {study.download && (
             <section className="mt-16 flex flex-col items-start gap-4 rounded-xl border border-project-soft bg-project-faint p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
               <div>
-                <h2 className="font-heading text-xl font-semibold text-white">
+                <h2 className="font-heading text-xl font-semibold text-content">
                   High-quality images
                 </h2>
                 <p className="mt-1 text-sm text-content-secondary">
@@ -169,17 +169,17 @@ export default async function CaseStudyPage({ params }) {
           {/* Next project */}
           <Link
             href={`/work/${next.slug}`}
-            className="group mt-16 flex items-center justify-between border-t border-white/10 pt-8"
+            className="group mt-16 flex items-center justify-between border-t border-border pt-8"
           >
             <span>
               <span className="block font-mono text-xs uppercase tracking-widest text-content-secondary">
                 Next project · {index} of {caseStudies.length}
               </span>
-              <span className="mt-2 block font-heading text-3xl font-semibold text-white/60 transition-colors group-hover:text-white sm:text-4xl">
+              <span className="mt-2 block font-heading text-3xl font-semibold text-content-secondary transition-colors group-hover:text-content sm:text-4xl">
                 {next.name}
               </span>
             </span>
-            <ArrowRight className="h-8 w-8 text-white/60 transition-transform group-hover:translate-x-1 group-hover:text-white" aria-hidden="true" />
+            <ArrowRight className="h-8 w-8 text-content-secondary transition-transform group-hover:translate-x-1 group-hover:text-content" aria-hidden="true" />
           </Link>
         </article>
       </main>

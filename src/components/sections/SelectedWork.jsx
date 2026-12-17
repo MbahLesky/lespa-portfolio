@@ -1,21 +1,83 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Download } from "lucide-react";
+
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { projects as fallbackProjects } from "@/content/projects";
+import { CATEGORIES, caseStudies } from "@/content/caseStudies";
 import { urlForImage } from "@/sanity/image";
-import { getCaseStudy } from "@/content/caseStudies";
 
-export function SelectedWork({ projects: initialProjects }) {
+/**
+ * Selected Work — every project, filterable by category.
+ *
+ * The list and the images come from the case studies (src/content/caseStudies.js),
+ * so each card shows that project's best case-study image and links to its page.
+ * Copy (subtext, tags, live link) still comes from Sanity when a Sanity project
+ * has the same slug, then from the fallback in src/content/projects.js, then from
+ * the case study summary. A Sanity project with no case study is added at the end
+ * with its own cover image.
+ */
+function buildItems(sanityProjects) {
+  const sanity = sanityProjects && sanityProjects.length > 0 ? sanityProjects : [];
+  const bySlug = (list) => Object.fromEntries(list.filter((p) => p.slug).map((p) => [p.slug, p]));
+  const fromSanity = bySlug(sanity);
+  const fromFallback = bySlug(fallbackProjects);
+
+  const items = caseStudies.map((study) => {
+    const copy = fromSanity[study.slug] || fromFallback[study.slug] || {};
+    return {
+      slug: study.slug,
+      name: study.name,
+      category: study.category,
+      accentVar: study.accentVar,
+      tags: copy.tags?.length ? copy.tags : study.tags,
+      subtext: copy.subtext || study.summary,
+      liveUrl: copy.liveUrl || study.liveUrl,
+      image: study.thumb || study.images[0]?.src,
+      imageAlt: study.images[0]?.alt || study.name,
+      hoverImage: study.thumbHover,
+      href: `/work/${study.slug}`,
+      hasDownload: Boolean(study.download),
+    };
+  });
+
+  const known = new Set(items.map((i) => i.slug));
+  for (const proj of sanity) {
+    if (!proj.slug || known.has(proj.slug)) continue;
+    items.push({
+      slug: proj.slug,
+      name: proj.name,
+      category: "Brand Identity",
+      accentVar: proj.accentVar,
+      tags: proj.tags || [],
+      subtext: proj.subtext,
+      liveUrl: proj.liveUrl,
+      image: proj.coverImage
+        ? urlForImage(proj.coverImage)?.width(1200).height(900).fit("crop").url()
+        : proj.image,
+      imageAlt: proj.coverImage?.alt || proj.imageAlt || proj.name,
+      href: proj.liveUrl || null,
+    });
+  }
+  return items;
+}
+
+export function SelectedWork({ projects: sanityProjects }) {
   const reducedMotion = useReducedMotion();
-  const [activeIdx, setActiveIdx] = useState(null);
+  const [filter, setFilter] = useState("All");
+  const items = useMemo(() => buildItems(sanityProjects), [sanityProjects]);
 
-  const items =
-    initialProjects && initialProjects.length > 0 ? initialProjects : fallbackProjects;
+  const counts = useMemo(() => {
+    const c = { All: items.length };
+    for (const cat of CATEGORIES) c[cat] = items.filter((i) => i.category === cat).length;
+    return c;
+  }, [items]);
+
+  const visible = filter === "All" ? items : items.filter((i) => i.category === filter);
 
   const fadeUp = reducedMotion
     ? {}
@@ -26,241 +88,179 @@ export function SelectedWork({ projects: initialProjects }) {
         transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] },
       };
 
-  const getImageSrc = (proj) => {
-    if (proj?.coverImage) {
-      return (
-        urlForImage(proj.coverImage)?.width(1000).height(625).fit("crop").url() ||
-        proj.coverImage.asset?.url ||
-        proj.image
-      );
-    }
-    return proj?.image || "";
-  };
-
-  const getImageAlt = (proj) => {
-    return (
-      proj?.coverImage?.alt ||
-      proj?.imageAlt ||
-      proj?.name ||
-      "Project mockup"
-    );
-  };
-
   return (
     <section id="work" className="snap-section relative overflow-hidden py-20 md:py-28">
       <div className="relative mx-auto w-full max-w-content px-6 md:px-8">
-        <motion.div {...fadeUp} className="flex flex-col items-start">
-          {/* Eyebrow */}
-          <span className="font-mono text-xs uppercase tracking-widest text-[#00ff88]">
-            {"// 02. SELECTED WORK"}
-          </span>
+        <motion.div {...fadeUp} className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <div>
+            <span className="font-mono text-xs uppercase tracking-widest text-accent">
+              {"// 02. SELECTED WORK"}
+            </span>
+            <h2 className="mt-3 font-heading text-3xl font-bold tracking-tight text-content sm:text-4xl lg:text-5xl">
+              Selected Work
+            </h2>
+            <p className="mt-3 max-w-reading text-content-secondary">
+              Brand identities, logo redesigns and the apps I designed and built.
+            </p>
+          </div>
 
-          {/* Heading */}
-          <h2 className="mt-3 font-heading text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white">
-            Selected Work
-          </h2>
+          {/* Category filter */}
+          <div role="tablist" aria-label="Filter projects by category" className="flex flex-wrap gap-2">
+            {["All", ...CATEGORIES].map((cat) => {
+              const active = filter === cat;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setFilter(cat)}
+                  className={`rounded-full border px-4 py-2 font-mono text-xs uppercase tracking-wider transition-colors duration-fast ${
+                    active
+                      ? "border-accent bg-accent text-action-fg"
+                      : "border-border text-content-secondary hover:border-accent hover:text-accent"
+                  }`}
+                >
+                  {cat}
+                  <span className={`ml-2 ${active ? "opacity-80" : "opacity-60"}`}>{counts[cat]}</span>
+                </button>
+              );
+            })}
+          </div>
         </motion.div>
 
-        {/* Hierarchical Grid */}
-        <div className="mt-12 grid gap-6 sm:grid-cols-2">
-          {items.map((project, idx) => {
-            // Hierarchical layout: Item 0 and Item 3 are featured wide cards spanning 2 columns
-            const isFeatured = idx === 0 || idx === 3;
-            const isHovered = activeIdx === idx;
-            const imageSrc = getImageSrc(project);
-            const imageAlt = getImageAlt(project);
-            const lqip = project.coverImage?.asset?.metadata?.lqip;
-            const hasCaseStudy = Boolean(getCaseStudy(project.slug));
-            const caseStudyHref = `/work/${project.slug}`;
-
-            return (
-              <motion.div
-                key={project.slug || project.name || idx}
-                {...fadeUp}
-                transition={{
-                  duration: 0.5,
-                  delay: (idx % 2) * 0.1,
-                  ease: [0.16, 1, 0.3, 1],
-                }}
-                onMouseEnter={() => setActiveIdx(idx)}
-                onMouseLeave={() => setActiveIdx(null)}
-                className={`tech-card group relative flex flex-col overflow-hidden transition-all duration-300 ${
-                  isFeatured ? "sm:col-span-2" : "sm:col-span-1"
-                } ${
-                  isHovered
-                    ? "border-[#00ff88] shadow-[0_0_30px_rgba(0,255,136,0.18)]"
-                    : "border-[#00ff88]/15"
-                }`}
-              >
-                {isFeatured ? (
-                  /* Featured Wide Card: 2-column internal layout on medium+ screens */
-                  <div className="grid h-full items-center md:grid-cols-12">
-                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#070b09] p-3 md:col-span-7 md:h-full">
-                      <Link
-                        href={hasCaseStudy ? caseStudyHref : "#work"}
-                        tabIndex={-1}
-                        aria-hidden="true"
-                        className="relative block h-full w-full overflow-hidden rounded-lg"
-                      >
-                        {imageSrc && (
-                          <Image
-                            src={imageSrc}
-                            alt={imageAlt}
-                            fill
-                            placeholder={lqip ? "blur" : "empty"}
-                            blurDataURL={lqip || undefined}
-                            sizes="(min-width: 1024px) 700px, (min-width: 768px) 58vw, 100vw"
-                            className="object-cover transition-transform duration-500 group-hover:scale-105"
-                          />
-                        )}
-                      </Link>
-                    </div>
-
-                    <div className="flex flex-col justify-between p-6 sm:p-8 md:col-span-5">
-                      <div>
-                        {/* Tags */}
-                        <div className="flex flex-wrap gap-2">
-                          {project.tags?.map((tag) => (
-                            <span key={tag} className="tech-badge">
-                              {tag}
-                            </span>
-                          ))}
-                        </div>
-
-                        {/* Title */}
-                        <h3 className="mt-4 font-heading text-2xl sm:text-3xl font-bold text-white">
-                          {project.name}
-                        </h3>
-
-                        {/* Description */}
-                        <p className="mt-3 text-sm sm:text-base text-content-secondary leading-relaxed">
-                          {project.subtext}
-                        </p>
-                      </div>
-
-                      {/* Case study + live links */}
-                      {hasCaseStudy || project.liveUrl ? (
-                        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 pt-4 border-t border-white/5">
-                          {hasCaseStudy ? (
-                            <Link
-                              href={caseStudyHref}
-                              className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#00ff88] hover:underline"
-                            >
-                              <span>View case study</span>
-                              <ArrowRight className="h-3.5 w-3.5" />
-                            </Link>
-                          ) : null}
-                          {project.liveUrl ? (
-                          <a
-                            href={project.liveUrl}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#00ff88] hover:underline"
-                          >
-                            <span>Live Project</span>
-                            <ArrowUpRight className="h-3.5 w-3.5" />
-                          </a>
-                          ) : null}
-                        </div>
-                      ) : null}
-                    </div>
-                  </div>
-                ) : (
-                  /* Standard Card: Stacked layout */
-                  <div className="flex h-full flex-col">
-                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#070b09] p-3">
-                      <Link
-                        href={hasCaseStudy ? caseStudyHref : "#work"}
-                        tabIndex={-1}
-                        aria-hidden="true"
-                        className="relative block h-full w-full overflow-hidden rounded-lg"
-                      >
-                        {imageSrc && (
-                          <Image
-                            src={imageSrc}
-                            alt={imageAlt}
-                            fill
-                            placeholder={lqip ? "blur" : "empty"}
-                            blurDataURL={lqip || undefined}
-                            sizes="(min-width: 1024px) 600px, (min-width: 640px) 50vw, 100vw"
-                            className="object-cover transition-transform duration-500 group-hover:scale-105"
-                          />
-                        )}
-                      </Link>
-                    </div>
-
-                    <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
-                      <div>
-                        {/* Tags */}
-                        <div className="flex flex-wrap gap-2">
-                          {project.tags?.slice(0, 3).map((tag) => (
-                            <span key={tag} className="tech-badge">
-                              {tag}
-                            </span>
-                          ))}
-                        </div>
-
-                        {/* Title */}
-                        <h3 className="mt-3 font-heading text-xl sm:text-2xl font-bold text-white">
-                          {project.name}
-                        </h3>
-
-                        {/* Description */}
-                        <p className="mt-2 text-sm text-content-secondary leading-relaxed">
-                          {project.subtext}
-                        </p>
-                      </div>
-
-                      {/* Case study + live links */}
-                      {hasCaseStudy || project.liveUrl ? (
-                        <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3 pt-4 border-t border-white/5">
-                          {hasCaseStudy ? (
-                            <Link
-                              href={caseStudyHref}
-                              className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#00ff88] hover:underline"
-                            >
-                              <span>View case study</span>
-                              <ArrowRight className="h-3.5 w-3.5" />
-                            </Link>
-                          ) : null}
-                          {project.liveUrl ? (
-                          <a
-                            href={project.liveUrl}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#00ff88] hover:underline"
-                          >
-                            <span>Live Project</span>
-                            <ArrowUpRight className="h-3.5 w-3.5" />
-                          </a>
-                          ) : null}
-                        </div>
-                      ) : null}
-                    </div>
-                  </div>
-                )}
-              </motion.div>
-            );
-          })}
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {visible.map((project, idx) => (
+            <ProjectCard
+              key={project.slug}
+              project={project}
+              featured={false}
+              delay={reducedMotion ? 0 : (idx % 3) * 0.06}
+              reducedMotion={reducedMotion}
+            />
+          ))}
         </div>
 
         <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3">
           <Link
             href="/work"
-            className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#00ff88] hover:underline"
+            className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-accent hover:underline"
           >
             <span>All case studies</span>
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
           <Link
             href="/work#downloads"
-            className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-content-secondary hover:text-[#00ff88] hover:underline"
+            className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-content-secondary hover:text-accent hover:underline"
           >
+            <Download className="h-3.5 w-3.5" />
             <span>Download high-quality images</span>
-            <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
       </div>
     </section>
+  );
+}
+
+function ProjectCard({ project, featured, delay, reducedMotion }) {
+  const style = project.accentVar ? { "--project": `var(${project.accentVar})` } : undefined;
+  const motionProps = reducedMotion
+    ? {}
+    : {
+        initial: { opacity: 0, y: 20 },
+        whileInView: { opacity: 1, y: 0 },
+        viewport: { once: true, margin: "-40px" },
+        transition: { duration: 0.45, delay, ease: [0.16, 1, 0.3, 1] },
+      };
+
+  return (
+    <motion.article
+      {...motionProps}
+      style={style}
+      className={`project-card group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-surface ${
+        featured ? "sm:col-span-2" : ""
+      }`}
+    >
+      {/* Image: rounded inset, crossfades to a second image on hover */}
+      <div className="p-3 pb-0">
+        <div
+          className={`relative w-full overflow-hidden rounded-xl bg-background ${
+            featured ? "aspect-[16/10]" : "aspect-[4/3]"
+          }`}
+        >
+          {project.image && (
+            <Image
+              src={project.image}
+              alt={project.imageAlt}
+              fill
+              sizes={featured ? "(min-width: 1024px) 760px, (min-width: 640px) 100vw, 100vw" : "(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw"}
+              className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+            />
+          )}
+          {project.hoverImage && (
+            <Image
+              src={project.hoverImage}
+              alt=""
+              aria-hidden="true"
+              fill
+              sizes={featured ? "(min-width: 1024px) 760px, 100vw" : "(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw"}
+              className="object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+            />
+          )}
+          <span className="glass-strong absolute left-3 top-3 rounded-full border border-border px-3 py-1 font-mono text-[0.65rem] uppercase tracking-wider text-content">
+            {project.category}
+          </span>
+        </div>
+      </div>
+
+      <div className="flex flex-1 flex-col p-5 sm:p-6">
+        <div className="flex items-start justify-between gap-4">
+          <h3 className="font-heading text-xl font-semibold text-content sm:text-2xl">
+            {project.href ? (
+              <Link href={project.href} className="after:absolute after:inset-0 after:content-['']">
+                {project.name}
+              </Link>
+            ) : (
+              project.name
+            )}
+          </h3>
+          <span
+            aria-hidden="true"
+            className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-border text-content-secondary transition-all duration-300 group-hover:border-project group-hover:bg-project group-hover:text-background"
+          >
+            <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:rotate-45" />
+          </span>
+        </div>
+
+        <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-content-secondary">
+          {project.subtext}
+        </p>
+
+        <div className="mt-4 flex flex-wrap gap-1.5">
+          {project.tags?.slice(0, 4).map((tag) => (
+            <span
+              key={tag}
+              className="rounded-full bg-project-faint px-2.5 py-1 font-mono text-[0.65rem] uppercase tracking-wider text-project"
+            >
+              {tag}
+            </span>
+          ))}
+        </div>
+
+        {project.liveUrl ? (
+          <div className="mt-auto pt-5">
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="relative z-10 inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-content-secondary hover:text-project"
+            >
+              {project.liveUrl.replace(/^https?:\/\//, "")}
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
+          </div>
+        ) : null}
+      </div>
+    </motion.article>
   );
 }

@@ -28,17 +28,17 @@ export function Intro({ content }) {
           {/* Left Column: Intro Copy */}
           <motion.div {...fadeUp} className="flex flex-col items-start">
             {/* Eyebrow */}
-            <span className="font-mono text-xs uppercase tracking-widest text-[#00ff88]">
+            <span className="font-mono text-xs uppercase tracking-widest text-accent">
               {"// 01. INTRO"}
             </span>
 
             {/* Title */}
-            <h2 className="mt-3 font-heading text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white">
+            <h2 className="mt-3 font-heading text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-content">
               Design &amp; Code As One Job
             </h2>
 
             {/* Intro Copy with original text and emphasis */}
-            <div className="mt-6 border-l-2 border-[#00ff88] pl-5 sm:pl-6">
+            <div className="mt-6 border-l-2 border-accent pl-5 sm:pl-6">
               <p className="text-lg sm:text-xl font-normal text-gray-400 leading-relaxed">
                 <EmphasizedText text={bodyText} emphasis={emphasisPhrases} />
               </p>
@@ -52,7 +52,7 @@ export function Intro({ content }) {
             className="relative flex flex-col items-center justify-center lg:items-end"
           >
             <div className="tech-card relative w-full max-w-[480px] overflow-hidden p-3 shadow-2xl">
-              <div className="relative aspect-[16/11] w-full overflow-hidden rounded-lg bg-[#070b09]">
+              <div className="relative aspect-[16/11] w-full overflow-hidden rounded-lg bg-background">
                 <Image
                   src="/global_assets/lespa_laptop_design.webp"
                   alt="Laptop workstation displaying design and code architecture"

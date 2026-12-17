@@ -45,12 +45,12 @@ export function WhatIDo({ content }) {
       <div className="relative mx-auto w-full max-w-content px-6 md:px-8">
         <motion.div {...fadeUp} className="flex flex-col items-start">
           {/* Eyebrow */}
-          <span className="font-mono text-xs uppercase tracking-widest text-[#00ff88]">
+          <span className="font-mono text-xs uppercase tracking-widest text-accent">
             {"// 03. WHAT I DO"}
           </span>
 
           {/* Heading: What I Do */}
-          <h2 className="mt-3 font-heading text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white">
+          <h2 className="mt-3 font-heading text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-content">
             {sectionLabel}
           </h2>
         </motion.div>
@@ -73,12 +73,12 @@ export function WhatIDo({ content }) {
                 onMouseEnter={() => setActiveCard(idx)}
                 className={`tech-card group flex flex-col overflow-hidden transition-all duration-300 ${
                   isHovered
-                    ? "border-[#00ff88] shadow-[0_0_30px_rgba(0,255,136,0.18)]"
-                    : "border-[#00ff88]/15"
+                    ? "border-accent shadow-[0_0_30px_rgba(0,255,136,0.18)]"
+                    : "border-border-strong"
                 }`}
               >
                 {/* Mockup Preview Area */}
-                <div className="relative aspect-[16/11] w-full overflow-hidden bg-[#070b09] p-3">
+                <div className="relative aspect-[16/11] w-full overflow-hidden bg-background p-3">
                   <div className="relative h-full w-full overflow-hidden rounded-lg">
                     <Image
                       src={meta.image}
@@ -93,12 +93,12 @@ export function WhatIDo({ content }) {
                 {/* Card Content */}
                 <div className="flex flex-1 flex-col p-6 sm:p-7">
                   {/* Category Tag */}
-                  <span className="font-mono text-xs tracking-wider text-[#00ff88]">
+                  <span className="font-mono text-xs tracking-wider text-accent">
                     {meta.tag}
                   </span>
 
                   {/* Title */}
-                  <h3 className="mt-3 font-heading text-2xl font-bold text-white">
+                  <h3 className="mt-3 font-heading text-2xl font-bold text-content">
                     {item.label}
                   </h3>
 

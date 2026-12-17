@@ -9,9 +9,9 @@
  * carry a literal colour: components reference the Tailwind tokens in
  * tailwind.config.ts, which reference these variables.
  *
- * Phase 1 is dark-only — no light-mode toggle — so the semantic tokens below
- * resolve straight to the dark-mode palette. The light neutrals are recorded
- * but unused until a theme toggle lands.
+ * Dark is the default. `html.light` (set by next-themes from the header toggle)
+ * swaps the semantic tokens to the brand kit's light palette: Soft Linen
+ * backgrounds, onyx text and Turf Green #0D6D2B as the accent.
  */
 :root {
   /* Brand - Tech Cyber Green */
@@ -116,6 +116,47 @@
 
   /* Falls back to the dark accent until a card scopes its own project colour. */
   --project: var(--accent);
+}
+
+/* Light theme — brand kit colours (docs/core-visual.md). */
+html.light {
+  color-scheme: light;
+  --background: #f6f2ea;
+  --surface: #ffffff;
+  --text-primary: #0e1110;
+  --text-secondary: #4a5650;
+  --accent: #0d6d2b;
+
+  --border: rgba(13, 109, 43, 0.14);
+  --border-strong: rgba(13, 109, 43, 0.32);
+
+  --glass: rgba(255, 255, 255, 0.72);
+  --glass-strong: rgba(255, 255, 255, 0.92);
+  --glass-chrome: rgba(246, 242, 234, 0.9);
+
+  --action: #0d6d2b;
+  --action-hover: #0f8a36;
+  --action-active: #0a5522;
+  --action-fg: #ffffff;
+
+  --gradient-dark-surface: linear-gradient(180deg, #f6f2ea 0%, #ede7db 100%);
+  --pattern-url: url("/assets/patterns/pattern-light.svg");
+  --pattern-opacity: 0.35;
+
+  /* Project colours, darkened to clear AA on the light background. */
+  --project-monilog: #08867f;
+  --project-diwa: #2a7ead;
+  --project-ronixe: #c2410c;
+  --project-qiroke: #12867e;
+  --project-pikamgo: #c94400;
+  --project-yisi: #b5470f;
+  --project-seed: #2f6fa8;
+  --project-smiledom: #667100;
+  --project-lespa: #0d6d2b;
+}
+
+html.dark {
+  color-scheme: dark;
 }
 
 html {
@@ -386,15 +427,15 @@ textarea {
   }
 
   .tech-card {
-    background: #0d1411;
-    border: 1px solid rgba(0, 255, 136, 0.14);
+    background: var(--surface);
+    border: 1px solid var(--border);
     border-radius: 0.75rem;
     transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
   }
 
   .tech-card:hover {
-    border-color: rgba(0, 255, 136, 0.5);
-    box-shadow: 0 0 25px -5px rgba(0, 255, 136, 0.2);
+    border-color: var(--accent-soft);
+    box-shadow: 0 0 25px -5px color-mix(in srgb, var(--accent) 20%, transparent);
   }
 
   .tech-pill {
@@ -403,9 +444,9 @@ textarea {
     gap: 0.5rem;
     padding: 0.25rem 0.75rem;
     border-radius: 9999px;
-    border: 1px solid rgba(0, 255, 136, 0.25);
-    background: rgba(0, 255, 136, 0.06);
-    color: #00ff88;
+    border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+    background: color-mix(in srgb, var(--accent) 6%, transparent);
+    color: var(--accent);
     font-family: var(--font-mono), monospace;
     font-size: 0.75rem;
     letter-spacing: 0.05em;
@@ -416,9 +457,9 @@ textarea {
     align-items: center;
     padding: 0.25rem 0.6rem;
     border-radius: 0.25rem;
-    border: 1px solid rgba(0, 255, 136, 0.25);
-    background: rgba(0, 255, 136, 0.05);
-    color: #00ff88;
+    border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+    background: color-mix(in srgb, var(--accent) 5%, transparent);
+    color: var(--accent);
     font-family: var(--font-mono), monospace;
     font-size: 0.7rem;
     letter-spacing: 0.06em;
@@ -426,17 +467,17 @@ textarea {
   }
 
   .glow-btn {
-    background: #00ff88;
-    color: #050806;
+    background: var(--action);
+    color: var(--action-fg);
     font-family: var(--font-mono), monospace;
     font-weight: 600;
-    box-shadow: 0 0 20px rgba(0, 255, 136, 0.4);
+    box-shadow: 0 0 20px color-mix(in srgb, var(--action) 40%, transparent);
     transition: all 0.2s ease;
   }
 
   .glow-btn:hover {
-    background: #1aff96;
-    box-shadow: 0 0 30px rgba(0, 255, 136, 0.65);
+    background: var(--action-hover);
+    box-shadow: 0 0 30px color-mix(in srgb, var(--action) 65%, transparent);
     transform: translateY(-1px);
   }
 }

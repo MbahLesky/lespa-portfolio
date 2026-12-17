@@ -72,12 +72,12 @@ export function Contact({ content }) {
       <div className="relative mx-auto w-full max-w-content px-6 md:px-8">
         <motion.div {...fadeUp} className="flex flex-col items-start">
           {/* Eyebrow */}
-          <span className="font-mono text-xs uppercase tracking-widest text-[#00ff88]">
+          <span className="font-mono text-xs uppercase tracking-widest text-accent">
             {"// 06. CONTACT"}
           </span>
 
           {/* Heading */}
-          <h2 className="mt-3 font-heading text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white">
+          <h2 className="mt-3 font-heading text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-content">
             Let&apos;s Build Something Built To Last
           </h2>
 
@@ -91,7 +91,7 @@ export function Contact({ content }) {
         <div className="mt-12 grid gap-12 lg:grid-cols-2 lg:items-start lg:gap-16">
           {/* Left Column: Form displayed directly */}
           <motion.div {...fadeUp} className="tech-card flex flex-col p-6 sm:p-8">
-            <h3 className="font-heading text-xl font-bold text-white mb-6">
+            <h3 className="font-heading text-xl font-bold text-content mb-6">
               Send a Message
             </h3>
 
@@ -105,7 +105,7 @@ export function Contact({ content }) {
                   type="text"
                   placeholder="Your name"
                   {...register("name")}
-                  className="mt-2 w-full rounded-md border border-white/10 bg-[#070b09] px-4 py-3 text-sm text-white placeholder:text-white/30 outline-none transition-colors focus:border-[#00ff88]"
+                  className="mt-2 w-full rounded-md border border-border bg-background px-4 py-3 text-sm text-content placeholder:text-content-secondary outline-none transition-colors focus:border-accent"
                 />
                 {errors.name && (
                   <p className="mt-1.5 font-mono text-xs text-red-400">{errors.name.message}</p>
@@ -121,7 +121,7 @@ export function Contact({ content }) {
                   type="email"
                   placeholder="your.email@example.com"
                   {...register("email")}
-                  className="mt-2 w-full rounded-md border border-white/10 bg-[#070b09] px-4 py-3 text-sm text-white placeholder:text-white/30 outline-none transition-colors focus:border-[#00ff88]"
+                  className="mt-2 w-full rounded-md border border-border bg-background px-4 py-3 text-sm text-content placeholder:text-content-secondary outline-none transition-colors focus:border-accent"
                 />
                 {errors.email && (
                   <p className="mt-1.5 font-mono text-xs text-red-400">{errors.email.message}</p>
@@ -137,7 +137,7 @@ export function Contact({ content }) {
                   rows={5}
                   placeholder="Tell me about your project or vision..."
                   {...register("message")}
-                  className="mt-2 w-full rounded-md border border-white/10 bg-[#070b09] px-4 py-3 text-sm text-white placeholder:text-white/30 outline-none transition-colors focus:border-[#00ff88]"
+                  className="mt-2 w-full rounded-md border border-border bg-background px-4 py-3 text-sm text-content placeholder:text-content-secondary outline-none transition-colors focus:border-accent"
                 />
                 {errors.message && (
                   <p className="mt-1.5 font-mono text-xs text-red-400">{errors.message.message}</p>
@@ -155,7 +155,7 @@ export function Contact({ content }) {
                 </button>
 
                 {status === "sent" && (
-                  <p className="font-mono text-xs text-[#00ff88]">{successMsg}</p>
+                  <p className="font-mono text-xs text-accent">{successMsg}</p>
                 )}
                 {status === "failed" && (
                   <p className="font-mono text-xs text-red-400">{failureMsg}</p>
@@ -168,11 +168,11 @@ export function Contact({ content }) {
           <motion.div
             {...fadeUp}
             transition={{ duration: 0.6, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-            className="tech-card overflow-hidden p-6 sm:p-8 font-mono text-sm leading-relaxed border-[#00ff88]/20 shadow-2xl"
+            className="tech-card overflow-hidden p-6 sm:p-8 font-mono text-sm leading-relaxed border-accent-soft shadow-2xl"
           >
             {/* Terminal Topbar */}
-            <div className="mb-6 flex items-center justify-between border-b border-white/5 pb-4">
-              <span className="text-xs text-[#8b9990] italic">{"// Lespa System Manifest"}</span>
+            <div className="mb-6 flex items-center justify-between border-b border-border pb-4">
+              <span className="text-xs text-content-secondary italic">{"// Lespa System Manifest"}</span>
               <div className="flex items-center gap-2">
                 <span className="h-2.5 w-2.5 rounded-full bg-red-500/60" />
                 <span className="h-2.5 w-2.5 rounded-full bg-yellow-500/60" />
@@ -184,21 +184,21 @@ export function Contact({ content }) {
             <div className="flex flex-col gap-2 font-mono text-xs sm:text-sm">
               <p>
                 <span className="text-[#f43f5e]">const</span>{" "}
-                <span className="text-white">creator</span> ={" "}
-                <span className="text-[#00ff88]">&quot;Mbah Lesky&quot;</span>;
+                <span className="text-content">creator</span> ={" "}
+                <span className="text-accent">&quot;Mbah Lesky&quot;</span>;
               </p>
               <p>
                 <span className="text-[#f43f5e]">const</span>{" "}
-                <span className="text-white">location</span> ={" "}
-                <span className="text-[#00ff88]">&quot;Bamenda, CM&quot;</span>;
+                <span className="text-content">location</span> ={" "}
+                <span className="text-accent">&quot;Bamenda, CM&quot;</span>;
               </p>
               <p className="mt-2">
                 <span className="text-[#f43f5e]">const</span>{" "}
-                <span className="text-white">services</span> = [
+                <span className="text-content">services</span> = [
               </p>
-              <p className="pl-6 text-[#00ff88]">&quot;Graphic Design&quot;,</p>
-              <p className="pl-6 text-[#00ff88]">&quot;Web Development&quot;,</p>
-              <p className="pl-6 text-[#00ff88]">&quot;Mobile Development&quot;</p>
+              <p className="pl-6 text-accent">&quot;Graphic Design&quot;,</p>
+              <p className="pl-6 text-accent">&quot;Web Development&quot;,</p>
+              <p className="pl-6 text-accent">&quot;Mobile Development&quot;</p>
               <p>];</p>
 
               <p className="mt-4">
@@ -209,15 +209,15 @@ export function Contact({ content }) {
                 <span className="text-[#f43f5e]">return</span> &#123;
               </p>
               <p className="pl-12">
-                <span className="text-white">craftsmanship</span>:{" "}
+                <span className="text-content">craftsmanship</span>:{" "}
                 <span className="text-[#fb923c]">true</span>,
               </p>
               <p className="pl-12">
-                <span className="text-white">authenticity</span>:{" "}
+                <span className="text-content">authenticity</span>:{" "}
                 <span className="text-[#fb923c]">true</span>,
               </p>
               <p className="pl-12">
-                <span className="text-white">intentionality</span>:{" "}
+                <span className="text-content">intentionality</span>:{" "}
                 <span className="text-[#fb923c]">true</span>
               </p>
               <p className="pl-6">&#125;;</p>
@@ -230,19 +230,19 @@ export function Contact({ content }) {
         <motion.div
           {...fadeUp}
           transition={{ duration: 0.6, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-12 border-t border-white/10 pt-10"
+          className="mt-12 border-t border-border pt-10"
         >
           <div className="grid gap-8 md:grid-cols-3">
             {/* 1. Location */}
             <div className="flex items-center gap-4">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#00ff88]/30 bg-[#00ff88]/10 text-[#00ff88]">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-accent-soft bg-accent-faint text-accent">
                 <MapPin className="h-5 w-5" />
               </div>
               <div className="flex flex-col">
                 <span className="font-mono text-xs uppercase tracking-wider text-content-secondary">
                   LOCATION
                 </span>
-                <span className="text-sm sm:text-base font-semibold text-white">
+                <span className="text-sm sm:text-base font-semibold text-content">
                   Mile III Nkwen, Bamenda, North West, CM
                 </span>
               </div>
@@ -250,7 +250,7 @@ export function Contact({ content }) {
 
             {/* 2. Email */}
             <div className="flex items-center gap-4">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#00ff88]/30 bg-[#00ff88]/10 text-[#00ff88]">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-accent-soft bg-accent-faint text-accent">
                 <Mail className="h-5 w-5" />
               </div>
               <div className="flex flex-col">
@@ -260,7 +260,7 @@ export function Contact({ content }) {
                 <a
                   href={`mailto:${directEmail}`}
                   suppressHydrationWarning
-                  className="text-sm sm:text-base font-semibold text-white transition-colors duration-200 hover:text-[#00ff88]"
+                  className="text-sm sm:text-base font-semibold text-content transition-colors duration-200 hover:text-accent"
                 >
                   {directEmail}
                 </a>
@@ -269,7 +269,7 @@ export function Contact({ content }) {
 
             {/* 3. Phone */}
             <div className="flex items-center gap-4">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#00ff88]/30 bg-[#00ff88]/10 text-[#00ff88]">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-accent-soft bg-accent-faint text-accent">
                 <Phone className="h-5 w-5" />
               </div>
               <div className="flex flex-col">
@@ -279,7 +279,7 @@ export function Contact({ content }) {
                 <a
                   href={`tel:${directPhone.replace(/\s+/g, "")}`}
                   suppressHydrationWarning
-                  className="text-sm sm:text-base font-semibold text-white transition-colors duration-200 hover:text-[#00ff88]"
+                  className="text-sm sm:text-base font-semibold text-content transition-colors duration-200 hover:text-accent"
                 >
                   {directPhone}
                 </a>
@@ -294,7 +294,7 @@ export function Contact({ content }) {
               target="_blank"
               rel="noreferrer"
               aria-label="Facebook"
-              className="tech-card flex h-11 w-11 items-center justify-center text-content-secondary hover:text-[#00ff88] hover:border-[#00ff88]"
+              className="tech-card flex h-11 w-11 items-center justify-center text-content-secondary hover:text-accent hover:border-accent"
             >
               <Facebook className="h-4 w-4" />
             </a>
@@ -303,7 +303,7 @@ export function Contact({ content }) {
               target="_blank"
               rel="noreferrer"
               aria-label="Instagram"
-              className="tech-card flex h-11 w-11 items-center justify-center text-content-secondary hover:text-[#00ff88] hover:border-[#00ff88]"
+              className="tech-card flex h-11 w-11 items-center justify-center text-content-secondary hover:text-accent hover:border-accent"
             >
               <Instagram className="h-4 w-4" />
             </a>
@@ -312,7 +312,7 @@ export function Contact({ content }) {
               target="_blank"
               rel="noreferrer"
               aria-label="LinkedIn"
-              className="tech-card flex h-11 w-11 items-center justify-center text-content-secondary hover:text-[#00ff88] hover:border-[#00ff88]"
+              className="tech-card flex h-11 w-11 items-center justify-center text-content-secondary hover:text-accent hover:border-accent"
             >
               <Linkedin className="h-4 w-4" />
             </a>
@@ -321,7 +321,7 @@ export function Contact({ content }) {
               target="_blank"
               rel="noreferrer"
               aria-label="GitHub"
-              className="tech-card flex h-11 w-11 items-center justify-center text-content-secondary hover:text-[#00ff88] hover:border-[#00ff88]"
+              className="tech-card flex h-11 w-11 items-center justify-center text-content-secondary hover:text-accent hover:border-accent"
             >
               <Github className="h-4 w-4" />
             </a>
@@ -330,7 +330,7 @@ export function Contact({ content }) {
               target="_blank"
               rel="noreferrer"
               aria-label="TikTok"
-              className="tech-card flex h-11 w-11 items-center justify-center font-mono text-xs text-content-secondary hover:text-[#00ff88] hover:border-[#00ff88]"
+              className="tech-card flex h-11 w-11 items-center justify-center font-mono text-xs text-content-secondary hover:text-accent hover:border-accent"
             >
               TT
             </a>
