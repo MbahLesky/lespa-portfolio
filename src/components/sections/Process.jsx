@@ -2,196 +2,123 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
 
+import { Eyebrow } from "@/components/brand/Eyebrow";
+import { RootsMark } from "@/components/brand/RootsMark";
 import { ChatExchange } from "@/components/shared/ChatExchange";
 import { EmphasizedText } from "@/components/shared/EmphasizedText";
-import { process as processCopy } from "@/content/copy";
-import { useFinePointer } from "@/hooks/useFinePointer";
-import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { process as processCopy, processRefresh } from "@/content/copy";
 
 const STEP_IMAGES = [
-  "/global_assets/lespa_whatsapp_bg.webp",
-  "/global_assets/lespa_researching.webp",
-  "/monilog_images/monilog_sketch.webp",
-  "/global_assets/lespa_android_studio.webp",
-  "/monilog_images/lespa_monilog_web.webp",
+  null, // Reach out shows the chat instead
+  { src: "/global_assets/lespa_researching.webp", alt: "Lespa researching at a laptop." },
+  { src: "/monilog_images/monilog_sketch.webp", alt: "Hand sketches of app screens." },
+  { src: "/global_assets/lespa_android_studio.webp", alt: "An app being built in Android Studio." },
+  { src: "/monilog_images/lespa_monilog_web.webp", alt: "A finished website shown on a laptop." },
 ];
 
-export function Process({ content }) {
-  const finePointer = useFinePointer();
-  const reducedMotion = useReducedMotion();
-  const [activeIndex, setActiveIndex] = useState(0);
-
-  const sectionLabel = content?.processLabel || processCopy.label;
-  const steps = content?.processSteps?.length ? content.processSteps : processCopy.steps;
-  const reachOutExchange =
-    content?.reachOutExchange?.messages?.length
-      ? content.reachOutExchange
-      : processCopy.reachOutExchange;
-  const closingBody = content?.processClosingBody || processCopy.closing.body;
-  const closingEmphasis =
-    content?.processClosingEmphasis || processCopy.closing.emphasis;
-
-  const active = steps[activeIndex] || steps[0];
-
-  const fadeUp = reducedMotion
-    ? {}
-    : {
-        initial: { opacity: 0, y: 24 },
-        whileInView: { opacity: 1, y: 0 },
-        viewport: { once: true, margin: "-60px" },
-        transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] },
-      };
-
-  return (
-    <section id="process" className="snap-section relative overflow-hidden py-20 md:py-28">
-      <div className="relative mx-auto w-full max-w-content px-6 md:px-8">
-        <motion.div {...fadeUp} className="flex flex-col items-start">
-          {/* Eyebrow */}
-          <span className="font-mono text-xs uppercase tracking-widest text-accent">
-            {"// 04. PROCESS"}
-          </span>
-
-          {/* Heading */}
-          <h2 className="mt-3 font-heading text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-content">
-            {sectionLabel}
-          </h2>
-        </motion.div>
-
-        {/* 2-Column interactive layout: Step List on Left, Detail & Image on Right */}
-        <div className="mt-12 grid gap-12 lg:grid-cols-[1fr_1.3fr] lg:items-start lg:gap-16">
-          {/* Left Column: Numbered Step List */}
-          <div className="flex flex-col gap-3">
-            {steps.map((step, index) => {
-              const selected = index === activeIndex;
-
-              return (
-                <div key={step.title || index} className="flex flex-col">
-                  <button
-                    type="button"
-                    aria-current={selected}
-                    onMouseEnter={() => finePointer && setActiveIndex(index)}
-                    onFocus={() => setActiveIndex(index)}
-                    onClick={() => setActiveIndex(index)}
-                    className={`tech-card flex w-full items-center gap-5 p-5 text-left transition-all duration-300 ${
-                      selected
-                        ? "border-accent bg-accent-faint shadow-[0_0_20px_rgba(0,255,136,0.12)]"
-                        : "border-border bg-surface-veil hover:border-accent-soft hover:bg-surface"
-                    }`}
-                  >
-                    <span
-                      className={`font-mono text-sm font-bold transition-colors duration-200 ${
-                        selected ? "text-accent" : "text-content-secondary"
-                      }`}
-                    >
-                      {String(index + 1).padStart(2, "0")}.
-                    </span>
-                    <span
-                      className={`font-heading text-lg font-bold transition-colors duration-200 sm:text-xl ${
-                        selected ? "text-content" : "text-content-secondary"
-                      }`}
-                    >
-                      {step.title}
-                    </span>
-                  </button>
-
-                  {/* Mobile inline expansion (when below lg) */}
-                  <div className={`pt-4 pb-2 lg:hidden ${selected ? "block" : "hidden"}`}>
-                    <StepContent
-                      step={step}
-                      index={index}
-                      image={STEP_IMAGES[index % STEP_IMAGES.length]}
-                      exchange={index === 0 ? reachOutExchange : null}
-                    />
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          {/* Right Column: Text displays ABOVE (before) the image */}
-          <div className="hidden lg:sticky lg:top-28 lg:block">
-            <AnimatePresence mode="wait">
-              <StepContent
-                key={active.title || activeIndex}
-                step={active}
-                index={activeIndex}
-                image={STEP_IMAGES[activeIndex % STEP_IMAGES.length]}
-                exchange={activeIndex === 0 ? reachOutExchange : null}
-              />
-            </AnimatePresence>
-          </div>
-        </div>
-
-        {/* Closing Note */}
-        <motion.div {...fadeUp} className="mt-16 max-w-3xl border-t border-border pt-8">
-          <p className="text-base sm:text-lg text-content-secondary leading-relaxed">
-            <EmphasizedText
-              text={closingBody}
-              emphasis={closingEmphasis}
-            />
-          </p>
-        </motion.div>
-      </div>
-    </section>
-  );
-}
+/** "Define/Sketch" reads better as "Define and sketch" in a heading. */
+const tidy = (title) => title.replace("/", " and ").replace(/ (\w)/g, (m) => m.toLowerCase()).replace(/^./, (c) => c.toUpperCase());
 
 /**
- * Renders the step description ABOVE the image, and the image directly below/beside it.
- * No text overlaid with scrim on top of the image.
+ * Process (2026 refresh). Five numbered steps in a row; picking one shows it in
+ * the panel below. Every step's text is in the page (the panel is a tabpanel),
+ * so nothing waits for an animation. Closes on a Bone band with the Roots mark.
  */
-function StepContent({ step, image, exchange }) {
-  const reducedMotion = useReducedMotion();
-
-  const enter = reducedMotion
-    ? {}
-    : {
-        initial: { opacity: 0, y: 12 },
-        animate: { opacity: 1, y: 0 },
-        exit: { opacity: 0, y: -12 },
-        transition: { duration: 0.35, ease: [0.16, 1, 0.3, 1] },
-      };
+export function Process({ content }) {
+  const [active, setActive] = useState(0);
+  const steps = content?.processSteps?.length ? content.processSteps : processCopy.steps;
+  const exchange = content?.reachOutExchange?.messages?.length ? content.reachOutExchange : processCopy.reachOutExchange;
+  const closingBody = content?.processClosingBody || processCopy.closing.body;
+  const closingEmphasis = content?.processClosingEmphasis || processCopy.closing.emphasis;
+  const step = steps[active] || steps[0];
+  const image = STEP_IMAGES[active];
 
   return (
-    <motion.div {...enter} className="tech-card flex flex-col p-6 sm:p-8">
-      {/* 1. Text displays ABOVE (before) the image */}
-      <div className="flex flex-col gap-2 pb-6">
-        {/* <div className="flex items-center gap-3">
-          <span className="font-mono text-xs font-semibold uppercase tracking-widest text-accent">
-            Step {String(index + 1).padStart(2, "0")}
-          </span>
-          <span className="text-content-secondary">{"//"}</span>
-          <h3 className="font-heading text-xl font-bold text-content sm:text-2xl">
-            {step.title}
-          </h3>
-        </div> */}
+    <section id="process">
+      <div className="mx-auto w-full max-w-content px-6 py-20 md:px-8 md:py-28">
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <div>
+            <Eyebrow>{processRefresh.eyebrow}</Eyebrow>
+            <h2 className="mt-4 font-heading text-4xl font-semibold tracking-[-0.015em] text-content lg:text-5xl">
+              {processRefresh.heading}
+            </h2>
+          </div>
+          <p className="max-w-sm text-sm leading-relaxed text-content-secondary">{processRefresh.aside}</p>
+        </div>
 
-        <p className="mt-2 text-sm sm:text-base text-content-secondary leading-relaxed">
-          <EmphasizedText text={step.body} emphasis={step.emphasis} />
-        </p>
+        <div role="tablist" aria-label="Process steps" className="relative mt-12 grid grid-cols-5 gap-2 sm:gap-6">
+          <span aria-hidden="true" className="absolute left-0 right-0 top-6 hidden h-px bg-border-strong sm:block" />
+          {steps.map((s, idx) => {
+            const selected = idx === active;
+            return (
+              <button
+                key={s.title || idx}
+                type="button"
+                role="tab"
+                id={`step-tab-${idx}`}
+                aria-selected={selected}
+                aria-controls="step-panel"
+                onClick={() => setActive(idx)}
+                className="group relative flex flex-col items-start gap-3 text-left"
+              >
+                <span
+                  className={`flex h-12 w-12 items-center justify-center rounded-md border font-heading text-base font-semibold transition-colors duration-fast ${
+                    selected
+                      ? "border-action bg-action text-action-fg"
+                      : "border-border-strong bg-surface text-content group-hover:border-accent"
+                  }`}
+                >
+                  {String(idx + 1).padStart(2, "0")}
+                </span>
+                <span
+                  className={`hidden font-heading text-lg font-semibold sm:block ${
+                    selected ? "text-content" : "text-content-secondary group-hover:text-content"
+                  }`}
+                >
+                  {tidy(s.title)}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        <div
+          id="step-panel"
+          role="tabpanel"
+          aria-labelledby={`step-tab-${active}`}
+          className="mt-10 grid gap-6 lg:grid-cols-2"
+        >
+          <div className="flex flex-col justify-center rounded-lg bg-surface p-6 sm:p-10">
+            <span className="eyebrow">Step {String(active + 1).padStart(2, "0")}</span>
+            <h3 className="mt-3 font-heading text-3xl font-semibold text-content">{tidy(step.title)}</h3>
+            <p className="mt-4 text-lg leading-relaxed text-content-secondary">
+              <EmphasizedText text={step.body} emphasis={step.emphasis} />
+            </p>
+          </div>
+          <div className="relative min-h-[320px] overflow-hidden rounded-lg bg-surface lg:min-h-[380px]">
+            {image ? (
+              <Image src={image.src} alt={image.alt} fill sizes="(min-width: 1024px) 560px, 100vw" className="object-cover" />
+            ) : (
+              <ChatExchange
+                exchange={exchange}
+                label="A sample first message to Lespa."
+                className="absolute inset-0"
+                contentClassName="p-4"
+              />
+            )}
+          </div>
+        </div>
       </div>
 
-      {/* 2. Image displays BELOW the text (not with text overlaid on top) */}
-      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-border bg-background">
-        {exchange ? (
-          <ChatExchange
-            exchange={exchange}
-            label={`A sample first exchange for the ${step.title} step.`}
-            className="h-full"
-            contentClassName="p-4"
-          />
-        ) : (
-          <Image
-            src={image}
-            alt={step.title}
-            fill
-            sizes="(min-width: 1024px) 640px, 100vw"
-            className="object-cover transition-transform duration-500 hover:scale-105"
-          />
-        )}
+      <div className="bone-band">
+        <div className="mx-auto flex w-full max-w-content flex-col items-start gap-6 px-6 py-14 sm:flex-row sm:items-center sm:gap-10 md:px-8">
+          <RootsMark className="h-16 w-16 shrink-0" />
+          <p className="max-w-3xl font-heading text-xl leading-snug text-bone-text sm:text-2xl">
+            <EmphasizedText text={closingBody} emphasis={closingEmphasis} />
+          </p>
+        </div>
       </div>
-    </motion.div>
+    </section>
   );
 }

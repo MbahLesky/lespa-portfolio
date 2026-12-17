@@ -1,68 +1,42 @@
-"use client";
-
 import Image from "next/image";
-import { motion } from "framer-motion";
-import { EmphasizedText } from "@/components/shared/EmphasizedText";
-import { intro } from "@/content/copy";
-import { useReducedMotion } from "@/hooks/useReducedMotion";
 
+import { CornerFrame } from "@/components/brand/CornerFrame";
+import { Eyebrow } from "@/components/brand/Eyebrow";
+import { intro, introRefresh } from "@/content/copy";
+
+/**
+ * Intro (2026 refresh). The locked intro copy, split so its last sentence
+ * becomes the call to action it already is.
+ */
 export function Intro({ content }) {
-  const reducedMotion = useReducedMotion();
-
-  const fadeUp = reducedMotion
-    ? {}
-    : {
-        initial: { opacity: 0, y: 24 },
-        whileInView: { opacity: 1, y: 0 },
-        viewport: { once: true, margin: "-80px" },
-        transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] },
-      };
-
-  const bodyText = content?.introBody || intro.body;
-  const emphasisPhrases = content?.introEmphasis || intro.emphasis;
+  const body = content?.introBody || intro.body;
+  const split = body.lastIndexOf(". ");
+  const lead = split > 0 ? body.slice(0, split + 1) : body;
+  const close = split > 0 ? body.slice(split + 2) : "";
 
   return (
-    <section id="intro" className="snap-section relative overflow-hidden py-20 md:py-28">
-      <div className="relative mx-auto w-full max-w-content px-6 md:px-8">
-        <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
-          {/* Left Column: Intro Copy */}
-          <motion.div {...fadeUp} className="flex flex-col items-start">
-            {/* Eyebrow */}
-            <span className="font-mono text-xs uppercase tracking-widest text-accent">
-              {"// 01. INTRO"}
-            </span>
+    <section id="intro" className="py-20 md:py-28">
+      <div className="mx-auto grid w-full max-w-content items-center gap-12 px-6 md:px-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+        <div className="flex flex-col items-start">
+          <Eyebrow>{introRefresh.eyebrow}</Eyebrow>
+          <h2 className="mt-4 font-heading text-4xl font-semibold tracking-[-0.015em] text-content lg:text-5xl">
+            {introRefresh.heading}
+          </h2>
+          <p className="mt-6 max-w-reading text-lg leading-relaxed text-content-secondary">{lead}</p>
+          {close ? <p className="mt-6 text-lg text-accent">{close}</p> : null}
+        </div>
 
-            {/* Title */}
-            <h2 className="mt-3 font-heading text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-content">
-              Design &amp; Code As One Job
-            </h2>
-
-            {/* Intro Copy with original text and emphasis */}
-            <div className="mt-6 border-l-2 border-accent pl-5 sm:pl-6">
-              <p className="text-lg sm:text-xl font-normal text-gray-400 leading-relaxed">
-                <EmphasizedText text={bodyText} emphasis={emphasisPhrases} />
-              </p>
-            </div>
-          </motion.div>
-
-          {/* Right Column: Only Computer / Laptop Image */}
-          <motion.div
-            {...fadeUp}
-            transition={{ duration: 0.7, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-            className="relative flex flex-col items-center justify-center lg:items-end"
-          >
-            <div className="tech-card relative w-full max-w-[480px] overflow-hidden p-3 shadow-2xl">
-              <div className="relative aspect-[16/11] w-full overflow-hidden rounded-lg bg-background">
-                <Image
-                  src="/global_assets/lespa_laptop_design.webp"
-                  alt="Laptop workstation displaying design and code architecture"
-                  fill
-                  sizes="(min-width: 1024px) 480px, 100vw"
-                  className="object-cover transition-transform duration-500 hover:scale-[1.03]"
-                />
-              </div>
-            </div>
-          </motion.div>
+        <div className="relative p-4 text-accent">
+          <CornerFrame size={12} />
+          <div className="relative aspect-[16/11] w-full overflow-hidden rounded-lg bg-surface">
+            <Image
+              src="/global_assets/lespa_laptop_design.webp"
+              alt="A laptop with a brand design open in a design tool."
+              fill
+              sizes="(min-width: 1024px) 480px, 100vw"
+              className="object-contain p-4"
+            />
+          </div>
         </div>
       </div>
     </section>

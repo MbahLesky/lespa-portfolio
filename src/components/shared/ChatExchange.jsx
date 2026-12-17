@@ -81,8 +81,8 @@ export function ChatExchange({ exchange, label, className = "", contentClassName
               }`}
             >
               <motion.div
-                initial={reducedMotion ? false : { opacity: 0, y: 8 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={reducedMotion ? false : { y: 8 }}
+                whileInView={{ y: 0 }}
                 viewport={{ once: true, amount: 0.6 }}
                 transition={{
                   duration: 0.35,

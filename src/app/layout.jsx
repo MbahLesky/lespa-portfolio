@@ -1,4 +1,5 @@
 import localFont from "next/font/local";
+import { IBM_Plex_Mono } from "next/font/google";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/react";
 
@@ -33,6 +34,14 @@ const ibmPlexSans = localFont({
   display: "swap",
   preload: true,
   fallback: ["system-ui", "sans-serif"],
+});
+
+// Small labels only (eyebrows, step numbers). Never body copy or buttons.
+const ibmPlexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-mono",
+  display: "swap",
 });
 
 export const metadata = {
@@ -130,7 +139,7 @@ export const metadata = {
 
 export const viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#080c0a" },
+    { media: "(prefers-color-scheme: dark)", color: "#0e1110" },
     { media: "(prefers-color-scheme: light)", color: "#f6f2ea" },
   ],
 };
@@ -142,7 +151,7 @@ export const viewport = {
  */
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${saira.variable} ${ibmPlexSans.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${saira.variable} ${ibmPlexSans.variable} ${ibmPlexMono.variable}`} suppressHydrationWarning>
       <head>
         <meta name="p:domain_verify" content="9b933d88d227782861da74726ca75f3d" />
         {/* Structured data — who this is, what the site is, and the work on it.

@@ -14,19 +14,32 @@
  * backgrounds, onyx text and Turf Green #0D6D2B as the accent.
  */
 :root {
-  /* Brand - Tech Cyber Green */
-  --brand-light: #00ff88;
-  --brand: #00e575;
-  --brand-dark: #008f44;
-  --brand-soft: #e6f9ef;
-  --brand-muted: #8b9990;
+  /**
+   * Brand — "Calm signal" (2026 refresh). Back to the brand guide's greens:
+   * Forest #0D6D2B for fills, Leaf #2FA86A for actions and accents on dark.
+   * The neon "Tech Cyber Green" #00FF88 is retired.
+   */
+  --brand-light: #2fa86a; /* Leaf */
+  --brand: #2fa86a;
+  --brand-dark: #0d6d2b; /* Forest */
+  --brand-soft: #cfe8da;
+  --brand-muted: #9aa5a0; /* Sage */
 
   /* Neutral — dark mode */
-  --dark-background: #070b09;
-  --dark-surface: #0e1511;
-  --dark-text: #e8edea;
-  --dark-muted: #8b9990;
-  --dark-accent: #00ff88;
+  --dark-background: #0e1110; /* Ink */
+  --dark-surface: #141a17; /* Surface */
+  --dark-text: #e7ece9; /* Mist */
+  --dark-muted: #9aa5a0; /* Sage, 7.4:1 on Ink */
+  --dark-accent: #2fa86a; /* Leaf, 6.3:1 on Ink */
+
+  /* Warm band — Bone sections (About header, Process closing) */
+  --bone: #ede7db;
+  --bone-text: #0e1110;
+  --bone-muted: #4a5650; /* 6.2:1 on Bone */
+  --forest: #0d6d2b; /* 5.3:1 on Bone */
+  --indigo: #1f3a5f; /* Ndop indigo, patterns only */
+  --raised: #1e2723; /* chips, inputs and bubbles on Surface */
+  --on-forest: #f2f5f3; /* text on Forest, 5.4:1 */
 
   /* Neutral — light mode (recorded for Phase 2's theme toggle, unused now) */
   --light-background: #fafbf9;
@@ -39,31 +52,32 @@
   --accent-warm: #ede7db;
 
   /* Semantic — dark-first. Phase 1 maps these to the dark palette. */
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  /* --font-mono comes from next/font (IBM Plex Mono) in layout.jsx. */
   --background: var(--dark-background);
   --surface: var(--dark-surface);
   --text-primary: var(--dark-text);
   --text-secondary: var(--dark-muted);
   --accent: var(--dark-accent);
 
-  --border: rgba(0, 255, 136, 0.12);
-  --border-strong: rgba(0, 255, 136, 0.28);
+  /* Borders are neutral now; green is kept for signals, not outlines. */
+  --border: #24302a;
+  --border-strong: #34413a;
 
   /* Glass surfaces */
-  --glass: rgba(14, 21, 17, 0.7);
-  --glass-strong: rgba(14, 21, 17, 0.9);
-  --glass-chrome: rgba(7, 11, 9, 0.88);
+  --glass: rgba(20, 26, 23, 0.78);
+  --glass-strong: rgba(20, 26, 23, 0.94);
+  --glass-chrome: rgba(14, 17, 16, 0.9);
 
-  /* Action — CTA surfaces */
-  --action: #00ff88;
-  --action-hover: #1aff96;
-  --action-active: #00cc6a;
-  --action-fg: #050806;
+  /* Action — CTA surfaces. Leaf with Ink text (6.3:1). */
+  --action: #2fa86a;
+  --action-hover: #38b874;
+  --action-active: #26915b;
+  --action-fg: #0e1110;
 
   /* Gradients */
-  --gradient-brand-deep: linear-gradient(135deg, #00e575 0%, #008f44 100%);
-  --gradient-brand-lift: linear-gradient(135deg, #00e575 0%, #00ff88 100%);
-  --gradient-dark-surface: linear-gradient(180deg, #070b09 0%, #0a110d 100%);
+  --gradient-brand-deep: linear-gradient(135deg, #2fa86a 0%, #0d6d2b 100%);
+  --gradient-brand-lift: linear-gradient(135deg, #0d6d2b 0%, #2fa86a 100%);
+  --gradient-dark-surface: linear-gradient(180deg, #0e1110 0%, #0e1110 100%);
   --gradient-warm: linear-gradient(135deg, var(--light-background) 0%, var(--accent-warm) 100%);
 
   /**
@@ -127,8 +141,9 @@ html.light {
   --text-secondary: #4a5650;
   --accent: #0d6d2b;
 
-  --border: rgba(13, 109, 43, 0.14);
-  --border-strong: rgba(13, 109, 43, 0.32);
+  --border: #e0d9cb;
+  --border-strong: #cfc6b4;
+  --raised: #f1ece2;
 
   --glass: rgba(255, 255, 255, 0.72);
   --glass-strong: rgba(255, 255, 255, 0.92);
@@ -162,19 +177,13 @@ html.dark {
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
-
-  /**
-   * Sections settle to their own top rather than stopping wherever the gesture
-   * ran out. Proximity, not mandatory: sections taller than the viewport — About
-   * especially — still scroll freely instead of fighting the reader.
-   */
-  scroll-snap-type: y proximity;
+  /* Anchor jumps land below the fixed header. */
+  scroll-padding-top: 5rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-    scroll-snap-type: none;
   }
 }
 
@@ -238,6 +247,59 @@ textarea {
 }
 
 @layer components {
+  /* Buttons for the refreshed sections. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 10px;
+    font-family: var(--font-body), system-ui, sans-serif;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    line-height: 1.2;
+    padding: 0.875rem 1.5rem;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+
+  .btn-primary {
+    background: var(--action);
+    color: var(--action-fg);
+  }
+
+  .btn-primary:hover {
+    background: var(--action-hover);
+  }
+
+  .btn-secondary {
+    border: 1px solid var(--border-strong);
+    color: var(--text-primary);
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* Small mono label above a section heading: "02 · WORK". */
+  .eyebrow {
+    font-family: var(--font-mono), monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  /* The Bone band. Its own fixed palette, in dark and light mode alike. */
+  .bone-band {
+    background: var(--bone);
+    color: var(--bone-text);
+    --text-primary: var(--bone-text);
+    --text-secondary: var(--bone-muted);
+    --accent: var(--forest);
+    --border: #d8d0c0;
+  }
+
   /**
    * Pattern overlay — CORE VISUAL §Pattern System. Layer order is gradient
    * background → pattern at 50% → content. Blended: it carries no border and no
@@ -316,7 +378,7 @@ textarea {
    * Sections taller than the viewport opt out, so they never trap the reader.
    */
   .snap-section {
-    scroll-snap-align: start;
+    scroll-snap-align: none;
   }
 
   /**
@@ -332,10 +394,7 @@ textarea {
 
   .project-card:hover,
   .project-card:focus-within {
-    border-color: color-mix(in srgb, var(--project) 40%, transparent);
-    box-shadow:
-      0 0 0 1px color-mix(in srgb, var(--project) 24%, transparent),
-      0 32px 64px -32px color-mix(in srgb, var(--project) 45%, transparent);
+    border-color: color-mix(in srgb, var(--project) 45%, transparent);
     transform: translateY(-4px);
   }
 
@@ -434,8 +493,7 @@ textarea {
   }
 
   .tech-card:hover {
-    border-color: var(--accent-soft);
-    box-shadow: 0 0 25px -5px color-mix(in srgb, var(--accent) 20%, transparent);
+    border-color: var(--border-strong);
   }
 
   .tech-pill {
@@ -466,18 +524,20 @@ textarea {
     text-transform: uppercase;
   }
 
+  /* Kept for the work pages. No glow: a flat Leaf button. */
   .glow-btn {
     background: var(--action);
     color: var(--action-fg);
-    font-family: var(--font-mono), monospace;
+    font-family: var(--font-body), system-ui, sans-serif;
     font-weight: 600;
-    box-shadow: 0 0 20px color-mix(in srgb, var(--action) 40%, transparent);
-    transition: all 0.2s ease;
+    text-transform: none;
+    letter-spacing: 0;
+    transition: background-color 0.2s ease;
   }
 
   .glow-btn:hover {
     background: var(--action-hover);
-    box-shadow: 0 0 30px color-mix(in srgb, var(--action) 65%, transparent);
-    transform: translateY(-1px);
   }
+
+
 }

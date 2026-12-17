@@ -11,7 +11,7 @@ export const alt =
  * Dynamic OpenGraph social card generated via Next.js metadata rules.
  *
  * Blends Mbah Lesky's hero portrait with the portfolio's tech-noir aesthetic:
- * deep obsidian field (#050806), glowing emerald matrix accents (#00ff88),
+ * deep obsidian field (#0e1110), Leaf green accents (#2fa86a),
  * and clean typography.
  */
 export default function OpenGraphImage() {
@@ -32,12 +32,12 @@ export default function OpenGraphImage() {
           width: "100%",
           height: "100%",
           display: "flex",
-          backgroundColor: "#050806",
+          backgroundColor: "#0e1110",
           padding: 56,
           fontFamily: "sans-serif",
           position: "relative",
           overflow: "hidden",
-          border: "2px solid rgba(0, 255, 136, 0.25)",
+          border: "2px solid rgba(47, 168, 106, 0.25)",
         }}
       >
         {/* Radial ambient glow */}
@@ -49,7 +49,7 @@ export default function OpenGraphImage() {
             width: 600,
             height: 600,
             borderRadius: "50%",
-            background: "radial-gradient(circle, rgba(0, 255, 136, 0.16) 0%, transparent 70%)",
+            background: "radial-gradient(circle, rgba(47, 168, 106, 0.16) 0%, transparent 70%)",
           }}
         />
 
@@ -59,7 +59,7 @@ export default function OpenGraphImage() {
             position: "absolute",
             inset: 0,
             backgroundImage:
-              "linear-gradient(rgba(0, 255, 136, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 255, 136, 0.04) 1px, transparent 1px)",
+              "linear-gradient(rgba(47, 168, 106, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(47, 168, 106, 0.04) 1px, transparent 1px)",
             backgroundSize: "48px 48px",
           }}
         />
@@ -96,8 +96,8 @@ export default function OpenGraphImage() {
                   gap: 8,
                   padding: "6px 14px",
                   borderRadius: 9999,
-                  backgroundColor: "rgba(0, 255, 136, 0.08)",
-                  border: "1px solid rgba(0, 255, 136, 0.3)",
+                  backgroundColor: "rgba(47, 168, 106, 0.08)",
+                  border: "1px solid rgba(47, 168, 106, 0.3)",
                 }}
               >
                 <div
@@ -105,13 +105,12 @@ export default function OpenGraphImage() {
                     width: 8,
                     height: 8,
                     borderRadius: "50%",
-                    backgroundColor: "#00ff88",
-                    boxShadow: "0 0 10px #00ff88",
+                    backgroundColor: "#2fa86a",
                   }}
                 />
                 <span
                   style={{
-                    color: "#00ff88",
+                    color: "#2fa86a",
                     fontSize: 13,
                     fontWeight: 700,
                     letterSpacing: 2,
@@ -140,7 +139,7 @@ export default function OpenGraphImage() {
                 style={{
                   fontSize: 26,
                   fontWeight: 600,
-                  color: "#00ff88",
+                  color: "#2fa86a",
                   letterSpacing: 1,
                 }}
               >
@@ -180,7 +179,7 @@ export default function OpenGraphImage() {
               </span>
               <span
                 style={{
-                  color: "#00ff88",
+                  color: "#2fa86a",
                   fontSize: 14,
                   fontFamily: "monospace",
                   letterSpacing: 1,
@@ -201,7 +200,7 @@ export default function OpenGraphImage() {
                 padding: 10,
                 borderRadius: 16,
                 backgroundColor: "rgba(7, 11, 9, 0.9)",
-                border: "1px solid rgba(0, 255, 136, 0.35)",
+                border: "1px solid rgba(47, 168, 106, 0.35)",
                 boxShadow: "0 20px 40px rgba(0, 0, 0, 0.6)",
                 overflow: "hidden",
               }}
