@@ -1,5 +1,6 @@
 import { siteUrl } from "@/lib/site";
 import { projects } from "@/content/projects";
+import { caseStudies } from "@/content/caseStudies";
 
 /**
  * Sitemap structured strictly adhering to Next.js App Router MetadataRoute.Sitemap conventions.
@@ -25,5 +26,18 @@ export default function sitemap() {
         ...projectImages,
       ],
     },
+    {
+      url: `${siteUrl}/work`,
+      lastModified: new Date().toISOString(),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    ...caseStudies.map((study) => ({
+      url: `${siteUrl}/work/${study.slug}`,
+      lastModified: new Date().toISOString(),
+      changeFrequency: "monthly",
+      priority: 0.7,
+      images: study.images.map((image) => `${siteUrl}${image.src}`),
+    })),
   ];
 }
