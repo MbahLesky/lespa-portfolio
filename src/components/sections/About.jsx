@@ -20,7 +20,7 @@ export function About({ content }) {
         <div className="lg:sticky lg:top-28 lg:self-start">
           <Reveal className="flex flex-col gap-8">
             <figure className="tech-card overflow-hidden p-2.5 shadow-xl">
-              <div className="relative aspect-[3/4] overflow-hidden rounded-lg bg-[#070b09]">
+              <div className="relative aspect-[3/4] overflow-hidden rounded-lg bg-background">
                 <Image
                   src="/global_assets/social_share.webp"
                   alt="Mbah Lesky, known as Lespa."
@@ -34,7 +34,7 @@ export function About({ content }) {
             {/* Tool Chips: Design Tools, Development Tools, then Specializations */}
             {tools.map((group) => (
               <div key={group.heading} className="flex flex-col gap-3">
-                <h3 className="font-mono text-xs uppercase tracking-wider text-[#00ff88]">
+                <h3 className="font-mono text-xs uppercase tracking-wider text-accent">
                   {group.heading}
                 </h3>
                 <ul className="flex flex-wrap gap-2">
@@ -52,10 +52,10 @@ export function About({ content }) {
         {/* Right Column: Bio Prose, Roles, and Boundaries */}
         <div className="flex flex-col gap-12">
           <div>
-            <span className="font-mono text-xs uppercase tracking-widest text-[#00ff88]">
+            <span className="font-mono text-xs uppercase tracking-widest text-accent">
               {"// 05. ABOUT"}
             </span>
-            <h2 className="mt-3 font-heading text-3xl sm:text-4xl font-bold tracking-tight text-white">
+            <h2 className="mt-3 font-heading text-3xl sm:text-4xl font-bold tracking-tight text-content">
               The Journey Behind The Code
             </h2>
           </div>
@@ -72,12 +72,12 @@ export function About({ content }) {
           <Reveal className="grid gap-6 sm:grid-cols-2">
             {roleSplit.map((role, idx) => (
               <div key={role.heading || idx} className="tech-card flex flex-col p-6">
-                <h3 className="font-heading text-lg font-bold text-white">{role.heading}</h3>
+                <h3 className="font-heading text-lg font-bold text-content">{role.heading}</h3>
                 <ul className="mt-4 flex flex-col gap-2">
                   {role.items?.map((item) => (
                     <li
                       key={item}
-                      className="text-sm text-content-secondary before:mr-2 before:text-[#00ff88] before:content-['—']"
+                      className="text-sm text-content-secondary before:mr-2 before:text-accent before:content-['—']"
                     >
                       {item}
                     </li>
@@ -89,7 +89,7 @@ export function About({ content }) {
 
           {/* Boundaries / What I Don't Do */}
           <Reveal className="tech-card flex flex-col gap-4 p-6 sm:p-8">
-            <h3 className="font-heading text-xl font-bold text-white">
+            <h3 className="font-heading text-xl font-bold text-content">
               {boundariesHeading}
             </h3>
             <div className="flex max-w-reading flex-col gap-3">

@@ -6,6 +6,7 @@ import { LayoutGrid, Mail, Sparkles } from "lucide-react";
 
 import { nav } from "@/content/copy";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { ThemeToggle } from "@/components/theme/ThemeToggle";
 
 /**
  * Anchor nav with a scroll-progress indicator (Monilog pattern).
@@ -75,6 +76,8 @@ export function SiteHeader({ revealed = false }) {
             ))}
           </ul>
 
+          <ThemeToggle className="hidden md:flex" />
+
           {/* Desktop Right CTA: Contact */}
           <div className="hidden md:block">
             <a
@@ -98,6 +101,9 @@ export function SiteHeader({ revealed = false }) {
                 </a>
               </li>
             ))}
+            <li>
+              <ThemeToggle />
+            </li>
             <li>
               <a
                 href="#contact"

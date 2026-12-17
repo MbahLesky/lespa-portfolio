@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { ThemeToggle } from "@/components/theme/ThemeToggle";
+
 /**
  * Header for the /work pages. The home page header is anchor-based (#work,
  * #contact…), which would go nowhere here, so this one links back to the home
@@ -32,6 +34,7 @@ export function WorkHeader() {
           >
             Downloads
           </Link>
+          <ThemeToggle />
           <Link
             href="/#contact"
             className="glow-btn inline-flex items-center justify-center rounded-lg px-4 py-2 font-mono text-xs uppercase tracking-wider"

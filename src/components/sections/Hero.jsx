@@ -50,7 +50,7 @@ export function Hero({ onIntroComplete, content }) {
     return (
       <>
         {before}
-        <span className="text-[#00ff88]">
+        <span className="text-accent">
           {delimiter[0]}{highlightedText}{delimiter[1]}
         </span>
         {after}
@@ -80,11 +80,11 @@ export function Hero({ onIntroComplete, content }) {
       {/* Subtle radial glows */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-40 -left-40 h-[500px] w-[500px] rounded-full bg-[#00ff88]/5 blur-[120px]"
+        className="pointer-events-none absolute -top-40 -left-40 h-[500px] w-[500px] rounded-full bg-accent-faint blur-[120px]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 -right-40 h-[600px] w-[600px] rounded-full bg-[#00e575]/5 blur-[140px]"
+        className="pointer-events-none absolute top-1/2 -right-40 h-[600px] w-[600px] rounded-full bg-accent-faint blur-[140px]"
       />
 
       <div className="relative mx-auto w-full max-w-content px-6 md:px-8">
@@ -94,15 +94,15 @@ export function Hero({ onIntroComplete, content }) {
             {/* Chip: Designer and Developer */}
             <div className="tech-pill mb-6">
               <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#00ff88] opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-[#00ff88]" />
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
               </span>
               <span>{pill}</span>
             </div>
 
             {/* Headline: Hi, I am Lespa */}
-            <h1 className="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight text-white">
-              {greeting} <span className="text-[#00ff88]">{name}</span>
+            <h1 className="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight text-content">
+              {greeting} <span className="text-accent">{name}</span>
               <span className="sr-only"> — Mbah Lesky, Graphic Designer &amp; Software Engineer in Bamenda, Cameroon</span>
             </h1>
 
@@ -129,7 +129,7 @@ export function Hero({ onIntroComplete, content }) {
 
               <a
                 href={secondaryCta?.href || "#about"}
-                className="inline-flex items-center gap-2.5 rounded-lg border border-[#00ff88]/30 bg-[#00ff88]/10 px-6 py-3.5 font-mono text-xs uppercase tracking-wider text-[#00ff88] transition-all duration-300"
+                className="inline-flex items-center gap-2.5 rounded-lg border border-accent-soft bg-accent-faint px-6 py-3.5 font-mono text-xs uppercase tracking-wider text-accent transition-all duration-300"
               >
                 <span>{secondaryCta?.label || "About Me"}</span>
               </a>
@@ -144,7 +144,7 @@ export function Hero({ onIntroComplete, content }) {
           >
             <div className="tech-card relative w-full max-w-[420px] overflow-hidden p-3 shadow-2xl">
               {/* Creator Photo */}
-              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-lg bg-[#070b09]">
+              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-lg bg-background">
                 <Image
                   src={heroImageSrc}
                   alt={heroImageAlt}
@@ -157,10 +157,10 @@ export function Hero({ onIntroComplete, content }) {
               </div>
 
               {/* Badge below photo */}
-              <div className="mt-3 flex items-center justify-between rounded-lg border border-white/10 bg-[#080c0a]/90 p-3 backdrop-blur-md">
+              <div className="mt-3 flex items-center justify-between rounded-lg border border-border glass-strong p-3 backdrop-blur-md">
                 <div className="flex flex-col">
-                  <span className="text-sm font-semibold text-white">{badgeName}</span>
-                  <span className="font-mono text-xs text-[#00ff88]">{badgeRole}</span>
+                  <span className="text-sm font-semibold text-content">{badgeName}</span>
+                  <span className="font-mono text-xs text-accent">{badgeRole}</span>
                 </div>
                 <span className="font-mono text-xs text-content-secondary">{badgeLocation}</span>
               </div>

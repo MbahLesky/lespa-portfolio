@@ -49,12 +49,12 @@ export function Process({ content }) {
       <div className="relative mx-auto w-full max-w-content px-6 md:px-8">
         <motion.div {...fadeUp} className="flex flex-col items-start">
           {/* Eyebrow */}
-          <span className="font-mono text-xs uppercase tracking-widest text-[#00ff88]">
+          <span className="font-mono text-xs uppercase tracking-widest text-accent">
             {"// 04. PROCESS"}
           </span>
 
           {/* Heading */}
-          <h2 className="mt-3 font-heading text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white">
+          <h2 className="mt-3 font-heading text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-content">
             {sectionLabel}
           </h2>
         </motion.div>
@@ -76,20 +76,20 @@ export function Process({ content }) {
                     onClick={() => setActiveIndex(index)}
                     className={`tech-card flex w-full items-center gap-5 p-5 text-left transition-all duration-300 ${
                       selected
-                        ? "border-[#00ff88] bg-[#00ff88]/5 shadow-[0_0_20px_rgba(0,255,136,0.12)]"
-                        : "border-white/5 bg-[#0d1411]/60 hover:border-[#00ff88]/40 hover:bg-[#0d1411]"
+                        ? "border-accent bg-accent-faint shadow-[0_0_20px_rgba(0,255,136,0.12)]"
+                        : "border-border bg-surface-veil hover:border-accent-soft hover:bg-surface"
                     }`}
                   >
                     <span
                       className={`font-mono text-sm font-bold transition-colors duration-200 ${
-                        selected ? "text-[#00ff88]" : "text-content-secondary"
+                        selected ? "text-accent" : "text-content-secondary"
                       }`}
                     >
                       {String(index + 1).padStart(2, "0")}.
                     </span>
                     <span
                       className={`font-heading text-lg font-bold transition-colors duration-200 sm:text-xl ${
-                        selected ? "text-white" : "text-content-secondary"
+                        selected ? "text-content" : "text-content-secondary"
                       }`}
                     >
                       {step.title}
@@ -125,7 +125,7 @@ export function Process({ content }) {
         </div>
 
         {/* Closing Note */}
-        <motion.div {...fadeUp} className="mt-16 max-w-3xl border-t border-white/10 pt-8">
+        <motion.div {...fadeUp} className="mt-16 max-w-3xl border-t border-border pt-8">
           <p className="text-base sm:text-lg text-content-secondary leading-relaxed">
             <EmphasizedText
               text={closingBody}
@@ -159,11 +159,11 @@ function StepContent({ step, image, exchange }) {
       {/* 1. Text displays ABOVE (before) the image */}
       <div className="flex flex-col gap-2 pb-6">
         {/* <div className="flex items-center gap-3">
-          <span className="font-mono text-xs font-semibold uppercase tracking-widest text-[#00ff88]">
+          <span className="font-mono text-xs font-semibold uppercase tracking-widest text-accent">
             Step {String(index + 1).padStart(2, "0")}
           </span>
-          <span className="text-white/20">{"//"}</span>
-          <h3 className="font-heading text-xl font-bold text-white sm:text-2xl">
+          <span className="text-content-secondary">{"//"}</span>
+          <h3 className="font-heading text-xl font-bold text-content sm:text-2xl">
             {step.title}
           </h3>
         </div> */}
@@ -174,7 +174,7 @@ function StepContent({ step, image, exchange }) {
       </div>
 
       {/* 2. Image displays BELOW the text (not with text overlaid on top) */}
-      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-white/10 bg-[#070b09]">
+      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-border bg-background">
         {exchange ? (
           <ChatExchange
             exchange={exchange}

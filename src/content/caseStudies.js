@@ -29,6 +29,9 @@ const download = (slug, sizeMB, count) => ({
 export const caseStudies = [
   {
     slug: "monilog",
+    category: "Apps & Products",
+    thumb: "/work/moniilog/moniilog-01-cover.webp",
+    thumbHover: "/work/moniilog/moniilog-04-mobile.webp",
     name: "Moniilog",
     accentVar: "--project-monilog",
     tagline: "A finance app that works with no signal and no sign-up.",
@@ -83,6 +86,9 @@ export const caseStudies = [
   },
   {
     slug: "diwa",
+    category: "Brand Identity",
+    thumb: "/work/diwa/diwa-06-brand-in-use.webp",
+    thumbHover: "/work/diwa/diwa-02-before-after.webp",
     name: "Diwa",
     accentVar: "--project-diwa",
     tagline: "The mark had to say cool. Three of my concepts said fire.",
@@ -137,6 +143,9 @@ export const caseStudies = [
   },
   {
     slug: "ronixe",
+    category: "Logo Redesign",
+    thumb: "/work/ronixe/ronixe-01-cover.webp",
+    thumbHover: "/work/ronixe/ronixe-05-stationery-3d.webp",
     name: "Ronixe",
     accentVar: "--project-ronixe",
     tagline: "A mark built around momentum, not machinery.",
@@ -185,6 +194,9 @@ export const caseStudies = [
   },
   {
     slug: "qiroke",
+    category: "Brand Identity",
+    thumb: "/work/qiroke/qiroke-06-stationery-digital.webp",
+    thumbHover: "/work/qiroke/qiroke-02-brand-board.webp",
     name: "Qiroke",
     accentVar: "--project-qiroke",
     tagline: "A brand system built for a team, not a single product.",
@@ -225,6 +237,9 @@ export const caseStudies = [
   },
   {
     slug: "pikamgo",
+    category: "Apps & Products",
+    thumb: "/work/pikamgo/pikamgo-01-cover.webp",
+    thumbHover: "/work/pikamgo/pikamgo-04-brand-in-use.webp",
     name: "PikamGo",
     accentVar: "--project-pikamgo",
     tagline: "One app for pickups, errands and local delivery.",
@@ -270,6 +285,9 @@ export const caseStudies = [
   },
   {
     slug: "seed",
+    category: "Logo Redesign",
+    thumb: "/work/seed/seed-01-cover.webp",
+    thumbHover: "/work/seed/seed-05-brand-in-use.webp",
     name: "SEED",
     accentVar: "--project-seed",
     tagline: "Two chevrons, one S, and seeds sprouting at the edges.",
@@ -308,6 +326,9 @@ export const caseStudies = [
   },
   {
     slug: "smiledom",
+    category: "Apps & Products",
+    thumb: "/work/smiledom/smiledom-01-cover.webp",
+    thumbHover: "/work/smiledom/smiledom-03-patient-journey.webp",
     name: "SmileDom",
     accentVar: "--project-smiledom",
     tagline: "Stay healthy before illness starts.",
@@ -346,6 +367,9 @@ export const caseStudies = [
   },
   {
     slug: "yisi",
+    category: "Brand Identity",
+    thumb: "/work/yisi/yisi-01-cover.webp",
+    thumbHover: "/work/yisi/yisi-08-packaging.webp",
     name: "Yisi",
     accentVar: "--project-yisi",
     tagline: "A wordmark built entirely from cutlery.",
@@ -405,6 +429,9 @@ export const caseStudies = [
   },
   {
     slug: "lespa",
+    category: "Brand Identity",
+    thumb: "/work/lespa/lespa-01-cover.webp",
+    thumbHover: "/work/lespa/lespa-04-stationery.webp",
     name: "Lespa",
     accentVar: "--project-lespa",
     tagline: "Calmly confident: one identity for design and code.",
@@ -444,6 +471,9 @@ export const caseStudies = [
     download: download("lespa", 6, 6),
   },
 ];
+
+/** Home page filter order. */
+export const CATEGORIES = ["Brand Identity", "Logo Redesign", "Apps & Products"];
 
 export function getCaseStudy(slug) {
   return caseStudies.find((study) => study.slug === slug) || null;

@@ -3,6 +3,7 @@ import Script from "next/script";
 import { Analytics } from "@vercel/analytics/react";
 
 import { SiteFooter } from "@/components/layout/SiteFooter";
+import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import {
   buildJsonLd,
   jobTitle,
@@ -128,17 +129,20 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: "#080c0a",
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#080c0a" },
+    { media: "(prefers-color-scheme: light)", color: "#f6f2ea" },
+  ],
 };
 
 /**
- * Dark-first and, in Phase 1, dark-only: the `dark` class is fixed on <html> and
- * there is no theme toggle. The footer lives here rather than in the page so it
- * persists across every route.
+ * Dark-first, with a light mode from the header toggle (next-themes sets the
+ * `dark` / `light` class on <html>). The footer lives here rather than in the
+ * page so it persists across every route.
  */
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${saira.variable} ${ibmPlexSans.variable} dark`}>
+    <html lang="en" className={`${saira.variable} ${ibmPlexSans.variable}`} suppressHydrationWarning>
       <head>
         <meta name="p:domain_verify" content="9b933d88d227782861da74726ca75f3d" />
         {/* Structured data — who this is, what the site is, and the work on it.
@@ -156,8 +160,10 @@ export default function RootLayout({ children }) {
         >
           Skip to content
         </a>
-        {children}
-        <SiteFooter />
+        <ThemeProvider>
+          {children}
+          <SiteFooter />
+        </ThemeProvider>
         <Analytics />
         {/* Lexa for Lespa: the AI assistant chat bubble, served from ai.iamlespa.com. */}
         <Script src="https://ai.iamlespa.com/widget.js" data-api="https://ai.iamlespa.com" strategy="lazyOnload" />
