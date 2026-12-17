@@ -357,7 +357,7 @@ export const caseStudies = [
       ["Role", "Brand identity designer and web developer"],
       ["Scope", "Logo, brand guide, mockups, menu, flyer, social posts, website"],
       ["Stack", "Next.js, Vercel"],
-      ["Year", "2025"],
+      ["Year", "2025, updated 2026"],
     ],
     liveUrl: "https://yisi-catering-services.vercel.app",
     aspect: "16/10",
