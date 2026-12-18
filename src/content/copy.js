@@ -359,10 +359,10 @@ export const links = {
 export const heroRefresh = {
   eyebrow: "Graphic designer + software engineer · Bamenda, Cameroon",
   /**
-   * Readable in three seconds: one short line, with "feel like you" in Leaf so the eye
+   * Readable in three seconds: one short line, with "writes the code" in Leaf so the eye
    * lands on it, then a smaller second line for who does the work.
    */
-  headline: { lead: "Brands that ", accent: "feel like you", end: "." },
+  headline: { lead: "The designer who ", accent: "writes the code", end: "." },
   headlineSub: "Designed and built by one person.",
   subtext:
     "I'm Lespa. I design your identity, then build the website or app it lives in, so nothing gets lost between the designer and the developer.",
