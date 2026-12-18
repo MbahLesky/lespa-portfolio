@@ -96,6 +96,7 @@
   --pattern-url: url("/assets/patterns/pattern-dark.svg");
   --pattern-size: 1052px 1048px;
   --pattern-opacity: 0.5;
+  --pattern-reveal-url: url("/assets/patterns/pattern-reveal-dark.svg");
 
   /* Layout */
   --content-max: 1200px;
@@ -157,6 +158,7 @@ html.light {
   --gradient-dark-surface: linear-gradient(180deg, #f6f2ea 0%, #ede7db 100%);
   --pattern-url: url("/assets/patterns/pattern-light.svg");
   --pattern-opacity: 0.35;
+  --pattern-reveal-url: url("/assets/patterns/pattern-reveal-light.svg");
 
   /* Project colours, darkened to clear AA on the light background. */
   --project-monilog: #08867f;
@@ -348,6 +350,38 @@ textarea {
         color-mix(in srgb, var(--surface) 55%, transparent) 0%,
         transparent 72%
       );
+  }
+
+  /**
+   * The brand's Trace pattern (drawn from the logo's strokes), hidden until the
+   * pointer passes over it. A radial mask follows the pointer, so the pattern
+   * shows only in a soft circle around it, at low opacity. It sits under the
+   * content: cards and the Bone bands cover it, the open page shows it.
+   */
+  .pointer-pattern {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image: var(--pattern-reveal-url);
+    background-repeat: repeat;
+    background-size: 526px 524px;
+    opacity: calc(0.3 + 0.2 * var(--pointer-intensity, 0));
+    --pointer-x: 50vw;
+    --pointer-y: 50vh;
+    --pointer-intensity: 0;
+    -webkit-mask-image: radial-gradient(
+      circle calc(220px + 120px * var(--pointer-intensity)) at var(--pointer-x) var(--pointer-y),
+      black 0%,
+      rgba(0, 0, 0, 0.5) 45%,
+      transparent 100%
+    );
+    mask-image: radial-gradient(
+      circle calc(220px + 120px * var(--pointer-intensity)) at var(--pointer-x) var(--pointer-y),
+      black 0%,
+      rgba(0, 0, 0, 0.5) 45%,
+      transparent 100%
+    );
   }
 
   /**
