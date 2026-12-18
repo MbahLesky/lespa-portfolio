@@ -26,27 +26,39 @@ export function Hero({ content }) {
   const { primary, secondary } = heroRefresh.ctas;
 
   return (
-    <section id="hero" className="relative pt-28 lg:pt-32">
+    <section id="hero" className="relative pt-32 lg:pt-40">
       <div className="mx-auto w-full max-w-content px-6 md:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16">
           <div className="flex flex-col items-start">
             <Eyebrow>{heroRefresh.eyebrow}</Eyebrow>
 
-            <h1 className="mt-6 font-heading font-semibold tracking-[-0.02em] text-content">
-              <span className="block text-balance text-5xl leading-[1.02] sm:text-6xl lg:text-[5.25rem]">
-                {heroRefresh.headline.lead}
-                <span className="text-accent">{heroRefresh.headline.accent}</span>
-                {heroRefresh.headline.end}
-              </span>
-              <span className="mt-4 block text-2xl font-medium leading-snug text-content-secondary sm:text-[1.75rem]">
-                {heroRefresh.headlineSub}
-              </span>
+            <h1 className="mt-6 font-heading font-semibold leading-[1.02] tracking-[-0.02em] text-content text-[2.6rem] sm:text-6xl lg:text-[5.25rem]">
+              {heroRefresh.headline.map((part) =>
+                part.accent ? (
+                  <span key={part.text} className="text-accent">
+                    {part.text}
+                  </span>
+                ) : (
+                  part.text
+                ),
+              )}
               <span className="sr-only"> Mbah Lesky, graphic designer and software engineer in Bamenda, Cameroon.</span>
             </h1>
 
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-content-secondary">{subtext}</p>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-content-secondary sm:text-xl">{subtext}</p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3">
+            <ul className="mt-8 flex flex-wrap gap-2" aria-label="What I do">
+              {heroRefresh.skills.map((skill) => (
+                <li
+                  key={skill}
+                  className="rounded-full border border-border px-3.5 py-1.5 font-mono text-xs uppercase tracking-[0.08em] text-content-secondary"
+                >
+                  {skill}
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-10 flex flex-wrap items-center gap-3">
               <a href={primary.href} className="btn btn-primary px-7 py-4 text-base">
                 {primary.label}
               </a>
@@ -59,11 +71,6 @@ export function Hero({ content }) {
                 {secondary.label}
               </a>
             </div>
-
-            <p className="mt-6 flex items-center gap-2 text-sm text-content-secondary">
-              <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
-              {heroRefresh.availability}
-            </p>
           </div>
 
           <div className="relative mx-auto w-full max-w-[400px] p-4 text-accent lg:mx-0 lg:justify-self-end">
@@ -98,7 +105,7 @@ export function Hero({ content }) {
         </div>
       </div>
 
-      <div className="mt-16 border-y border-border lg:mt-20">
+      <div className="mt-20 border-y border-border lg:mt-28">
         <dl className="mx-auto grid w-full max-w-content grid-cols-2 gap-x-6 gap-y-8 px-6 py-8 md:px-8 lg:grid-cols-4">
           {proof.map((item) => (
             <div key={item.label} className="flex flex-col gap-1">
