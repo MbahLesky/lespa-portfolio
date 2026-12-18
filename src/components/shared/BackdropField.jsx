@@ -17,10 +17,14 @@ import { useReducedMotion } from "@/hooks/useReducedMotion";
  * rate would be wasteful. The easing is a lerp on rAF, so the light trails the
  * cursor rather than snapping to it.
  *
+ * A second layer reveals the brand's Trace pattern in a soft circle around the
+ * pointer (2026 refresh), driven by the same variables.
+ *
  * Absent for touch pointers and for reduced motion.
  */
 export function BackdropField() {
   const fieldRef = useRef(null);
+  const patternRef = useRef(null);
   const finePointer = useFinePointer();
   const reducedMotion = useReducedMotion();
   const enabled = finePointer && !reducedMotion;
@@ -28,8 +32,8 @@ export function BackdropField() {
   useEffect(() => {
     if (!enabled) return;
 
-    const field = fieldRef.current;
-    if (!field) return;
+    const layers = [fieldRef.current, patternRef.current].filter(Boolean);
+    if (!layers.length) return;
 
     // Start centred so the light does not fly in from a corner.
     const target = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
@@ -56,9 +60,11 @@ export function BackdropField() {
       eased.y += (target.y - eased.y) * 0.08;
       intensity += (targetIntensity - intensity) * 0.06;
 
-      field.style.setProperty("--pointer-x", `${eased.x}px`);
-      field.style.setProperty("--pointer-y", `${eased.y}px`);
-      field.style.setProperty("--pointer-intensity", intensity.toFixed(3));
+      for (const layer of layers) {
+        layer.style.setProperty("--pointer-x", `${eased.x}px`);
+        layer.style.setProperty("--pointer-y", `${eased.y}px`);
+        layer.style.setProperty("--pointer-intensity", intensity.toFixed(3));
+      }
 
       frame = window.requestAnimationFrame(render);
     };
@@ -80,5 +86,10 @@ export function BackdropField() {
 
   if (!enabled) return null;
 
-  return <div ref={fieldRef} aria-hidden="true" className="pointer-field" />;
+  return (
+    <>
+      <div ref={fieldRef} aria-hidden="true" className="pointer-field" />
+      <div ref={patternRef} aria-hidden="true" className="pointer-pattern" />
+    </>
+  );
 }

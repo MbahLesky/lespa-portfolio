@@ -32,8 +32,15 @@ export function Hero({ content }) {
           <div className="flex flex-col items-start">
             <Eyebrow>{heroRefresh.eyebrow}</Eyebrow>
 
-            <h1 className="mt-6 text-balance font-heading text-[2.5rem] font-semibold leading-[1.05] tracking-[-0.02em] text-content sm:text-5xl lg:text-[4.25rem]">
-              {heroRefresh.headline}
+            <h1 className="mt-6 font-heading font-semibold tracking-[-0.02em] text-content">
+              <span className="block text-balance text-5xl leading-[1.02] sm:text-6xl lg:text-[5.25rem]">
+                {heroRefresh.headline.lead}
+                <span className="text-accent">{heroRefresh.headline.accent}</span>
+                {heroRefresh.headline.end}
+              </span>
+              <span className="mt-4 block text-2xl font-medium leading-snug text-content-secondary sm:text-[1.75rem]">
+                {heroRefresh.headlineSub}
+              </span>
               <span className="sr-only"> Mbah Lesky, graphic designer and software engineer in Bamenda, Cameroon.</span>
             </h1>
 

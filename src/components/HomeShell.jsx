@@ -9,6 +9,7 @@ import { LexaStrip } from "@/components/sections/LexaStrip";
 import { Process } from "@/components/sections/Process";
 import { SelectedWork } from "@/components/sections/SelectedWork";
 import { WhatIDo } from "@/components/sections/WhatIDo";
+import { BackdropField } from "@/components/shared/BackdropField";
 
 /**
  * The home page (2026 "Calm signal" refresh).
@@ -23,11 +24,13 @@ import { WhatIDo } from "@/components/sections/WhatIDo";
  * 8. Contact
  *
  * Content is on screen without waiting for animation: no section starts hidden.
- * The cursor follower and the pointer light are gone.
+ * The pointer light follows the mouse and reveals the brand pattern around it.
  */
 export function HomeShell({ projects, siteContent }) {
   return (
     <>
+      {/* Behind everything: the pointer light and the pattern it reveals. */}
+      <BackdropField />
       <SiteHeader />
       <main id="main" className="relative z-10">
         <Hero content={siteContent} />
