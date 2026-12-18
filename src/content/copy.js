@@ -357,20 +357,24 @@ export const links = {
 };
 
 export const heroRefresh = {
-  eyebrow: "Graphic designer + software engineer · Bamenda, Cameroon",
+  eyebrow: "Lespa · Bamenda, Cameroon",
   /**
-   * Readable in three seconds: one short line, with "writes the code" in Leaf so the eye
-   * lands on it, then a smaller second line for who does the work.
+   * Readable in three seconds. Only the two words that say who Lespa is,
+   * "designer" and "code", take the Leaf accent.
    */
-  headline: { lead: "The designer who ", accent: "writes the code", end: "." },
-  headlineSub: "Designed and built by one person.",
-  subtext:
-    "I'm Lespa. I design your identity, then build the website or app it lives in, so nothing gets lost between the designer and the developer.",
+  headline: [
+    { text: "The " },
+    { text: "designer", accent: true },
+    { text: " who writes " },
+    { text: "code", accent: true },
+    { text: "." },
+  ],
+  subtext: "I design your brand, then build the website or app it lives in.",
+  skills: ["Brand identity", "UI/UX design", "Web apps", "Mobile apps"],
   ctas: {
     primary: { label: "Start a project", href: "#contact" },
     secondary: { label: "Chat on WhatsApp", href: links.whatsapp },
   },
-  availability: "Taking new projects. I reply within a day.",
   badge: { name: "Mbah Lesky", role: "Designer and developer" },
 };
 
