@@ -488,6 +488,7 @@ export const footerRefresh = {
   tagline: "Brands and products that feel like you, designed and built by hand in Bamenda.",
   site: [
     { label: "Work", href: "/#work" },
+    { label: "Products", href: "/products" },
     { label: "Services", href: "/#what-i-do" },
     { label: "Process", href: "/#process" },
     { label: "About", href: "/#about" },

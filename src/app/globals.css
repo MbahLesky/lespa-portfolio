@@ -117,6 +117,7 @@
   --project-seed: #4a92ce;
   --project-smiledom: #bfd101;
   --project-lespa: #2fa86a;
+  --project-zivybb: #a78bfa;
 
   /**
    * Translucent shades. Tailwind's slash-opacity syntax cannot be applied to a
@@ -170,6 +171,7 @@ html.light {
   --project-seed: #2f6fa8;
   --project-smiledom: #667100;
   --project-lespa: #0d6d2b;
+  --project-zivybb: #6d3fd4;
 }
 
 html.dark {
