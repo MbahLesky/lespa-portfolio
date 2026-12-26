@@ -32,6 +32,12 @@ export default function sitemap() {
       changeFrequency: "monthly",
       priority: 0.8,
     },
+    {
+      url: `${siteUrl}/products`,
+      lastModified: new Date().toISOString(),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
     ...caseStudies.map((study) => ({
       url: `${siteUrl}/work/${study.slug}`,
       lastModified: new Date().toISOString(),

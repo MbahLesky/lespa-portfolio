@@ -20,6 +20,7 @@ import { openLexa } from "@/lib/lexa";
  */
 const LINKS = [
   { label: "Work", href: "#work" },
+  { label: "Products", href: "/products" },
   { label: "Services", href: "#what-i-do" },
   { label: "Process", href: "#process" },
   { label: "About", href: "#about" },

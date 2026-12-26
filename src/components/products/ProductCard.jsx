@@ -1,0 +1,120 @@
+import Image from "next/image";
+import { ChevronDown, Download } from "lucide-react";
+
+const dateFormat = new Intl.DateTimeFormat("en-GB", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: "UTC",
+});
+
+/**
+ * One app, laid out like a store listing: icon, name and one line when closed;
+ * download, screenshots and details when open. A native <details>, so it opens
+ * by keyboard and without JavaScript.
+ */
+export function ProductCard({ product }) {
+  const { release } = product;
+  const facts = [
+    ["Version", release.version],
+    ["Updated", dateFormat.format(new Date(release.date))],
+    ["Size", release.size],
+    ["Requires", product.requires],
+  ];
+
+  return (
+    <details
+      id={product.slug}
+      style={{ "--project": `var(${product.accentVar})` }}
+      className="group scroll-mt-28 overflow-hidden rounded-2xl border border-border bg-surface transition-colors open:border-project-soft hover:border-project-soft"
+    >
+      <summary className="flex cursor-pointer list-none items-center rounded-2xl focus-visible:-outline-offset-2 gap-4 p-5 sm:gap-6 sm:p-6 [&::-webkit-details-marker]:hidden">
+        <Image
+          src={product.icon}
+          alt=""
+          width={96}
+          height={96}
+          className="h-16 w-16 shrink-0 sm:h-24 sm:w-24"
+        />
+        <div className="min-w-0 flex-1">
+          <h2 className="font-heading text-2xl font-semibold text-content">{product.name}</h2>
+          <p className="mt-1 text-sm text-project">
+            {product.category} · {product.platform}
+          </p>
+          <p className="mt-2 text-sm leading-relaxed text-content-secondary">{product.tagline}</p>
+        </div>
+        <ChevronDown
+          className="h-5 w-5 shrink-0 text-content-secondary transition-transform group-open:rotate-180 motion-reduce:transition-none"
+          aria-hidden="true"
+        />
+      </summary>
+
+      <div className="border-t border-border p-5 sm:p-6">
+        <a href={release.file} download className="btn btn-primary w-full sm:w-auto">
+          <Download className="h-4 w-4" aria-hidden="true" />
+          Download for {product.platform}
+        </a>
+
+        <dl className="mt-6 flex flex-wrap gap-x-10 gap-y-4">
+          {facts.map(([label, value]) => (
+            <div key={label}>
+              <dt className="text-xs text-content-secondary">{label}</dt>
+              <dd className="mt-1 text-sm text-content">{value}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <ul
+          aria-label={`${product.name} screenshots`}
+          tabIndex={0}
+          className="mt-8 flex snap-x gap-4 overflow-x-auto pb-2"
+        >
+          {product.screenshots.map((shot) => (
+            <li key={shot.src} className="w-44 shrink-0 snap-start sm:w-56">
+              <Image
+                src={shot.src}
+                alt={shot.alt}
+                width={720}
+                height={1520}
+                sizes="(min-width: 640px) 224px, 176px"
+                className="h-auto w-full rounded-xl border border-border"
+              />
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-8 grid gap-8 md:grid-cols-2">
+          <section>
+            <h3 className="font-heading text-lg font-semibold text-content">About this app</h3>
+            <p className="mt-3 text-sm leading-relaxed text-content-secondary">{product.description}</p>
+            <BulletList items={product.features} />
+          </section>
+          <div className="grid content-start gap-8">
+            <section>
+              <h3 className="font-heading text-lg font-semibold text-content">What&apos;s new</h3>
+              <BulletList items={release.notes} />
+            </section>
+            <section>
+              <h3 className="font-heading text-lg font-semibold text-content">How to install</h3>
+              <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-content-secondary">
+                <li>Download the file on your Android phone and open it.</li>
+                <li>If Android asks, allow your browser to install apps.</li>
+                <li>Tap Install. To update later, download again and install over it.</li>
+              </ol>
+            </section>
+          </div>
+        </div>
+      </div>
+    </details>
+  );
+}
+
+function BulletList({ items }) {
+  return (
+    <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-content-secondary marker:text-project">
+      {items.map((item) => (
+        <li key={item}>{item}</li>
+      ))}
+    </ul>
+  );
+}
