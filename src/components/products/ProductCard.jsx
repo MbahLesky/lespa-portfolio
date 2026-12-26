@@ -13,13 +13,14 @@ const dateFormat = new Intl.DateTimeFormat("en-GB", {
  * download, screenshots and details when open. A native <details>, so it opens
  * by keyboard and without JavaScript.
  */
-export function ProductCard({ product, release }) {
+export function ProductCard({ product }) {
+  const { release } = product;
   const facts = [
     ["Version", release.version],
-    ["Updated", release.publishedAt && dateFormat.format(new Date(release.publishedAt))],
-    ["Size", release.sizeMB && `${release.sizeMB} MB`],
+    ["Updated", dateFormat.format(new Date(release.date))],
+    ["Size", release.size],
     ["Requires", product.requires],
-  ].filter(([, value]) => value);
+  ];
 
   return (
     <details
@@ -49,7 +50,7 @@ export function ProductCard({ product, release }) {
       </summary>
 
       <div className="border-t border-border p-5 sm:p-6">
-        <a href={release.downloadUrl} className="btn btn-primary w-full sm:w-auto">
+        <a href={release.file} download className="btn btn-primary w-full sm:w-auto">
           <Download className="h-4 w-4" aria-hidden="true" />
           Download for {product.platform}
         </a>
@@ -89,12 +90,10 @@ export function ProductCard({ product, release }) {
             <BulletList items={product.features} />
           </section>
           <div className="grid content-start gap-8">
-            {release.notes?.length > 0 && (
-              <section>
-                <h3 className="font-heading text-lg font-semibold text-content">What&apos;s new</h3>
-                <BulletList items={release.notes} />
-              </section>
-            )}
+            <section>
+              <h3 className="font-heading text-lg font-semibold text-content">What&apos;s new</h3>
+              <BulletList items={release.notes} />
+            </section>
             <section>
               <h3 className="font-heading text-lg font-semibold text-content">How to install</h3>
               <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-content-secondary">

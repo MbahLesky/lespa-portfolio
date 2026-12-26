@@ -1,7 +1,6 @@
 import { WorkHeader } from "@/components/work/WorkHeader";
 import { ProductCard } from "@/components/products/ProductCard";
 import { products } from "@/content/products";
-import { getLatestRelease } from "@/lib/releases";
 
 export const metadata = {
   title: "Products",
@@ -9,9 +8,7 @@ export const metadata = {
   alternates: { canonical: "/products" },
 };
 
-export default async function ProductsPage() {
-  const releases = await Promise.all(products.map(getLatestRelease));
-
+export default function ProductsPage() {
   return (
     <>
       <WorkHeader />
@@ -24,8 +21,8 @@ export default async function ProductsPage() {
             Apps I design and build. Open one to see it and download it.
           </p>
           <div className="mt-12 grid gap-6">
-            {products.map((product, index) => (
-              <ProductCard key={product.slug} product={product} release={releases[index]} />
+            {products.map((product) => (
+              <ProductCard key={product.slug} product={product} />
             ))}
           </div>
         </div>

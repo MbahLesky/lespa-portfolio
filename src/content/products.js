@@ -1,9 +1,9 @@
 /**
  * The apps on /products.
  *
- * To publish an update, publish a GitHub release in the app's repo with the APK
- * attached under the same file name (`apkName`). The page reads the version,
- * date, size and "What's new" from the latest release, so nothing changes here.
+ * To publish an update, replace the APK in /public/products/<slug>/ with the new
+ * one and update `release`. Sign every update with the same key, or phones will
+ * refuse to install it over the old version.
  *
  * To add an app, add an entry and put its icon and screenshots in
  * /public/products/<slug>/.
@@ -32,8 +32,20 @@ export const products = [
       { src: "/products/zivybb/library.webp", alt: "Zivybb's song library with search, tabs and a mini player." },
       { src: "/products/zivybb/rhythm.webp", alt: "Zivybb's rhythm mode with tiles falling in four lanes." },
     ],
-    repo: "MbahLesky/Zivybb-Music-Player",
-    apkName: "zivybb.apk",
     requires: "Android 7.0 or newer",
+    release: {
+      version: "1.5.0",
+      date: "2026-12-26",
+      size: "44 MB",
+      file: "/products/zivybb/zivybb-1.5.0.apk",
+      notes: [
+        "Rhythm mode now shows its falling tiles",
+        "Rewinding or repeating a song in rhythm mode starts a new run",
+        "Import a backup file in Settings, under Backup & Restore",
+        "Backups now keep your rhythm-mode bests",
+        "Open playlists update as you add, remove or reorder songs",
+        "Moved files no longer show up twice",
+      ],
+    },
   },
 ];

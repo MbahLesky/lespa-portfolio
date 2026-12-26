@@ -31,7 +31,7 @@ Phase 3. Dark mode is fixed on `<html>`; there is no theme toggle in Phase 1.
 | `src/app/globals.css` | Every design token, as CSS variables from `docs/core-visual.md`. |
 | `tailwind.config.ts` | Maps Tailwind tokens onto those variables. No hex literals. |
 | `src/content/copy.js` | Every word on the page, verbatim from the locked copy doc. |
-| `src/content/products.js` | The apps on `/products`. Publishing a GitHub release in the app's repo updates its card. |
+| `src/content/products.js` | The apps on `/products`. To publish an update, replace the APK in `public/products/` and edit `release`. |
 | `src/content/projects.js` | The six projects, their per-project brand colours and live URLs. |
 | `src/components/sections/` | One component per section. |
 | `src/components/shared/` | Typewriter, cursor-follow, scroll reveal, pattern backdrop, emphasis. |
