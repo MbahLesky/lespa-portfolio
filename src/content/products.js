@@ -85,4 +85,37 @@ export const products = [
       ],
     },
   },
+  {
+    slug: "contact-daily",
+    name: "Contact Daily",
+    category: "Contact reminders",
+    platform: "Android",
+    tagline: "Keep in touch with your people, a few each day.",
+    description:
+      "Contact Daily picks a few people from your contacts each day, starting with those you haven't contacted in a while. Call or message them from the app, note what you talked about, and see it the next time they come up.",
+    features: [
+      "A fresh list each day, with family coming up more often than acquaintances",
+      "Opens WhatsApp, a text or a call, with a message ready to edit",
+      "Notes on what you talked about, shown next time",
+      "Birthdays from your contacts, and daily reminders with names",
+      "A home screen widget showing who is left today",
+      "Your contacts and notes stay on your phone, with backups you control",
+    ],
+    icon: "/products/contact-daily/icon.webp",
+    // The blue from the app icon.
+    accentVar: "--project-contact-daily",
+    screenshots: [
+      { src: "/products/contact-daily/today.webp", alt: "Contact Daily's Today screen: a ring of five people, two of them contacted." },
+      { src: "/products/contact-daily/people.webp", alt: "Contact Daily's list of today's people with WhatsApp, text and call buttons." },
+      { src: "/products/contact-daily/stats.webp", alt: "Contact Daily's Stats screen with the last 30 days and a grid of daily activity." },
+    ],
+    requires: "Android 7.0 or newer",
+    release: {
+      version: "1.1.0",
+      date: "2026-12-28",
+      size: "57 MB",
+      file: "/products/contact-daily/contact-daily-1.1.0.apk",
+      notes: ["First public release"],
+    },
+  },
 ];
