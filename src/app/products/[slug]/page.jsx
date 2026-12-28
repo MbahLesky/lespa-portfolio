@@ -8,7 +8,7 @@ import { LinkList } from "@/components/shared/LinkList";
 import { WorkHeader } from "@/components/work/WorkHeader";
 import { getProduct, products } from "@/content/products";
 import { servicesForProduct } from "@/content/services";
-import { pageMetadata, productJsonLd } from "@/lib/seo";
+import { pageMetadata, productJsonLd, shareImage } from "@/lib/seo";
 
 export const dynamicParams = false;
 
@@ -20,7 +20,8 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const product = getProduct(slug);
   if (!product) return {};
-  return pageMetadata({ ...product.seo, path: `/products/${product.slug}` });
+  const path = `/products/${product.slug}`;
+  return pageMetadata({ ...product.seo, path, image: shareImage(path, `${product.name}: ${product.heading}`) });
 }
 
 export default async function ProductPage({ params }) {
