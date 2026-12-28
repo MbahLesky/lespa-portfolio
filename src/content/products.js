@@ -183,11 +183,11 @@ export const products = [
     ],
     requires: "Android 7.0 or newer",
     release: {
-      version: "1.0.0",
+      version: "1.0.1",
       date: "2026-12-28",
       size: "74 MB",
-      file: "/products/quoteify/quoteify-1.0.0.apk",
-      notes: ["First public release"],
+      file: "/products/quoteify/quoteify-1.0.1.apk",
+      notes: ["Updated credits on the About screen"],
     },
   },
   {
