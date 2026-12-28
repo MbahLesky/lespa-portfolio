@@ -81,6 +81,17 @@ export const productsJsonLd = () =>
     itemList("Apps by Lespa", products.map((p) => [p.name, `/products/${p.slug}`])),
   );
 
+/** Only for an app people can get: nothing is offered before it is out. */
+const releaseJsonLd = (release) => ({
+  softwareVersion: release.version,
+  dateModified: release.date,
+  // An app with several downloads has no single size or file to state.
+  ...(release.file
+    ? { fileSize: release.size, downloadUrl: abs(release.file) }
+    : { downloadUrl: release.downloads.map((d) => abs(d.file)) }),
+  offers: { "@type": "Offer", price: 0, priceCurrency: "XAF" },
+});
+
 export const productJsonLd = (product) =>
   graph(breadcrumb([["Products", "/products"], [product.name, `/products/${product.slug}`]]), {
     "@type": "SoftwareApplication",
@@ -92,14 +103,8 @@ export const productJsonLd = (product) =>
     screenshot: product.screenshots.map((shot) => abs(shot.src)),
     applicationCategory: product.appCategory,
     operatingSystem: product.requires,
-    softwareVersion: product.release.version,
-    dateModified: product.release.date,
-    // An app with several downloads has no single size or file to state.
-    ...(product.release.file
-      ? { fileSize: product.release.size, downloadUrl: abs(product.release.file) }
-      : { downloadUrl: product.release.downloads.map((d) => abs(d.file)) }),
+    ...(product.release ? releaseJsonLd(product.release) : {}),
     featureList: product.features,
-    offers: { "@type": "Offer", price: 0, priceCurrency: "XAF" },
     author: PERSON,
     publisher: ORGANIZATION,
   });

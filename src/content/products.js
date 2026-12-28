@@ -11,6 +11,9 @@
  *
  * An app with more than one file to download lists them in `release.downloads`
  * instead of `release.file`, each with its own size and install steps.
+ *
+ * An app that isn't out yet has a `status` and no `release`. Its page shows the
+ * status in place of the download. To launch it, swap `status` for `release`.
  */
 export const products = [
   {
@@ -306,6 +309,45 @@ export const products = [
         "Save the people you scan to your contacts",
         "Share your contact as a picture or a contact file",
       ],
+    },
+  },
+  {
+    slug: "njangi-hub",
+    name: "NjangiHub",
+    heading: "Njangi and tontine app for savings groups",
+    seo: {
+      title: "NjangiHub: Njangi & Tontine App for Groups",
+      description:
+        "NjangiHub keeps the book for your njangi or tontine: who has paid, who still owes and whose turn is next. In English and French. Coming to Android.",
+    },
+    category: "Savings groups",
+    platform: "Android",
+    // schema.org category, read by search engines only.
+    appCategory: "FinanceApplication",
+    tagline: "Keep the book for your njangi: who has paid, and whose turn is next.",
+    description:
+      "NjangiHub replaces the notebook a njangi treasurer keeps. Add your members, set the order of turns, and record each contribution as it comes in. Everyone in the group sees the same record. It keeps the book only: no money passes through the app.",
+    features: [
+      "A ring that shows who has paid this round and who receives the pot",
+      "Order of turns set by hand or drawn by lots",
+      "Part payments, late payments and fines",
+      "Reminders, receipts and round summaries to send on WhatsApp",
+      "Members don't need the app: the treasurer can add them by name",
+      "A history where mistakes are corrected in the open, never erased",
+      "English and French",
+    ],
+    icon: "/products/njangi-hub/icon.webp",
+    // The marigold (dark theme) and cocoa (light theme) from the app.
+    accentVar: "--project-njangi-hub",
+    screenshots: [
+      { src: "/products/njangi-hub/round.webp", alt: "NjangiHub's Round screen: a ring of six members, how much has been collected and who receives this round." },
+      { src: "/products/njangi-hub/order.webp", alt: "NjangiHub's Order screen with six numbered members and a Draw lots button." },
+      { src: "/products/njangi-hub/history.webp", alt: "NjangiHub's History screen listing contributions, a fine and a pot handed over." },
+    ],
+    requires: "Android 7.0 or newer",
+    status: {
+      label: "In testing",
+      note: "NjangiHub isn't out yet. The download will be on this page when testing is done.",
     },
   },
 ];

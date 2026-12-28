@@ -122,6 +122,7 @@
   --project-quoteify: #ff7a52;
   --project-pocketdeck: #ffc53d;
   --project-dg-contact: #ffc94d;
+  --project-njangi-hub: #ff9d0a;
 
   /**
    * Translucent shades. Tailwind's slash-opacity syntax cannot be applied to a
@@ -180,6 +181,7 @@ html.light {
   --project-quoteify: #c93a14;
   --project-pocketdeck: #8a5a00;
   --project-dg-contact: #1f2a7a;
+  --project-njangi-hub: #8a4b00;
 }
 
 html.dark {

@@ -42,7 +42,9 @@ export function ProductCard({ product }) {
           <p className="mt-1 text-sm text-project">
             {product.category} · {product.platform}
           </p>
-          <p className="mt-1 text-sm text-content">Latest version {release.version}</p>
+          <p className="mt-1 text-sm text-content">
+            {release ? `Latest version ${release.version}` : product.status.label}
+          </p>
           <p className="mt-2 text-sm leading-relaxed text-content-secondary">{product.tagline}</p>
         </div>
         <ChevronDown
@@ -66,28 +68,39 @@ export function ProductCard({ product }) {
 
 /** Download, facts, screenshots, features and install steps. Also the body of /products/[slug]. */
 export function ProductDetails({ product, headingLevel: Heading = "h3" }) {
-  const { release } = product;
-  const downloads = release.downloads ?? [
-    { platform: product.platform, size: release.size, file: release.file, steps: androidSteps },
-  ];
+  const { release, status } = product;
+  // An app that isn't out yet has no release, so nothing to download or install.
+  const downloads = release
+    ? release.downloads ?? [
+        { platform: product.platform, size: release.size, file: release.file, steps: androidSteps },
+      ]
+    : [];
   const several = downloads.length > 1;
   const facts = [
-    ["Latest version", release.version],
-    ["Updated", dateFormat.format(new Date(release.date))],
-    ["Size", downloads.map((d) => (several ? `${d.platform} ${d.size}` : d.size)).join(", ")],
+    ...(release
+      ? [
+          ["Latest version", release.version],
+          ["Updated", dateFormat.format(new Date(release.date))],
+          ["Size", downloads.map((d) => (several ? `${d.platform} ${d.size}` : d.size)).join(", ")],
+        ]
+      : [["Status", status.label]]),
     ["Requires", product.requires],
   ];
 
   return (
     <>
-      <div className="flex flex-wrap gap-4">
-        {downloads.map((d) => (
-          <a key={d.file} href={d.file} download className="btn btn-primary w-full sm:w-auto">
-            <Download className="h-4 w-4" aria-hidden="true" />
-            Download for {d.platform}
-          </a>
-        ))}
-      </div>
+      {release ? (
+        <div className="flex flex-wrap gap-4">
+          {downloads.map((d) => (
+            <a key={d.file} href={d.file} download className="btn btn-primary w-full sm:w-auto">
+              <Download className="h-4 w-4" aria-hidden="true" />
+              Download for {d.platform}
+            </a>
+          ))}
+        </div>
+      ) : (
+        <p className="max-w-reading text-content">{status.note}</p>
+      )}
 
       <dl className="mt-6 flex flex-wrap gap-x-10 gap-y-4">
         {facts.map(([label, value]) => (
@@ -126,25 +139,27 @@ export function ProductDetails({ product, headingLevel: Heading = "h3" }) {
           <p className="mt-3 text-sm leading-relaxed text-content-secondary">{product.description}</p>
           <BulletList items={product.features} />
         </section>
-        <div className="grid content-start gap-8">
-          <section>
-            <Heading className="font-heading text-lg font-semibold text-content">What&apos;s new</Heading>
-            <BulletList items={release.notes} />
-          </section>
-          <section>
-            <Heading className="font-heading text-lg font-semibold text-content">How to install</Heading>
-            {downloads.map((d) => (
-              <div key={d.file} className="mt-3">
-                {several && <p className="text-sm font-semibold text-content">{d.platform}</p>}
-                <ol className="mt-2 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-content-secondary">
-                  {d.steps.map((step) => (
-                    <li key={step}>{step}</li>
-                  ))}
-                </ol>
-              </div>
-            ))}
-          </section>
-        </div>
+        {release && (
+          <div className="grid content-start gap-8">
+            <section>
+              <Heading className="font-heading text-lg font-semibold text-content">What&apos;s new</Heading>
+              <BulletList items={release.notes} />
+            </section>
+            <section>
+              <Heading className="font-heading text-lg font-semibold text-content">How to install</Heading>
+              {downloads.map((d) => (
+                <div key={d.file} className="mt-3">
+                  {several && <p className="text-sm font-semibold text-content">{d.platform}</p>}
+                  <ol className="mt-2 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-content-secondary">
+                    {d.steps.map((step) => (
+                      <li key={step}>{step}</li>
+                    ))}
+                  </ol>
+                </div>
+              ))}
+            </section>
+          </div>
+        )}
       </div>
     </>
   );
