@@ -118,4 +118,38 @@ export const products = [
       notes: ["First public release"],
     },
   },
+  {
+    slug: "quoteify",
+    name: "Quoteify",
+    category: "Quote cards",
+    platform: "Android",
+    tagline: "Write quotes, keep the ones you love, and turn them into cards to share.",
+    description:
+      "Quoteify keeps your own quotes and your favorites in one place. Style any of them with a template, a gradient or a photo, then share it as text or as an image sized for a post or a story.",
+    features: [
+      "Your own quotes, favorites and new ones to discover",
+      "Card templates, fonts, gradients and free photos",
+      "Images sized for posts and stories",
+      "Tags, search and sorting",
+      "A quote of the day on your home screen, with an optional daily notification",
+      "Your quotes stay on your phone, and export to a CSV file",
+      "English, French and Spanish",
+    ],
+    icon: "/products/quoteify/icon.webp",
+    // The vermilion from the app icon.
+    accentVar: "--project-quoteify",
+    screenshots: [
+      { src: "/products/quoteify/my-quotes.webp", alt: "Quoteify's My quotes screen with quotes on colored cards and tags to filter by." },
+      { src: "/products/quoteify/templates.webp", alt: "Quoteify's Customize screen with a quote on a sunset gradient and a row of templates." },
+      { src: "/products/quoteify/discover.webp", alt: "Quoteify's Discover screen with the quote of the day and more quotes by topic." },
+    ],
+    requires: "Android 7.0 or newer",
+    release: {
+      version: "1.0.0",
+      date: "2026-12-28",
+      size: "74 MB",
+      file: "/products/quoteify/quoteify-1.0.0.apk",
+      notes: ["First public release"],
+    },
+  },
 ];
