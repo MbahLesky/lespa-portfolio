@@ -5,7 +5,12 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 
 import { WorkHeader } from "@/components/work/WorkHeader";
 import { DownloadButton } from "@/components/work/DownloadButton";
+import { JsonLd } from "@/components/shared/JsonLd";
+import { LinkList } from "@/components/shared/LinkList";
 import { caseStudies, getCaseStudy, getNextCaseStudy } from "@/content/caseStudies";
+import { products } from "@/content/products";
+import { servicesForWork } from "@/content/services";
+import { caseStudyJsonLd, pageMetadata } from "@/lib/seo";
 
 export const dynamicParams = false;
 
@@ -17,18 +22,12 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const study = getCaseStudy(slug);
   if (!study) return {};
-  const cover = study.images[0]?.src;
-  return {
-    title: `${study.name} case study`,
-    description: study.summary,
-    alternates: { canonical: `/work/${study.slug}` },
-    openGraph: {
-      title: `${study.name} — ${study.tagline}`,
-      description: study.summary,
-      url: `/work/${study.slug}`,
-      images: cover ? [{ url: cover }] : undefined,
-    },
-  };
+  const cover = study.images[0];
+  return pageMetadata({
+    ...study.seo,
+    path: `/work/${study.slug}`,
+    image: cover && { url: cover.src, alt: cover.alt },
+  });
 }
 
 export default async function CaseStudyPage({ params }) {
@@ -42,6 +41,7 @@ export default async function CaseStudyPage({ params }) {
 
   return (
     <>
+      <JsonLd data={caseStudyJsonLd(study)} />
       <WorkHeader />
       <main
         id="main"
@@ -58,6 +58,9 @@ export default async function CaseStudyPage({ params }) {
           </Link>
           <h1 className="mt-4 font-heading text-4xl font-semibold tracking-tight text-content sm:text-5xl lg:text-6xl">
             {study.name}
+            <span className="mt-3 block max-w-reading text-xl font-medium leading-snug tracking-normal text-project sm:text-2xl">
+              {study.heading}
+            </span>
           </h1>
           <p className="mt-4 max-w-reading text-lg text-content-secondary sm:text-xl">
             {study.tagline}
@@ -165,6 +168,16 @@ export default async function CaseStudyPage({ params }) {
               <DownloadButton download={study.download} name={study.name} />
             </section>
           )}
+
+          <LinkList
+            heading="Services on this project"
+            links={[
+              ...servicesForWork(study.slug).map((service) => [service.name, `/services/${service.slug}`]),
+              ...products
+                .filter((product) => product.caseStudy === study.slug)
+                .map((product) => [`Download ${product.name}`, `/products/${product.slug}`]),
+            ]}
+          />
 
           {/* Next project */}
           <Link

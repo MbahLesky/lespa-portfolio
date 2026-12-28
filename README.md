@@ -32,6 +32,7 @@ Phase 3. Dark mode is fixed on `<html>`; there is no theme toggle in Phase 1.
 | `tailwind.config.ts` | Maps Tailwind tokens onto those variables. No hex literals. |
 | `src/content/copy.js` | Every word on the page, verbatim from the locked copy doc. |
 | `src/content/products.js` | The apps on `/products`. To publish an update, replace the APK in `public/products/` and edit `release`. |
+| `src/content/services.js` | The services at `/services`, one page each. |
 | `src/content/projects.js` | The six projects, their per-project brand colours and live URLs. |
 | `src/components/sections/` | One component per section. |
 | `src/components/shared/` | Typewriter, cursor-follow, scroll reveal, pattern backdrop, emphasis. |
@@ -105,11 +106,16 @@ test end to end before launch.
 
 ## SEO
 
-`src/lib/seo.js` builds the description and the JSON-LD from the same content
-modules the page renders, so a search result and the page cannot describe
-different things. The graph is a Person, a WebSite, a ProfilePage and an ItemList
-of the six projects; `sameAs` comes from the footer's own social list. Metadata,
-Open Graph and Twitter cards live in `app/layout.jsx`, alongside `sitemap.js`
-and `robots.js`.
+Every product, service and case study has its own page, so each can rank for its
+own search: `/products/[slug]`, `/services/[slug]` and `/work/[slug]`.
+
+- **The words live with the content.** Each entry in `products.js`,
+  `services.js` and `caseStudies.js` has `heading` (visible in the H1) and `seo`
+  (title and description in search results). Keep titles under about 50
+  characters, since " | Lespa" is added, and descriptions under 160.
+- **A new entry is enough.** The page, sitemap entry, share card and structured
+  data all come from it.
+- `src/lib/seo.js` holds `pageMetadata()` and the JSON-LD builders. The layout
+  adds Person, business and WebSite to every page; each page adds its own.
 
 See `docs/README.md` for what each remaining document is for.

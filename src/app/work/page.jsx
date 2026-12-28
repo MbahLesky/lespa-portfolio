@@ -3,18 +3,21 @@ import Link from "next/link";
 
 import { WorkHeader } from "@/components/work/WorkHeader";
 import { DownloadButton } from "@/components/work/DownloadButton";
+import { JsonLd } from "@/components/shared/JsonLd";
 import { caseStudies } from "@/content/caseStudies";
+import { pageMetadata, workJsonLd } from "@/lib/seo";
 
-export const metadata = {
-  title: "Work and case studies",
+export const metadata = pageMetadata({
+  title: "Logo, Branding & App Design Case Studies",
   description:
-    "Case studies for every Lespa project: brand identities, logo redesigns and apps, with high-quality image downloads.",
-  alternates: { canonical: "/work" },
-};
+    "Case studies by Lespa in Cameroon: logo redesigns, brand identities, websites and app UI/UX, with the problem, the decisions and what shipped.",
+  path: "/work",
+});
 
 export default function WorkIndex() {
   return (
     <>
+      <JsonLd data={workJsonLd()} />
       <WorkHeader />
       <main id="main" className="relative z-10 bg-gradient-dark-surface pb-28 pt-24 md:pt-28">
         <div className="mx-auto w-full max-w-content px-6 md:px-8">

@@ -1,6 +1,8 @@
 import { client } from "@/sanity/client";
 import { PROJECTS_QUERY, SITE_CONTENT_QUERY } from "@/sanity/queries";
 import { HomeShell } from "@/components/HomeShell";
+import { JsonLd } from "@/components/shared/JsonLd";
+import { homeJsonLd } from "@/lib/seo";
 
 const options = { next: { revalidate: 30 } };
 
@@ -28,5 +30,10 @@ export default async function Home() {
     console.warn("Failed to fetch data from Sanity, using fallback content:", err);
   }
 
-  return <HomeShell projects={projects} siteContent={siteContent} />;
+  return (
+    <>
+      <JsonLd data={homeJsonLd()} />
+      <HomeShell projects={projects} siteContent={siteContent} />
+    </>
+  );
 }

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
 
 /**
- * Header for the /work and /products pages. The home page header is anchor-based (#work,
+ * Header for the /work, /products and /services pages. The home page header is anchor-based (#work,
  * #contact…), which would go nowhere here, so this one links back to the home
  * page sections by full path.
  */
@@ -35,8 +35,14 @@ export function WorkHeader() {
             Products
           </Link>
           <Link
-            href="/work#downloads"
+            href="/services"
             className="hidden text-sm text-content-secondary transition-colors duration-fast hover:text-accent sm:inline"
+          >
+            Services
+          </Link>
+          <Link
+            href="/work#downloads"
+            className="hidden text-sm text-content-secondary transition-colors duration-fast hover:text-accent md:inline"
           >
             Downloads
           </Link>
