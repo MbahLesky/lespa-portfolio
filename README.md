@@ -104,6 +104,18 @@ The contact form validates on both sides but does not deliver yet —
 `src/app/api/contact/route.js` logs and acknowledges. Wire a mail provider and
 test end to end before launch.
 
+## Download counts
+
+Each app's Download button goes to `/download/<app>/<platform>`, which counts the
+download and sends the visitor to the file. Share that link too: a link straight
+to the file in `/products/` isn't counted. Add `?utm_source=whatsapp` (or another
+name from `src/lib/source.js`) to a link you post to see what it brought in.
+
+The totals are at `/stats`, by day, app, country and source. It opens with the
+password in `STATS_PASSWORD`; until that is set, nobody can open it. The counts
+live in Sanity as `downloadCount` documents and need `SANITY_API_WRITE_TOKEN`.
+They hold no names, IP addresses or visitor ids. Preview sites count separately.
+
 ## SEO
 
 Every product, service and case study has its own page, so each can rank for its

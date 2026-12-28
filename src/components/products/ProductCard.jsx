@@ -2,6 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ChevronDown, Download } from "lucide-react";
 
+import { appDownloads } from "@/lib/downloads";
+
 const dateFormat = new Intl.DateTimeFormat("en-GB", {
   day: "numeric",
   month: "long",
@@ -69,12 +71,7 @@ export function ProductCard({ product }) {
 /** Download, facts, screenshots, features and install steps. Also the body of /products/[slug]. */
 export function ProductDetails({ product, headingLevel: Heading = "h3" }) {
   const { release, status } = product;
-  // An app that isn't out yet has no release, so nothing to download or install.
-  const downloads = release
-    ? release.downloads ?? [
-        { platform: product.platform, size: release.size, file: release.file, steps: androidSteps },
-      ]
-    : [];
+  const downloads = appDownloads(product);
   const several = downloads.length > 1;
   const facts = [
     ...(release
@@ -92,7 +89,7 @@ export function ProductDetails({ product, headingLevel: Heading = "h3" }) {
       {release ? (
         <div className="flex flex-wrap gap-4">
           {downloads.map((d) => (
-            <a key={d.file} href={d.file} download className="btn btn-primary w-full sm:w-auto">
+            <a key={d.file} href={d.href} download={d.fileName} rel="nofollow" className="btn btn-primary w-full sm:w-auto">
               <Download className="h-4 w-4" aria-hidden="true" />
               Download for {d.platform}
             </a>
@@ -151,7 +148,7 @@ export function ProductDetails({ product, headingLevel: Heading = "h3" }) {
                 <div key={d.file} className="mt-3">
                   {several && <p className="text-sm font-semibold text-content">{d.platform}</p>}
                   <ol className="mt-2 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-content-secondary">
-                    {d.steps.map((step) => (
+                    {(d.steps ?? androidSteps).map((step) => (
                       <li key={step}>{step}</li>
                     ))}
                   </ol>

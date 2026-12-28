@@ -5,6 +5,7 @@ import { Analytics } from "@vercel/analytics/react";
 
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { JsonLd } from "@/components/shared/JsonLd";
+import { SourceNote } from "@/components/shared/SourceNote";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import {
   jobTitle,
@@ -170,6 +171,7 @@ export default function RootLayout({ children }) {
           <SiteFooter />
         </ThemeProvider>
         <Analytics />
+        <SourceNote />
         {/* Lexa for Lespa: the AI assistant chat bubble, served from ai.iamlespa.com. */}
         <Script src="https://ai.iamlespa.com/widget.js" data-api="https://ai.iamlespa.com" strategy="lazyOnload" />
       </body>
