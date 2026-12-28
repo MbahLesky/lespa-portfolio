@@ -9,7 +9,7 @@ import { WorkHeader } from "@/components/work/WorkHeader";
 import { getCaseStudy } from "@/content/caseStudies";
 import { getProduct } from "@/content/products";
 import { getService, services } from "@/content/services";
-import { pageMetadata, serviceJsonLd } from "@/lib/seo";
+import { pageMetadata, serviceJsonLd, shareImage } from "@/lib/seo";
 
 export const dynamicParams = false;
 
@@ -21,7 +21,8 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const service = getService(slug);
   if (!service) return {};
-  return pageMetadata({ ...service.seo, path: `/services/${service.slug}` });
+  const path = `/services/${service.slug}`;
+  return pageMetadata({ ...service.seo, path, image: shareImage(path, `${service.name} by Lespa`) });
 }
 
 export default async function ServicePage({ params }) {

@@ -29,13 +29,18 @@ const abs = (path) => `${siteUrl}${path}`;
 const PERSON = { "@id": `${siteUrl}/#person` };
 const ORGANIZATION = { "@id": `${siteUrl}/#organization` };
 
+export const SHARE_SIZE = { width: 1200, height: 630 };
+
+/** A page's own share card, drawn by the share.jpg route beside it. */
+export const shareImage = (path, alt) => ({ url: `${path}/share.jpg`, ...SHARE_SIZE, type: "image/jpeg", alt });
+
 /**
  * Title, description, canonical and share card for one page. The share cards are
  * set here because Next does not merge them: a page that leaves them out shows
  * the home page's card instead.
  */
 export function pageMetadata({ title, description, path, image }) {
-  const images = [image || { url: "/opengraph-image", width: 1200, height: 630, alt: siteTitle }];
+  const images = [image || { url: "/opengraph-image", ...SHARE_SIZE, alt: siteTitle }];
   const fullTitle = `${title} | ${siteName}`;
   return {
     title,

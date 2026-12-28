@@ -2,13 +2,14 @@ import { WorkHeader } from "@/components/work/WorkHeader";
 import { ProductCard } from "@/components/products/ProductCard";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { products } from "@/content/products";
-import { pageMetadata, productsJsonLd } from "@/lib/seo";
+import { pageMetadata, productsJsonLd, shareImage } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Free Android Apps: Music, Money, Contacts",
   description:
     "Free Android apps designed and built by Lespa in Cameroon: an offline music player, a Mobile Money expense tracker, a keep in touch app and a quote maker.",
   path: "/products",
+  image: shareImage("/products", "Apps by Lespa"),
 });
 
 export default function ProductsPage() {

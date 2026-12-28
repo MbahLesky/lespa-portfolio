@@ -115,6 +115,9 @@ own search: `/products/[slug]`, `/services/[slug]` and `/work/[slug]`.
   characters, since " | Lespa" is added, and descriptions under 160.
 - **A new entry is enough.** The page, sitemap entry, share card and structured
   data all come from it.
+- **Share cards draw themselves.** The `share.jpg` route beside a product or
+  service page makes its link preview from the icon, screenshots and heading
+  (`src/lib/shareCard.jsx`). Case studies use their cover image.
 - `src/lib/seo.js` holds `pageMetadata()` and the JSON-LD builders. The layout
   adds Person, business and WebSite to every page; each page adds its own.
 
