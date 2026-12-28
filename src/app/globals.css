@@ -121,6 +121,7 @@
   --project-contact-daily: #9db2ff;
   --project-quoteify: #ff7a52;
   --project-phone-webcam: #ff7a6e;
+  --project-dg-contact: #ffc94d;
 
   /**
    * Translucent shades. Tailwind's slash-opacity syntax cannot be applied to a
@@ -178,6 +179,7 @@ html.light {
   --project-contact-daily: #2b4edb;
   --project-quoteify: #c93a14;
   --project-phone-webcam: #c22f23;
+  --project-dg-contact: #1f2a7a;
 }
 
 html.dark {
