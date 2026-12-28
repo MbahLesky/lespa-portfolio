@@ -8,6 +8,12 @@ const dateFormat = new Intl.DateTimeFormat("en-GB", {
   timeZone: "UTC",
 });
 
+const androidSteps = [
+  "Download the file on your Android phone and open it.",
+  "If Android asks, allow your browser to install apps.",
+  "Tap Install. To update later, download again and install over it.",
+];
+
 /**
  * One app, laid out like a store listing: icon, name and one line when closed;
  * download, screenshots and details when open. A native <details>, so it opens
@@ -15,10 +21,14 @@ const dateFormat = new Intl.DateTimeFormat("en-GB", {
  */
 export function ProductCard({ product }) {
   const { release } = product;
+  const downloads = release.downloads ?? [
+    { platform: product.platform, size: release.size, file: release.file, steps: androidSteps },
+  ];
+  const several = downloads.length > 1;
   const facts = [
     ["Latest version", release.version],
     ["Updated", dateFormat.format(new Date(release.date))],
-    ["Size", release.size],
+    ["Size", downloads.map((d) => (several ? `${d.platform} ${d.size}` : d.size)).join(", ")],
     ["Requires", product.requires],
   ];
 
@@ -51,10 +61,14 @@ export function ProductCard({ product }) {
       </summary>
 
       <div className="border-t border-border p-5 sm:p-6">
-        <a href={release.file} download className="btn btn-primary w-full sm:w-auto">
-          <Download className="h-4 w-4" aria-hidden="true" />
-          Download for {product.platform}
-        </a>
+        <div className="flex flex-wrap gap-4">
+          {downloads.map((d) => (
+            <a key={d.file} href={d.file} download className="btn btn-primary w-full sm:w-auto">
+              <Download className="h-4 w-4" aria-hidden="true" />
+              Download for {d.platform}
+            </a>
+          ))}
+        </div>
 
         <dl className="mt-6 flex flex-wrap gap-x-10 gap-y-4">
           {facts.map(([label, value]) => (
@@ -71,13 +85,16 @@ export function ProductCard({ product }) {
           className="mt-8 flex snap-x gap-4 overflow-x-auto pb-2"
         >
           {product.screenshots.map((shot) => (
-            <li key={shot.src} className="w-44 shrink-0 snap-start sm:w-56">
+            <li
+              key={shot.src}
+              className={`shrink-0 snap-start ${shot.width ? "w-72 self-center sm:w-[32rem]" : "w-44 sm:w-56"}`}
+            >
               <Image
                 src={shot.src}
                 alt={shot.alt}
-                width={720}
-                height={1520}
-                sizes="(min-width: 640px) 224px, 176px"
+                width={shot.width ?? 720}
+                height={shot.height ?? 1520}
+                sizes={shot.width ? "(min-width: 640px) 512px, 288px" : "(min-width: 640px) 224px, 176px"}
                 className="h-auto w-full rounded-xl border border-border"
               />
             </li>
@@ -97,11 +114,16 @@ export function ProductCard({ product }) {
             </section>
             <section>
               <h3 className="font-heading text-lg font-semibold text-content">How to install</h3>
-              <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-content-secondary">
-                <li>Download the file on your Android phone and open it.</li>
-                <li>If Android asks, allow your browser to install apps.</li>
-                <li>Tap Install. To update later, download again and install over it.</li>
-              </ol>
+              {downloads.map((d) => (
+                <div key={d.file} className="mt-3">
+                  {several && <h4 className="text-sm font-semibold text-content">{d.platform}</h4>}
+                  <ol className="mt-2 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-content-secondary">
+                    {d.steps.map((step) => (
+                      <li key={step}>{step}</li>
+                    ))}
+                  </ol>
+                </div>
+              ))}
             </section>
           </div>
         </div>
