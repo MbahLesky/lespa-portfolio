@@ -3,6 +3,12 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   reactCompiler: true,
 
+  // The share card routes read pictures from /public, which makes the build bundle
+  // all of /public with them. The app downloads alone pass Vercel's 250 MB limit.
+  outputFileTracingExcludes: {
+    "/**": ["public/**/*.apk", "public/**/*.exe", "public/downloads/**"],
+  },
+
   images: {
     // AVIF first: about 20–30% smaller than WebP at the same quality.
     formats: ["image/avif", "image/webp"],
