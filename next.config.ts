@@ -26,6 +26,8 @@ const nextConfig: NextConfig = {
       // Anything already pointing at the old URL — a signature, a card, a
       // link someone saved — still lands on the form.
       { source: "/contact", destination: "/#contact", permanent: true },
+      // PocketDeck was called Phone Webcam until version 2.
+      { source: "/products/phone-webcam", destination: "/products/pocketdeck", permanent: true },
     ];
   },
 };
