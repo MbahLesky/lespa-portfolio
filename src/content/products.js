@@ -258,20 +258,21 @@ export const products = [
     seo: {
       title: "DG-Contact: QR Contact Card App for Android",
       description:
-        "Free contact card app for Android. Share your details with a QR code, or print them as cards in three designs. Works offline, with no account.",
+        "Free contact card app for Android. Share your personal and business details as QR codes, in the app or on your home screen. Works offline, with no account.",
     },
     category: "Contact cards",
     platform: "Android",
     // schema.org category, read by search engines only.
     appCategory: "BusinessApplication",
-    tagline: "Your contact card as a QR code, and on paper.",
+    tagline: "Your contact as a QR code, ready to scan.",
     description:
-      "Enter your details once and DG-Contact turns them into a QR code that other phones can scan to save your contact. Pick one of three card designs and print it, with your photo and name on the front and your details and QR code on the back. This is an early version: scanning other people's codes comes next.",
+      "Enter your details once and DG-Contact turns them into a QR code that other phones can scan to save your contact. Keep up to three digital contacts, such as personal and business, and put a QR code on your home screen. If you want a paper card too, pick a design and print it. This is an early version: scanning other people's codes comes next.",
     features: [
-      "A QR code with your phone numbers, email, website and social links",
-      "Three card designs, each with a front and a back",
-      "Print 10 cards on an A4 sheet, with cutting marks",
-      "A PDF to send to a print shop",
+      "Up to three digital contacts, each with its own QR code",
+      "A home screen widget that shows your QR code",
+      "Phone and email labels such as Business, or your own",
+      "16 social networks, plus any other link",
+      "Optional printed cards in three designs, 10 on an A4 sheet or as a PDF",
       "No account, and your details stay on your phone",
       "English and French",
     ],
@@ -279,17 +280,22 @@ export const products = [
     // The gold (dark theme) and navy (light theme) from the app icon.
     accentVar: "--project-dg-contact",
     screenshots: [
-      { src: "/products/dg-contact/designs.webp", alt: "DG-Contact's Card design screen with three designs to pick from and the front and back of the card." },
-      { src: "/products/dg-contact/my-card.webp", alt: "DG-Contact's My card screen with a photo, a name and a QR code to scan." },
-      { src: "/products/dg-contact/print.webp", alt: "The back of a yellow card, with buttons to print 10 cards on A4 or make a PDF for a print shop." },
+      { src: "/products/dg-contact/contact.webp", alt: "A business contact in DG-Contact, with a photo, a name and a large QR code to scan." },
+      { src: "/products/dg-contact/labels.webp", alt: "Editing a contact in DG-Contact, with a phone number labelled Business and another labelled Reception." },
+      { src: "/products/dg-contact/card.webp", alt: "DG-Contact's Print a card screen with three designs to pick from and the front and back of the card." },
     ],
     requires: "Android 7.0 or newer",
     release: {
-      version: "0.9.0",
+      version: "0.10.0",
       date: "2026-12-28",
-      size: "34 MB",
-      file: "/products/dg-contact/dg-contact-0.9.0.apk",
-      notes: ["First public version"],
+      size: "36 MB",
+      file: "/products/dg-contact/dg-contact-0.10.0.apk",
+      notes: [
+        "Up to three digital contacts, each with its own QR code",
+        "Home screen widget",
+        "Custom phone and email labels, and more social networks",
+        "New design",
+      ],
     },
   },
 ];
