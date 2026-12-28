@@ -25,6 +25,7 @@ export async function GET(request, { params }) {
     after(async () => {
       try {
         await recordDownload(entry);
+        console.info("[downloads] counted", entry);
       } catch (error) {
         console.error("[downloads] not counted", entry, error);
       }
