@@ -4,12 +4,13 @@ import Script from "next/script";
 import { Analytics } from "@vercel/analytics/react";
 
 import { SiteFooter } from "@/components/layout/SiteFooter";
+import { JsonLd } from "@/components/shared/JsonLd";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import {
-  buildJsonLd,
   jobTitle,
   personName,
   siteDescription,
+  siteJsonLd,
   siteName,
   siteTitle,
 } from "@/lib/seo";
@@ -73,7 +74,6 @@ export const metadata = {
     "Next.js developer Cameroon",
     "UI UX designer Cameroon",
     "frontend developer Cameroon",
-    "creative technologist",
     "digital creative studio",
     "Lesky Mbah",
     "Lexa",
@@ -154,13 +154,9 @@ export default function RootLayout({ children }) {
     <html lang="en" className={`${saira.variable} ${ibmPlexSans.variable} ${ibmPlexMono.variable}`} suppressHydrationWarning>
       <head>
         <meta name="p:domain_verify" content="9b933d88d227782861da74726ca75f3d" />
-        {/* Structured data — who this is, what the site is, and the work on it.
-            Built from the same content modules the page renders, so it cannot
-            describe something the page does not say. */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(buildJsonLd()) }}
-        />
+        {/* Who this is and what the site is. Each page adds its own structured
+            data, built from the same content it renders. */}
+        <JsonLd data={siteJsonLd()} />
       </head>
       <body className="bg-background font-body text-content antialiased">
         <a

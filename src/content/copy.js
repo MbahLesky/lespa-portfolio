@@ -399,18 +399,21 @@ export const servicesRefresh = {
     {
       tag: "Branding",
       label: "Graphic design",
+      href: "/services/brand-identity-design",
       body: "Logos, visuals and full brand systems for individuals and businesses. Not just a logo on its own, but everything that has to work together around it.",
       points: ["Logo and identity", "Colours, type and guidelines", "Social and print assets"],
     },
     {
       tag: "Engineering",
       label: "Web development",
+      href: "/services/web-development",
       body: "Websites for individuals and businesses, from one-page sites to full platform web apps, all built by hand. No templates, no page builders.",
       points: ["Next.js and React", "Landing pages to web apps", "Fast, findable, maintainable"],
     },
     {
       tag: "Mobile",
       label: "Mobile development",
+      href: "/services/mobile-app-development",
       body: "Custom Android and iOS apps for productivity or business use, designed and built from the same brand system.",
       points: ["Flutter for Android and iOS", "UI/UX from wireframe to build", "Supabase or Firebase backends"],
     },
@@ -489,7 +492,7 @@ export const footerRefresh = {
   site: [
     { label: "Work", href: "/#work" },
     { label: "Products", href: "/products" },
-    { label: "Services", href: "/#what-i-do" },
+    { label: "Services", href: "/services" },
     { label: "Process", href: "/#process" },
     { label: "About", href: "/#about" },
     { label: "Contact", href: "/#contact" },

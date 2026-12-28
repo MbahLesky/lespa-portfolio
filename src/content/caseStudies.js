@@ -10,6 +10,9 @@
  * Images live in /public/work/<folder>/ as web-sized WebP (1800px wide). The
  * full-resolution PNG sets (2400×1800) are one zip per project in
  * /public/downloads/, linked from each page and from /work#downloads.
+ * `heading` is the line under the project name in the H1, and `seo` is what search
+ * engines show. Both name the kind of work, which the project name alone doesn't.
+ *
  * No image here shows an email address, phone number or other personal detail.
  *
  * Slugs match src/content/projects.js and the Sanity `project` slugs, so the
@@ -29,6 +32,12 @@ const download = (slug, sizeMB, count) => ({
 export const caseStudies = [
   {
     slug: "monilog",
+    heading: "Offline finance app: brand, UI/UX and development",
+    seo: {
+      title: "Moniilog Finance App Case Study",
+      description:
+        "How Lespa designed and built Moniilog, an offline-first expense tracker for Cameroon: brand identity, UI/UX, Flutter app, web app and WhatsApp bot.",
+    },
     category: "Apps & Products",
     thumb: "/work/moniilog/moniilog-01-cover.webp",
     thumbHover: "/work/moniilog/moniilog-04-mobile.webp",
@@ -86,6 +95,12 @@ export const caseStudies = [
   },
   {
     slug: "diwa",
+    heading: "Logo redesign and brand guidelines for a solar cooling company",
+    seo: {
+      title: "Diwa Solar Company Logo Redesign & Branding",
+      description:
+        "Logo redesign and 32-page brand guidelines for Diwa Innovation, a solar-powered cooling company in Maroua, Cameroon. Concepts, decisions and final logo.",
+    },
     category: "Brand Identity",
     thumb: "/work/diwa/diwa-06-brand-in-use.webp",
     thumbHover: "/work/diwa/diwa-02-before-after.webp",
@@ -143,6 +158,12 @@ export const caseStudies = [
   },
   {
     slug: "ronixe",
+    heading: "Logo redesign for a software company",
+    seo: {
+      title: "Ronixe Software Company Logo Redesign",
+      description:
+        "Logo redesign for Ronixe, a software development company in Bamenda, Cameroon. New wordmark, icon and lockup, from sketches to the live website.",
+    },
     category: "Logo Redesign",
     thumb: "/work/ronixe/ronixe-01-cover.webp",
     thumbHover: "/work/ronixe/ronixe-05-stationery-3d.webp",
@@ -194,6 +215,12 @@ export const caseStudies = [
   },
   {
     slug: "qiroke",
+    heading: "Brand identity and web design for a tech collective",
+    seo: {
+      title: "Qiroke Tech Brand Identity & Web Design",
+      description:
+        "Brand identity, logo system, guidelines and web design for Qiroke, a tech collective offering software, web, branding and digital marketing services.",
+    },
     category: "Brand Identity",
     thumb: "/work/qiroke/qiroke-06-stationery-digital.webp",
     thumbHover: "/work/qiroke/qiroke-02-brand-board.webp",
@@ -237,6 +264,12 @@ export const caseStudies = [
   },
   {
     slug: "pikamgo",
+    heading: "Brand identity and UI/UX design for a delivery app",
+    seo: {
+      title: "PikamGo Delivery App Design & Branding",
+      description:
+        "Brand identity and UI/UX design for PikamGo, a delivery app in Bamenda, Cameroon, with verified couriers and live package tracking.",
+    },
     category: "Apps & Products",
     thumb: "/work/pikamgo/pikamgo-01-cover.webp",
     thumbHover: "/work/pikamgo/pikamgo-04-brand-in-use.webp",
@@ -285,6 +318,12 @@ export const caseStudies = [
   },
   {
     slug: "seed",
+    heading: "Logo redesign for a digital skills start-up",
+    seo: {
+      title: "SEED Tech Start-up Logo Redesign",
+      description:
+        "Logo redesign for SEED, a tech start-up in Bamenda, Cameroon that grows digital skills. Concept, construction grid, colour variations and brand in use.",
+    },
     category: "Logo Redesign",
     thumb: "/work/seed/seed-01-cover.webp",
     thumbHover: "/work/seed/seed-05-brand-in-use.webp",
@@ -326,6 +365,12 @@ export const caseStudies = [
   },
   {
     slug: "smiledom",
+    heading: "UI/UX design for a healthcare app",
+    seo: {
+      title: "SmileDom Healthcare App UI/UX Design",
+      description:
+        "Mobile app UI/UX design for SmileDom, a preventive healthcare service in Douala, Cameroon: doctor consultations, home visits and health records.",
+    },
     category: "Apps & Products",
     thumb: "/work/smiledom/smiledom-01-cover.webp",
     thumbHover: "/work/smiledom/smiledom-03-patient-journey.webp",
@@ -367,6 +412,12 @@ export const caseStudies = [
   },
   {
     slug: "yisi",
+    heading: "Logo, brand identity and website for a catering service",
+    seo: {
+      title: "Yisi Catering Logo, Branding & Website",
+      description:
+        "Catering logo design and full brand identity for Yisi Catering Services in Cameroon: a cutlery wordmark, menu, packaging, uniforms and website.",
+    },
     category: "Brand Identity",
     thumb: "/work/yisi/yisi-01-cover.webp",
     thumbHover: "/work/yisi/yisi-08-packaging.webp",
@@ -429,6 +480,12 @@ export const caseStudies = [
   },
   {
     slug: "lespa",
+    heading: "Personal brand identity and portfolio website",
+    seo: {
+      title: "Lespa Personal Brand & Portfolio Website",
+      description:
+        "How Mbah Lesky built the Lespa personal brand: logo system, colours, typography, social content and a portfolio website in Next.js.",
+    },
     category: "Brand Identity",
     thumb: "/work/lespa/lespa-01-cover.webp",
     thumbHover: "/work/lespa/lespa-04-stationery.webp",

@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { ChevronDown, Download } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, ChevronDown, Download } from "lucide-react";
 
 const dateFormat = new Intl.DateTimeFormat("en-GB", {
   day: "numeric",
@@ -15,12 +16,6 @@ const dateFormat = new Intl.DateTimeFormat("en-GB", {
  */
 export function ProductCard({ product }) {
   const { release } = product;
-  const facts = [
-    ["Latest version", release.version],
-    ["Updated", dateFormat.format(new Date(release.date))],
-    ["Size", release.size],
-    ["Requires", product.requires],
-  ];
 
   return (
     <details
@@ -51,62 +46,85 @@ export function ProductCard({ product }) {
       </summary>
 
       <div className="border-t border-border p-5 sm:p-6">
-        <a href={release.file} download className="btn btn-primary w-full sm:w-auto">
-          <Download className="h-4 w-4" aria-hidden="true" />
-          Download for {product.platform}
-        </a>
-
-        <dl className="mt-6 flex flex-wrap gap-x-10 gap-y-4">
-          {facts.map(([label, value]) => (
-            <div key={label}>
-              <dt className="text-xs text-content-secondary">{label}</dt>
-              <dd className="mt-1 text-sm text-content">{value}</dd>
-            </div>
-          ))}
-        </dl>
-
-        <ul
-          aria-label={`${product.name} screenshots`}
-          tabIndex={0}
-          className="mt-8 flex snap-x gap-4 overflow-x-auto pb-2"
+        <ProductDetails product={product} />
+        <Link
+          href={`/products/${product.slug}`}
+          className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-project hover:underline"
         >
-          {product.screenshots.map((shot) => (
-            <li key={shot.src} className="w-44 shrink-0 snap-start sm:w-56">
-              <Image
-                src={shot.src}
-                alt={shot.alt}
-                width={720}
-                height={1520}
-                sizes="(min-width: 640px) 224px, 176px"
-                className="h-auto w-full rounded-xl border border-border"
-              />
-            </li>
-          ))}
-        </ul>
-
-        <div className="mt-8 grid gap-8 md:grid-cols-2">
-          <section>
-            <h3 className="font-heading text-lg font-semibold text-content">About this app</h3>
-            <p className="mt-3 text-sm leading-relaxed text-content-secondary">{product.description}</p>
-            <BulletList items={product.features} />
-          </section>
-          <div className="grid content-start gap-8">
-            <section>
-              <h3 className="font-heading text-lg font-semibold text-content">What&apos;s new</h3>
-              <BulletList items={release.notes} />
-            </section>
-            <section>
-              <h3 className="font-heading text-lg font-semibold text-content">How to install</h3>
-              <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-content-secondary">
-                <li>Download the file on your Android phone and open it.</li>
-                <li>If Android asks, allow your browser to install apps.</li>
-                <li>Tap Install. To update later, download again and install over it.</li>
-              </ol>
-            </section>
-          </div>
-        </div>
+          Open the {product.name} page <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </Link>
       </div>
     </details>
+  );
+}
+
+/** Download, facts, screenshots, features and install steps. Also the body of /products/[slug]. */
+export function ProductDetails({ product, headingLevel: Heading = "h3" }) {
+  const { release } = product;
+  const facts = [
+    ["Latest version", release.version],
+    ["Updated", dateFormat.format(new Date(release.date))],
+    ["Size", release.size],
+    ["Requires", product.requires],
+  ];
+
+  return (
+    <>
+      <a href={release.file} download className="btn btn-primary w-full sm:w-auto">
+        <Download className="h-4 w-4" aria-hidden="true" />
+        Download for {product.platform}
+      </a>
+
+      <dl className="mt-6 flex flex-wrap gap-x-10 gap-y-4">
+        {facts.map(([label, value]) => (
+          <div key={label}>
+            <dt className="text-xs text-content-secondary">{label}</dt>
+            <dd className="mt-1 text-sm text-content">{value}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <ul
+        aria-label={`${product.name} screenshots`}
+        tabIndex={0}
+        className="mt-8 flex snap-x gap-4 overflow-x-auto pb-2"
+      >
+        {product.screenshots.map((shot) => (
+          <li key={shot.src} className="w-44 shrink-0 snap-start sm:w-56">
+            <Image
+              src={shot.src}
+              alt={shot.alt}
+              width={720}
+              height={1520}
+              sizes="(min-width: 640px) 224px, 176px"
+              className="h-auto w-full rounded-xl border border-border"
+            />
+          </li>
+        ))}
+      </ul>
+
+      <div className="mt-8 grid gap-8 md:grid-cols-2">
+        <section>
+          <Heading className="font-heading text-lg font-semibold text-content">About this app</Heading>
+          <p className="mt-3 text-sm leading-relaxed text-content-secondary">{product.description}</p>
+          <BulletList items={product.features} />
+        </section>
+        <div className="grid content-start gap-8">
+          <section>
+            <Heading className="font-heading text-lg font-semibold text-content">What&apos;s new</Heading>
+            <BulletList items={release.notes} />
+          </section>
+          <section>
+            <Heading className="font-heading text-lg font-semibold text-content">How to install</Heading>
+            <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-content-secondary">
+              <li>Download the file on your Android phone and open it.</li>
+              <li>If Android asks, allow your browser to install apps.</li>
+              <li>Tap Install. To update later, download again and install over it.</li>
+            </ol>
+          </section>
+        </div>
+      </div>
+    </>
   );
 }
 
