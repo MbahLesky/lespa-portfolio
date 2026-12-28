@@ -119,6 +119,7 @@
   --project-lespa: #2fa86a;
   --project-zivybb: #a78bfa;
   --project-contact-daily: #9db2ff;
+  --project-quoteify: #ff7a52;
   --project-phone-webcam: #ff7a6e;
 
   /**
@@ -175,6 +176,7 @@ html.light {
   --project-lespa: #0d6d2b;
   --project-zivybb: #6d3fd4;
   --project-contact-daily: #2b4edb;
+  --project-quoteify: #c93a14;
   --project-phone-webcam: #c22f23;
 }
 
