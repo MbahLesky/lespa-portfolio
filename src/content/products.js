@@ -318,7 +318,7 @@ export const products = [
     seo: {
       title: "NjangiHub: Njangi & Tontine App for Groups",
       description:
-        "NjangiHub keeps the book for your njangi or tontine: who has paid, who still owes and whose turn is next. In English and French. Coming to Android.",
+        "NjangiHub keeps the book for your njangi or tontine: who has paid, who still owes and whose turn is next. In English and French. Download the APK.",
     },
     category: "Savings groups",
     platform: "Android",
@@ -340,14 +340,20 @@ export const products = [
     // The marigold (dark theme) and cocoa (light theme) from the app.
     accentVar: "--project-njangi-hub",
     screenshots: [
-      { src: "/products/njangi-hub/round.webp", alt: "NjangiHub's Round screen: a ring of six members, how much has been collected and who receives this round." },
-      { src: "/products/njangi-hub/order.webp", alt: "NjangiHub's Order screen with six numbered members and a Draw lots button." },
-      { src: "/products/njangi-hub/history.webp", alt: "NjangiHub's History screen listing contributions, a fine and a pot handed over." },
+      { src: "/products/njangi-hub/round-1.1.webp", alt: "NjangiHub's Round screen: a ring of six members, how much has been collected and who receives this round." },
+      { src: "/products/njangi-hub/order-1.1.webp", alt: "NjangiHub's Order screen with six numbered members, the date each one receives and a Draw lots button." },
+      { src: "/products/njangi-hub/history-1.1.webp", alt: "NjangiHub's History screen listing contributions, a fine and a pot handed over, grouped by round." },
     ],
     requires: "Android 7.0 or newer",
-    status: {
-      label: "In testing",
-      note: "NjangiHub isn't out yet. The download will be on this page when testing is done.",
+    release: {
+      version: "1.1.1",
+      date: "2026-12-28",
+      size: "44 MB",
+      file: "/products/njangi-hub/njangi-hub-1.1.1.apk",
+      notes: [
+        "First public release",
+        "Sign in with your phone number, Google or an email address",
+      ],
     },
   },
 ];
