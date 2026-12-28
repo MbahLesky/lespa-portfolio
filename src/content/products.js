@@ -48,4 +48,41 @@ export const products = [
       ],
     },
   },
+  {
+    slug: "moniilog",
+    name: "Moniilog",
+    category: "Expense tracker",
+    platform: "Android",
+    tagline: "Track your income and expenses across cash, bank and Mobile Money.",
+    description:
+      "Moniilog is a free app that shows how much is in each of your accounts and where your money goes. Use it on Android, in your browser at moniilog.com, or by sending a message on WhatsApp.",
+    features: [
+      "Cash, bank and Mobile Money accounts in one place, with the total",
+      "Record on WhatsApp with a message, a voice note or a photo of a receipt",
+      "Analytics by week, month and year",
+      "Monthly budgets, transfers with fees, and daily reminders",
+      "Works without internet and syncs when you connect",
+      "English and French",
+    ],
+    icon: "/products/moniilog/icon.webp",
+    accentVar: "--project-monilog",
+    screenshots: [
+      { src: "/products/moniilog/home.webp", alt: "Moniilog's Home screen with the current balance, accounts and recent records." },
+      { src: "/products/moniilog/add.webp", alt: "Moniilog's Add transaction screen with an amount, categories and an account." },
+      { src: "/products/moniilog/analytics.webp", alt: "Moniilog's Analytics screen with a month of spending by week and by category." },
+    ],
+    requires: "Android 7.0 or newer",
+    release: {
+      version: "1.5.0",
+      date: "2026-12-26",
+      size: "75 MB",
+      file: "/products/moniilog/moniilog-1.5.0.apk",
+      notes: [
+        "Reset your data in Settings, under Your data",
+        "Delete your account in Profile and security",
+        "Signing out works when you have a budget or a repeating transaction",
+        "The app keeps syncing after an account is removed on another device",
+      ],
+    },
+  },
 ];
