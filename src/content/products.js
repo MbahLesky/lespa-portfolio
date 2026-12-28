@@ -6,7 +6,8 @@
  * refuse to install it over the old version.
  *
  * To add an app, add an entry and put its icon and screenshots in
- * /public/products/<slug>/.
+ * /public/products/<slug>/. It gets its own page at /products/<slug> and a place
+ * in the sitemap. `heading` and `seo` hold the phrases people search for.
  *
  * An app with more than one file to download lists them in `release.downloads`
  * instead of `release.file`, each with its own size and install steps.
@@ -15,8 +16,16 @@ export const products = [
   {
     slug: "zivybb",
     name: "Zivybb",
+    heading: "Offline music player for Android",
+    seo: {
+      title: "Zivybb: Offline Music Player for Android",
+      description:
+        "Free offline music player for Android. Zivybb plays the songs on your phone, builds playlists by mood and turns any song into a rhythm game. Download the APK.",
+    },
     category: "Music player",
     platform: "Android",
+    // schema.org category, read by search engines only.
+    appCategory: "MultimediaApplication",
     tagline: "A music player for the songs on your phone, sorted by mood.",
     description:
       "Zivybb plays the music already stored on your phone. Tag songs with a vibe and it builds playlists to match, then turn any song into a rhythm game and tap along.",
@@ -54,8 +63,18 @@ export const products = [
   {
     slug: "moniilog",
     name: "Moniilog",
+    // Its page at /work/<slug>.
+    caseStudy: "monilog",
+    heading: "Expense tracker for cash, bank and Mobile Money",
+    seo: {
+      title: "Moniilog: Expense Tracker for Mobile Money",
+      description:
+        "Free income and expense tracker for cash, bank and Mobile Money, including MTN MoMo. Works offline on Android, on the web and on WhatsApp.",
+    },
     category: "Expense tracker",
     platform: "Android",
+    // schema.org category, read by search engines only.
+    appCategory: "FinanceApplication",
     tagline: "Track your income and expenses across cash, bank and Mobile Money.",
     description:
       "Moniilog is a free app that shows how much is in each of your accounts and where your money goes. Use it on Android, in your browser at moniilog.com, or by sending a message on WhatsApp.",
@@ -91,8 +110,16 @@ export const products = [
   {
     slug: "contact-daily",
     name: "Contact Daily",
+    heading: "Keep in touch app with daily contact reminders",
+    seo: {
+      title: "Contact Daily: Personal CRM & Keep in Touch App",
+      description:
+        "Free Android app that reminds you who to call or message each day. Contact Daily keeps notes and birthdays, like a personal CRM for friends and family.",
+    },
     category: "Contact reminders",
     platform: "Android",
+    // schema.org category, read by search engines only.
+    appCategory: "LifestyleApplication",
     tagline: "Keep in touch with your people, a few each day.",
     description:
       "Contact Daily picks a few people from your contacts each day, starting with those you haven't contacted in a while. Call or message them from the app, note what you talked about, and see it the next time they come up.",
@@ -124,8 +151,16 @@ export const products = [
   {
     slug: "quoteify",
     name: "Quoteify",
+    heading: "Quote maker app for Android",
+    seo: {
+      title: "Quoteify: Quote Maker App for Android",
+      description:
+        "Free quote maker for Android. Write or save quotes, style them with templates, fonts and photos, and share them as images for posts and stories.",
+    },
     category: "Quote cards",
     platform: "Android",
+    // schema.org category, read by search engines only.
+    appCategory: "LifestyleApplication",
     tagline: "Write quotes, keep the ones you love, and turn them into cards to share.",
     description:
       "Quoteify keeps your own quotes and your favorites in one place. Style any of them with a template, a gradient or a photo, then share it as text or as an image sized for a post or a story.",
@@ -158,8 +193,16 @@ export const products = [
   {
     slug: "phone-webcam",
     name: "Phone Webcam",
+    heading: "Use your phone as a webcam for your PC",
+    seo: {
+      title: "Phone Webcam: Use Android as a PC Webcam",
+      description:
+        "Free app that turns your Android phone into a webcam for Windows 10 and 11 over Wi-Fi. No account. Front or back camera in 720p or 1080p.",
+    },
     category: "Webcam",
     platform: "Windows and Android",
+    // schema.org category, read by search engines only.
+    appCategory: "MultimediaApplication",
     tagline: "Use your phone's camera as the webcam on your computer.",
     description:
       "Phone Webcam sends the picture from your phone to your computer over Wi-Fi. Your computer then has a camera called Phone Camera that you can pick in your video app. You need both downloads: one for the computer, one for the phone.",
@@ -209,3 +252,5 @@ export const products = [
     },
   },
 ];
+
+export const getProduct = (slug) => products.find((product) => product.slug === slug) || null;

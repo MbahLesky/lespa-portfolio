@@ -1,49 +1,31 @@
-import { siteUrl } from "@/lib/site";
-import { projects } from "@/content/projects";
 import { caseStudies } from "@/content/caseStudies";
+import { products } from "@/content/products";
+import { services } from "@/content/services";
+import { siteUrl } from "@/lib/site";
 
 /**
- * Sitemap structured strictly adhering to Next.js App Router MetadataRoute.Sitemap conventions.
- *
- * Generates sitemap.xml with canonical homepage, ISO lastModified timestamp,
- * high indexing priority, weekly change frequency, and media asset endpoints for image crawlers.
+ * Every page, from the same lists that build them. `lastModified` is set only
+ * where a real date exists (an app's release), because search engines stop
+ * trusting it when every page claims to have changed today.
  */
 export default function sitemap() {
-  const projectImages = projects
-    .filter((project) => Boolean(project.image))
-    .map((project) => `${siteUrl}${project.image}`);
+  const entry = (path, extra) => ({ url: `${siteUrl}${path}`, ...extra });
+  const images = (list) => list.map((src) => `${siteUrl}${src}`);
 
   return [
-    {
-      url: `${siteUrl}/`,
-      lastModified: new Date().toISOString(),
-      changeFrequency: "weekly",
-      priority: 1.0,
-      images: [
-        `${siteUrl}/global_assets/lespa_pic1.webp`,
-        `${siteUrl}/global_assets/lespa_laptop_design.webp`,
-        `${siteUrl}/global_assets/social_share.webp`,
-        ...projectImages,
-      ],
-    },
-    {
-      url: `${siteUrl}/work`,
-      lastModified: new Date().toISOString(),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${siteUrl}/products`,
-      lastModified: new Date().toISOString(),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    ...caseStudies.map((study) => ({
-      url: `${siteUrl}/work/${study.slug}`,
-      lastModified: new Date().toISOString(),
-      changeFrequency: "monthly",
-      priority: 0.7,
-      images: study.images.map((image) => `${siteUrl}${image.src}`),
-    })),
+    entry("/", { images: images(["/global_assets/lespa_pic1.webp"]) }),
+    entry("/services"),
+    ...services.map((service) => entry(`/services/${service.slug}`)),
+    entry("/work"),
+    ...caseStudies.map((study) =>
+      entry(`/work/${study.slug}`, { images: images(study.images.map((image) => image.src)) }),
+    ),
+    entry("/products"),
+    ...products.map((product) =>
+      entry(`/products/${product.slug}`, {
+        lastModified: product.release.date,
+        images: images([product.icon, ...product.screenshots.map((shot) => shot.src)]),
+      }),
+    ),
   ];
 }

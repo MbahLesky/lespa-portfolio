@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { Sparkles } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Sparkles } from "lucide-react";
 
 import { Eyebrow } from "@/components/brand/Eyebrow";
 import { LexaButton } from "@/components/brand/LexaButton";
@@ -33,7 +34,7 @@ export function WhatIDo() {
 
         <div className="mt-12 grid gap-6 md:grid-cols-3">
           {cards.map((card, idx) => (
-            <article key={card.label} className="flex flex-col overflow-hidden rounded-lg bg-surface">
+            <article key={card.label} className="group relative flex flex-col overflow-hidden rounded-lg bg-surface">
               <div className="relative aspect-[16/9] w-full bg-surface">
                 <Image
                   src={IMAGES[idx].src}
@@ -45,7 +46,11 @@ export function WhatIDo() {
               </div>
               <div className="flex flex-1 flex-col p-6">
                 <Eyebrow className="text-[0.7rem]">{card.tag}</Eyebrow>
-                <h3 className="mt-3 font-heading text-2xl font-semibold text-content">{card.label}</h3>
+                <h3 className="mt-3 font-heading text-2xl font-semibold text-content">
+                  <Link href={card.href} className="after:absolute after:inset-0 after:content-['']">
+                    {card.label}
+                  </Link>
+                </h3>
                 <p className="mt-3 text-sm leading-relaxed text-content-secondary">{card.body}</p>
                 <ul className="mt-5 flex flex-col gap-2 border-t border-border pt-5">
                   {card.points.map((point) => (
@@ -55,10 +60,20 @@ export function WhatIDo() {
                     </li>
                   ))}
                 </ul>
+                <span className="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-semibold text-accent group-hover:underline">
+                  See this service <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </span>
               </div>
             </article>
           ))}
         </div>
+
+        <Link
+          href="/services"
+          className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-accent hover:underline"
+        >
+          All services, including UI/UX design <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </Link>
 
         <div className="mt-8 flex flex-col items-start justify-between gap-4 rounded-lg bg-forest p-6 sm:flex-row sm:items-center sm:p-8">
           <div>

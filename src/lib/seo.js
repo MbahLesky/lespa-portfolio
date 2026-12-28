@@ -1,6 +1,8 @@
 import { siteUrl } from "@/lib/site";
-import { about, nav, socials, whatIDo } from "@/content/copy";
-import { projects } from "@/content/projects";
+import { about, socials } from "@/content/copy";
+import { caseStudies } from "@/content/caseStudies";
+import { products } from "@/content/products";
+import { services } from "@/content/services";
 
 /**
  * Metadata & Structured Data configuration for search engine indexing and ranking.
@@ -19,20 +21,127 @@ export const countryCode = "CM";
  * Title length: 55-60 characters (avoids truncation on mobile and desktop).
  * Description length: ~155 characters (matches Google SERP snippet display limit).
  */
-export const siteTitle = `${personName} (${siteName}) | Designer & Software Engineer`;
+export const siteTitle = `${personName} (${siteName}) | Designer & Developer in ${country}`;
 
 export const siteDescription = `${personName} (${siteName}) is a graphic designer & software engineer in ${locality}, ${country}, crafting distinctive brand identities, custom websites, and mobile apps.`;
 
+const abs = (path) => `${siteUrl}${path}`;
+const PERSON = { "@id": `${siteUrl}/#person` };
+const ORGANIZATION = { "@id": `${siteUrl}/#organization` };
+
 /**
- * Structured data (JSON-LD) for Google Knowledge Graph and Rich Snippets:
- * 1. Person (Mbah Lesky)
- * 2. ProfessionalService / LocalBusiness (Lespa studio)
- * 3. WebSite
- * 4. ProfilePage
- * 5. BreadcrumbList
- * 6. ItemList (Selected Work)
+ * Title, description, canonical and share card for one page. The share cards are
+ * set here because Next does not merge them: a page that leaves them out shows
+ * the home page's card instead.
  */
-export function buildJsonLd() {
+export function pageMetadata({ title, description, path, image }) {
+  const images = [image || { url: "/opengraph-image", width: 1200, height: 630, alt: siteTitle }];
+  const fullTitle = `${title} | ${siteName}`;
+  return {
+    title,
+    description,
+    alternates: { canonical: path },
+    openGraph: { type: "website", siteName, locale: "en_US", url: path, title: fullTitle, description, images },
+    twitter: { card: "summary_large_image", creator: "@iamlespa", title: fullTitle, description, images },
+  };
+}
+
+const graph = (...nodes) => ({ "@context": "https://schema.org", "@graph": nodes });
+
+/** `trail` is [name, path] pairs after Home, ending on the current page. */
+const breadcrumb = (trail) => ({
+  "@type": "BreadcrumbList",
+  itemListElement: [["Home", "/"], ...trail].map(([name, path], index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    name,
+    item: abs(path),
+  })),
+});
+
+const itemList = (name, entries) => ({
+  "@type": "ItemList",
+  name,
+  itemListElement: entries.map(([label, path], index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    name: label,
+    url: abs(path),
+  })),
+});
+
+export const productsJsonLd = () =>
+  graph(
+    breadcrumb([["Products", "/products"]]),
+    itemList("Apps by Lespa", products.map((p) => [p.name, `/products/${p.slug}`])),
+  );
+
+export const productJsonLd = (product) =>
+  graph(breadcrumb([["Products", "/products"], [product.name, `/products/${product.slug}`]]), {
+    "@type": "SoftwareApplication",
+    "@id": `${abs(`/products/${product.slug}`)}#app`,
+    name: product.name,
+    description: product.description,
+    url: abs(`/products/${product.slug}`),
+    image: abs(product.icon),
+    screenshot: product.screenshots.map((shot) => abs(shot.src)),
+    applicationCategory: product.appCategory,
+    operatingSystem: product.requires,
+    softwareVersion: product.release.version,
+    dateModified: product.release.date,
+    // An app with several downloads has no single size or file to state.
+    ...(product.release.file
+      ? { fileSize: product.release.size, downloadUrl: abs(product.release.file) }
+      : { downloadUrl: product.release.downloads.map((d) => abs(d.file)) }),
+    featureList: product.features,
+    offers: { "@type": "Offer", price: 0, priceCurrency: "XAF" },
+    author: PERSON,
+    publisher: ORGANIZATION,
+  });
+
+export const servicesJsonLd = () =>
+  graph(
+    breadcrumb([["Services", "/services"]]),
+    itemList("Services by Lespa", services.map((s) => [s.name, `/services/${s.slug}`])),
+  );
+
+const serviceNode = (service) => ({
+  "@type": "Service",
+  "@id": `${abs(`/services/${service.slug}`)}#service`,
+  name: service.name,
+  serviceType: service.name,
+  description: service.summary,
+  url: abs(`/services/${service.slug}`),
+  image: abs(service.image.src),
+  provider: ORGANIZATION,
+  areaServed: [{ "@type": "Country", name: country }, "Worldwide"],
+});
+
+export const serviceJsonLd = (service) =>
+  graph(breadcrumb([["Services", "/services"], [service.name, `/services/${service.slug}`]]), serviceNode(service));
+
+export const workJsonLd = () =>
+  graph(
+    breadcrumb([["Work", "/work"]]),
+    itemList("Case studies by Lespa", caseStudies.map((c) => [c.name, `/work/${c.slug}`])),
+  );
+
+export const caseStudyJsonLd = (study) =>
+  graph(breadcrumb([["Work", "/work"], [study.name, `/work/${study.slug}`]]), {
+    "@type": "CreativeWork",
+    "@id": `${abs(`/work/${study.slug}`)}#work`,
+    name: study.name,
+    headline: study.seo.title,
+    description: study.seo.description,
+    url: abs(`/work/${study.slug}`),
+    image: study.images.map((image) => abs(image.src)),
+    keywords: study.tags.join(", "),
+    creator: PERSON,
+    ...(study.liveUrl ? { sameAs: study.liveUrl } : {}),
+  });
+
+/** On every page: who Lespa is, the studio and the site. Other pages refer to these by @id. */
+export function siteJsonLd() {
   const person = {
     "@type": "Person",
     "@id": `${siteUrl}/#person`,
@@ -42,7 +151,7 @@ export function buildJsonLd() {
       "Graphic Designer",
       "Software Engineer",
       "Brand Identity Designer",
-      "Full-Stack Web Developer",
+      "Web Developer",
       "Mobile App Developer",
     ],
     description: about.bio[0]?.body ?? siteDescription,
@@ -101,13 +210,9 @@ export function buildJsonLd() {
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Creative & Engineering Services",
-      itemListElement: whatIDo.cards.map((card) => ({
+      itemListElement: services.map((service) => ({
         "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: card.label,
-          description: card.body,
-        },
+        itemOffered: serviceNode(service),
       })),
     },
   };
@@ -123,6 +228,11 @@ export function buildJsonLd() {
     publisher: { "@id": `${siteUrl}/#person` },
   };
 
+  return graph(person, organization, website);
+}
+
+/** Home page only. */
+export function homeJsonLd() {
   const profilePage = {
     "@type": "ProfilePage",
     "@id": `${siteUrl}/#profile`,
@@ -131,46 +241,9 @@ export function buildJsonLd() {
     isPartOf: { "@id": `${siteUrl}/#website` },
     about: { "@id": `${siteUrl}/#person` },
     mainEntity: { "@id": `${siteUrl}/#person` },
-    breadcrumb: { "@id": `${siteUrl}/#breadcrumb` },
   };
 
-  const breadcrumbs = {
-    "@type": "BreadcrumbList",
-    "@id": `${siteUrl}/#breadcrumb`,
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "Home",
-        item: siteUrl,
-      },
-      ...nav.map((item, idx) => ({
-        "@type": "ListItem",
-        position: idx + 2,
-        name: item.label,
-        item: `${siteUrl}/${item.href}`,
-      })),
-    ],
-  };
-
-  const work = {
-    "@type": "ItemList",
-    "@id": `${siteUrl}/#work`,
-    name: "Selected Work",
-    itemListElement: projects.map((project, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      item: {
-        "@type": "CreativeWork",
-        name: project.name,
-        description: project.subtext,
-        keywords: project.tags.join(", "),
-        creator: { "@id": `${siteUrl}/#person` },
-        image: `${siteUrl}${project.image}`,
-        ...(project.liveUrl ? { url: project.liveUrl } : {}),
-      },
-    })),
-  };
+  const work = itemList("Selected work", caseStudies.map((c) => [c.name, `/work/${c.slug}`]));
 
   // Lexa for Lespa: the AI assistant that answers questions about Lespa's work.
   const assistant = {
@@ -187,8 +260,5 @@ export function buildJsonLd() {
     publisher: { "@id": `${siteUrl}/#person` },
   };
 
-  return {
-    "@context": "https://schema.org",
-    "@graph": [person, organization, website, profilePage, breadcrumbs, work, assistant],
-  };
+  return graph(profilePage, work, assistant);
 }

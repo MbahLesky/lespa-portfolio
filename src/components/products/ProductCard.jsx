@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { ChevronDown, Download } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, ChevronDown, Download } from "lucide-react";
 
 const dateFormat = new Intl.DateTimeFormat("en-GB", {
   day: "numeric",
@@ -21,16 +22,6 @@ const androidSteps = [
  */
 export function ProductCard({ product }) {
   const { release } = product;
-  const downloads = release.downloads ?? [
-    { platform: product.platform, size: release.size, file: release.file, steps: androidSteps },
-  ];
-  const several = downloads.length > 1;
-  const facts = [
-    ["Latest version", release.version],
-    ["Updated", dateFormat.format(new Date(release.date))],
-    ["Size", downloads.map((d) => (several ? `${d.platform} ${d.size}` : d.size)).join(", ")],
-    ["Requires", product.requires],
-  ];
 
   return (
     <details
@@ -61,74 +52,101 @@ export function ProductCard({ product }) {
       </summary>
 
       <div className="border-t border-border p-5 sm:p-6">
-        <div className="flex flex-wrap gap-4">
-          {downloads.map((d) => (
-            <a key={d.file} href={d.file} download className="btn btn-primary w-full sm:w-auto">
-              <Download className="h-4 w-4" aria-hidden="true" />
-              Download for {d.platform}
-            </a>
-          ))}
-        </div>
-
-        <dl className="mt-6 flex flex-wrap gap-x-10 gap-y-4">
-          {facts.map(([label, value]) => (
-            <div key={label}>
-              <dt className="text-xs text-content-secondary">{label}</dt>
-              <dd className="mt-1 text-sm text-content">{value}</dd>
-            </div>
-          ))}
-        </dl>
-
-        <ul
-          aria-label={`${product.name} screenshots`}
-          tabIndex={0}
-          className="mt-8 flex snap-x gap-4 overflow-x-auto pb-2"
+        <ProductDetails product={product} />
+        <Link
+          href={`/products/${product.slug}`}
+          className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-project hover:underline"
         >
-          {product.screenshots.map((shot) => (
-            <li
-              key={shot.src}
-              className={`shrink-0 snap-start ${shot.width ? "w-72 self-center sm:w-[32rem]" : "w-44 sm:w-56"}`}
-            >
-              <Image
-                src={shot.src}
-                alt={shot.alt}
-                width={shot.width ?? 720}
-                height={shot.height ?? 1520}
-                sizes={shot.width ? "(min-width: 640px) 512px, 288px" : "(min-width: 640px) 224px, 176px"}
-                className="h-auto w-full rounded-xl border border-border"
-              />
-            </li>
-          ))}
-        </ul>
-
-        <div className="mt-8 grid gap-8 md:grid-cols-2">
-          <section>
-            <h3 className="font-heading text-lg font-semibold text-content">About this app</h3>
-            <p className="mt-3 text-sm leading-relaxed text-content-secondary">{product.description}</p>
-            <BulletList items={product.features} />
-          </section>
-          <div className="grid content-start gap-8">
-            <section>
-              <h3 className="font-heading text-lg font-semibold text-content">What&apos;s new</h3>
-              <BulletList items={release.notes} />
-            </section>
-            <section>
-              <h3 className="font-heading text-lg font-semibold text-content">How to install</h3>
-              {downloads.map((d) => (
-                <div key={d.file} className="mt-3">
-                  {several && <h4 className="text-sm font-semibold text-content">{d.platform}</h4>}
-                  <ol className="mt-2 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-content-secondary">
-                    {d.steps.map((step) => (
-                      <li key={step}>{step}</li>
-                    ))}
-                  </ol>
-                </div>
-              ))}
-            </section>
-          </div>
-        </div>
+          Open the {product.name} page <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </Link>
       </div>
     </details>
+  );
+}
+
+/** Download, facts, screenshots, features and install steps. Also the body of /products/[slug]. */
+export function ProductDetails({ product, headingLevel: Heading = "h3" }) {
+  const { release } = product;
+  const downloads = release.downloads ?? [
+    { platform: product.platform, size: release.size, file: release.file, steps: androidSteps },
+  ];
+  const several = downloads.length > 1;
+  const facts = [
+    ["Latest version", release.version],
+    ["Updated", dateFormat.format(new Date(release.date))],
+    ["Size", downloads.map((d) => (several ? `${d.platform} ${d.size}` : d.size)).join(", ")],
+    ["Requires", product.requires],
+  ];
+
+  return (
+    <>
+      <div className="flex flex-wrap gap-4">
+        {downloads.map((d) => (
+          <a key={d.file} href={d.file} download className="btn btn-primary w-full sm:w-auto">
+            <Download className="h-4 w-4" aria-hidden="true" />
+            Download for {d.platform}
+          </a>
+        ))}
+      </div>
+
+      <dl className="mt-6 flex flex-wrap gap-x-10 gap-y-4">
+        {facts.map(([label, value]) => (
+          <div key={label}>
+            <dt className="text-xs text-content-secondary">{label}</dt>
+            <dd className="mt-1 text-sm text-content">{value}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <ul
+        aria-label={`${product.name} screenshots`}
+        tabIndex={0}
+        className="mt-8 flex snap-x gap-4 overflow-x-auto pb-2"
+      >
+        {product.screenshots.map((shot) => (
+          <li
+            key={shot.src}
+            className={`shrink-0 snap-start ${shot.width ? "w-72 self-center sm:w-[32rem]" : "w-44 sm:w-56"}`}
+          >
+            <Image
+              src={shot.src}
+              alt={shot.alt}
+              width={shot.width ?? 720}
+              height={shot.height ?? 1520}
+              sizes={shot.width ? "(min-width: 640px) 512px, 288px" : "(min-width: 640px) 224px, 176px"}
+              className="h-auto w-full rounded-xl border border-border"
+            />
+          </li>
+        ))}
+      </ul>
+
+      <div className="mt-8 grid gap-8 md:grid-cols-2">
+        <section>
+          <Heading className="font-heading text-lg font-semibold text-content">About this app</Heading>
+          <p className="mt-3 text-sm leading-relaxed text-content-secondary">{product.description}</p>
+          <BulletList items={product.features} />
+        </section>
+        <div className="grid content-start gap-8">
+          <section>
+            <Heading className="font-heading text-lg font-semibold text-content">What&apos;s new</Heading>
+            <BulletList items={release.notes} />
+          </section>
+          <section>
+            <Heading className="font-heading text-lg font-semibold text-content">How to install</Heading>
+            {downloads.map((d) => (
+              <div key={d.file} className="mt-3">
+                {several && <p className="text-sm font-semibold text-content">{d.platform}</p>}
+                <ol className="mt-2 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-content-secondary">
+                  {d.steps.map((step) => (
+                    <li key={step}>{step}</li>
+                  ))}
+                </ol>
+              </div>
+            ))}
+          </section>
+        </div>
+      </div>
+    </>
   );
 }
 
