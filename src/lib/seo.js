@@ -78,7 +78,7 @@ export const productsJsonLd = () =>
 
 export const productJsonLd = (product) =>
   graph(breadcrumb([["Products", "/products"], [product.name, `/products/${product.slug}`]]), {
-    "@type": "MobileApplication",
+    "@type": "SoftwareApplication",
     "@id": `${abs(`/products/${product.slug}`)}#app`,
     name: product.name,
     description: product.description,
@@ -89,8 +89,10 @@ export const productJsonLd = (product) =>
     operatingSystem: product.requires,
     softwareVersion: product.release.version,
     dateModified: product.release.date,
-    fileSize: product.release.size,
-    downloadUrl: abs(product.release.file),
+    // An app with several downloads has no single size or file to state.
+    ...(product.release.file
+      ? { fileSize: product.release.size, downloadUrl: abs(product.release.file) }
+      : { downloadUrl: product.release.downloads.map((d) => abs(d.file)) }),
     featureList: product.features,
     offers: { "@type": "Offer", price: 0, priceCurrency: "XAF" },
     author: PERSON,

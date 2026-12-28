@@ -8,6 +8,9 @@
  * To add an app, add an entry and put its icon and screenshots in
  * /public/products/<slug>/. It gets its own page at /products/<slug> and a place
  * in the sitemap. `heading` and `seo` hold the phrases people search for.
+ *
+ * An app with more than one file to download lists them in `release.downloads`
+ * instead of `release.file`, each with its own size and install steps.
  */
 export const products = [
   {
@@ -185,6 +188,67 @@ export const products = [
       size: "74 MB",
       file: "/products/quoteify/quoteify-1.0.0.apk",
       notes: ["First public release"],
+    },
+  },
+  {
+    slug: "phone-webcam",
+    name: "Phone Webcam",
+    heading: "Use your phone as a webcam for your PC",
+    seo: {
+      title: "Phone Webcam: Use Android as a PC Webcam",
+      description:
+        "Free app that turns your Android phone into a webcam for Windows 10 and 11 over Wi-Fi. No account. Front or back camera in 720p or 1080p.",
+    },
+    category: "Webcam",
+    platform: "Windows and Android",
+    // schema.org category, read by search engines only.
+    appCategory: "MultimediaApplication",
+    tagline: "Use your phone's camera as the webcam on your computer.",
+    description:
+      "Phone Webcam sends the picture from your phone to your computer over Wi-Fi. Your computer then has a camera called Phone Camera that you can pick in your video app. You need both downloads: one for the computer, one for the phone.",
+    features: [
+      "Scan a code to connect, and it remembers your computer",
+      "Front or back camera, in 720p or 1080p",
+      "Video goes straight from phone to computer, with no account",
+      "Shows a waiting screen in your call if the phone disconnects",
+      "Video only, so keep using your computer's microphone",
+    ],
+    icon: "/products/phone-webcam/icon.webp",
+    // From the red light in the app icon.
+    accentVar: "--project-phone-webcam",
+    screenshots: [
+      { src: "/products/phone-webcam/connect.webp", alt: "The Android app's first screen, with a button to scan the code on the computer." },
+      { src: "/products/phone-webcam/live.webp", alt: "The Android app sending video, with buttons to switch camera, fill the frame, change quality and stop." },
+      { src: "/products/phone-webcam/windows.webp", alt: "The Windows app showing the code to scan with the phone.", width: 1880, height: 1360 },
+    ],
+    requires: "Windows 10 or 11 (64-bit) and Android 7.0 or newer",
+    release: {
+      version: "1.1.0",
+      date: "2026-12-28",
+      downloads: [
+        {
+          platform: "Windows",
+          size: "3.3 MB",
+          file: "/products/phone-webcam/phone-webcam-1.1.0-setup.exe",
+          steps: [
+            "Download the file on your computer and open it.",
+            "If Windows shows a warning, choose More info, then Run anyway. The app isn't signed with a paid certificate.",
+            "Open Phone Webcam. It shows a code for your phone to scan.",
+          ],
+        },
+        {
+          platform: "Android",
+          size: "0.3 MB",
+          file: "/products/phone-webcam/phone-webcam-1.1.0.apk",
+          steps: [
+            "Download the file on your Android phone and open it.",
+            "If Android asks, allow your browser to install apps, then tap Install.",
+            "Open the app on the same Wi-Fi as your computer and scan the code.",
+            "In your video app on the computer, choose Phone Camera.",
+          ],
+        },
+      ],
+      notes: ["First release"],
     },
   },
 ];

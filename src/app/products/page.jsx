@@ -22,7 +22,7 @@ export default function ProductsPage() {
             Products
           </h1>
           <p className="mt-4 max-w-reading text-content-secondary">
-            Free Android apps I design and build. Open one to see it and download it.
+            Free apps I design and build. Open one to see it and download it.
           </p>
           <div className="mt-12 grid gap-6">
             {products.map((product) => (
