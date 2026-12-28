@@ -23,7 +23,7 @@ export default function sitemap() {
     entry("/products"),
     ...products.map((product) =>
       entry(`/products/${product.slug}`, {
-        lastModified: product.release.date,
+        lastModified: product.release?.date,
         images: images([product.icon, ...product.screenshots.map((shot) => shot.src)]),
       }),
     ),

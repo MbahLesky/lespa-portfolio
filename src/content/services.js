@@ -129,7 +129,7 @@ export const services = [
       },
     ],
     work: ["monilog"],
-    products: ["moniilog", "zivybb", "contact-daily", "quoteify"],
+    products: ["moniilog", "zivybb", "contact-daily", "quoteify", "njangi-hub"],
     questions: [
       {
         q: "Do you build for both Android and iPhone?",
