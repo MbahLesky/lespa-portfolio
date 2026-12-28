@@ -251,6 +251,47 @@ export const products = [
       notes: ["First release"],
     },
   },
+  {
+    slug: "dg-contact",
+    name: "DG-Contact",
+    heading: "QR contact card app for Android",
+    seo: {
+      title: "DG-Contact: QR Contact Card App for Android",
+      description:
+        "Free contact card app for Android. Share your details with a QR code, or print them as cards in three designs. Works offline, with no account.",
+    },
+    category: "Contact cards",
+    platform: "Android",
+    // schema.org category, read by search engines only.
+    appCategory: "BusinessApplication",
+    tagline: "Your contact card as a QR code, and on paper.",
+    description:
+      "Enter your details once and DG-Contact turns them into a QR code that other phones can scan to save your contact. Pick one of three card designs and print it, with your photo and name on the front and your details and QR code on the back. This is an early version: scanning other people's codes comes next.",
+    features: [
+      "A QR code with your phone numbers, email, website and social links",
+      "Three card designs, each with a front and a back",
+      "Print 10 cards on an A4 sheet, with cutting marks",
+      "A PDF to send to a print shop",
+      "No account, and your details stay on your phone",
+      "English and French",
+    ],
+    icon: "/products/dg-contact/icon.webp",
+    // The gold (dark theme) and navy (light theme) from the app icon.
+    accentVar: "--project-dg-contact",
+    screenshots: [
+      { src: "/products/dg-contact/designs.webp", alt: "DG-Contact's Card design screen with three designs to pick from and the front and back of the card." },
+      { src: "/products/dg-contact/my-card.webp", alt: "DG-Contact's My card screen with a photo, a name and a QR code to scan." },
+      { src: "/products/dg-contact/print.webp", alt: "The back of a yellow card, with buttons to print 10 cards on A4 or make a PDF for a print shop." },
+    ],
+    requires: "Android 7.0 or newer",
+    release: {
+      version: "0.9.0",
+      date: "2026-12-28",
+      size: "34 MB",
+      file: "/products/dg-contact/dg-contact-0.9.0.apk",
+      notes: ["First public version"],
+    },
+  },
 ];
 
 export const getProduct = (slug) => products.find((product) => product.slug === slug) || null;
