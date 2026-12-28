@@ -16,7 +16,7 @@ const dateFormat = new Intl.DateTimeFormat("en-GB", {
 export function ProductCard({ product }) {
   const { release } = product;
   const facts = [
-    ["Version", release.version],
+    ["Latest version", release.version],
     ["Updated", dateFormat.format(new Date(release.date))],
     ["Size", release.size],
     ["Requires", product.requires],
@@ -41,6 +41,7 @@ export function ProductCard({ product }) {
           <p className="mt-1 text-sm text-project">
             {product.category} · {product.platform}
           </p>
+          <p className="mt-1 text-sm text-content">Latest version {release.version}</p>
           <p className="mt-2 text-sm leading-relaxed text-content-secondary">{product.tagline}</p>
         </div>
         <ChevronDown
