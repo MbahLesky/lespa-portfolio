@@ -2,8 +2,8 @@ import { siteUrl } from "@/lib/site";
 
 export default function robots() {
   return {
-    // The form endpoint has nothing to index.
-    rules: { userAgent: "*", allow: "/", disallow: ["/api/"] },
+    // Nothing to index: the form endpoint, and links that lead to an app file.
+    rules: { userAgent: "*", allow: "/", disallow: ["/api/", "/download/"] },
     sitemap: `${siteUrl}/sitemap.xml`,
     host: siteUrl,
   };
