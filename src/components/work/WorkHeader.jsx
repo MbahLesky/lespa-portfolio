@@ -1,12 +1,20 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { MobileMenu } from "@/components/layout/MobileMenu";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
+
+const LINKS = [
+  { label: "All work", href: "/work" },
+  { label: "Products", href: "/products" },
+  { label: "Services", href: "/services" },
+  { label: "Downloads", href: "/work#downloads" },
+];
 
 /**
  * Header for the /work, /products and /services pages. The home page header is anchor-based (#work,
  * #contact…), which would go nowhere here, so this one links back to the home
- * page sections by full path.
+ * page sections by full path. Below md the links move into the menu button.
  */
 export function WorkHeader() {
   return (
@@ -21,31 +29,21 @@ export function WorkHeader() {
             className="h-10 w-auto"
           />
         </Link>
-        <nav aria-label="Pages" className="flex items-center gap-3 md:gap-8">
-          <Link
-            href="/work"
-            className="hidden text-sm text-content-secondary transition-colors duration-fast hover:text-accent sm:inline"
-          >
-            All work
-          </Link>
-          <Link
-            href="/products"
-            className="text-sm text-content-secondary transition-colors duration-fast hover:text-accent"
-          >
-            Products
-          </Link>
-          <Link
-            href="/services"
-            className="hidden text-sm text-content-secondary transition-colors duration-fast hover:text-accent sm:inline"
-          >
-            Services
-          </Link>
-          <Link
-            href="/work#downloads"
-            className="hidden text-sm text-content-secondary transition-colors duration-fast hover:text-accent md:inline"
-          >
-            Downloads
-          </Link>
+        <div className="flex items-center gap-2 sm:gap-3 md:gap-8">
+          <nav aria-label="Pages" className="hidden md:block">
+            <ul className="flex items-center gap-8">
+              {LINKS.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="text-sm text-content-secondary transition-colors duration-fast hover:text-accent"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
           <ThemeToggle />
           <Link
             href="/#contact"
@@ -53,7 +51,12 @@ export function WorkHeader() {
           >
             Start a project
           </Link>
-        </nav>
+          <MobileMenu
+            links={[{ label: "Home", href: "/" }, ...LINKS]}
+            contactHref="/#contact"
+            className="md:hidden"
+          />
+        </div>
       </div>
     </header>
   );

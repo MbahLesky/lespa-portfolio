@@ -5,6 +5,7 @@ import { motion, useScroll, useSpring } from "framer-motion";
 import { Sparkles } from "lucide-react";
 
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { MobileMenu } from "@/components/layout/MobileMenu";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { openLexa } from "@/lib/lexa";
 
@@ -12,8 +13,8 @@ import { openLexa } from "@/lib/lexa";
  * Home page header (2026 refresh).
  *
  * Wordmark left, four section links in the body font, then the two actions the
- * hero also offers: Ask Lexa and Start a project. Below lg the links are
- * dropped (every section is a scroll away) and the actions stay.
+ * hero also offers: Ask Lexa and Start a project. Below lg the links
+ * move into the menu button's panel and the actions stay.
  *
  * The thin progress line under it is the one piece of the old header kept: it
  * is quiet, and it tells a reader how long the page is.
@@ -70,9 +71,10 @@ export function SiteHeader() {
             <Sparkles className="h-4 w-4 text-accent" aria-hidden="true" />
             Ask Lexa
           </button>
-          <a href="#contact" className="btn btn-primary px-4 py-2 text-sm">
+          <a href="#contact" className="btn btn-primary hidden whitespace-nowrap px-4 py-2 text-sm min-[360px]:inline-flex">
             Start a project
           </a>
+          <MobileMenu links={LINKS} contactHref="#contact" className="lg:hidden" />
         </div>
       </div>
 
