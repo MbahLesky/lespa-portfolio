@@ -1,27 +1,25 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Download } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 
 import { CornerFrame } from "@/components/brand/CornerFrame";
 import { Eyebrow } from "@/components/brand/Eyebrow";
 import { workRefresh } from "@/content/copy";
 import { projects as fallbackProjects } from "@/content/projects";
-import { CATEGORIES, caseStudies } from "@/content/caseStudies";
-import { urlForImage } from "@/sanity/image";
+import { caseStudies } from "@/content/caseStudies";
 
 /**
- * Selected Work — one featured case study, then every other project, filterable
- * by category (2026 refresh: the first case study is the flagship).
+ * Selected Work: one featured case study and three more, one for each kind of
+ * work. `workRefresh.picks` chooses them; every project is on /work.
  *
  * The list and the images come from the case studies (src/content/caseStudies.js),
  * so each card shows that project's best case-study image and links to its page.
  * Copy (subtext, tags, live link) still comes from Sanity when a Sanity project
  * has the same slug, then from the fallback in src/content/projects.js, then from
- * the case study summary. A Sanity project with no case study is added at the end
- * with its own cover image.
+ * the case study summary.
  */
 function buildItems(sanityProjects) {
   const sanity = sanityProjects && sanityProjects.length > 0 ? sanityProjects : [];
@@ -29,7 +27,7 @@ function buildItems(sanityProjects) {
   const fromSanity = bySlug(sanity);
   const fromFallback = bySlug(fallbackProjects);
 
-  const items = caseStudies.map((study) => {
+  return caseStudies.map((study) => {
     const copy = fromSanity[study.slug] || fromFallback[study.slug] || {};
     return {
       slug: study.slug,
@@ -43,45 +41,13 @@ function buildItems(sanityProjects) {
       imageAlt: study.images[0]?.alt || study.name,
       hoverImage: study.thumbHover,
       href: `/work/${study.slug}`,
-      hasDownload: Boolean(study.download),
     };
   });
-
-  const known = new Set(items.map((i) => i.slug));
-  for (const proj of sanity) {
-    if (!proj.slug || known.has(proj.slug)) continue;
-    items.push({
-      slug: proj.slug,
-      name: proj.name,
-      category: "Brand Identity",
-      accentVar: proj.accentVar,
-      tags: proj.tags || [],
-      subtext: proj.subtext,
-      liveUrl: proj.liveUrl,
-      image: proj.coverImage
-        ? urlForImage(proj.coverImage)?.width(1200).height(900).fit("crop").url()
-        : proj.image,
-      imageAlt: proj.coverImage?.alt || proj.imageAlt || proj.name,
-      href: proj.liveUrl || null,
-    });
-  }
-  return items;
 }
 
 export function SelectedWork({ projects: sanityProjects }) {
-  const [filter, setFilter] = useState("All");
   const items = useMemo(() => buildItems(sanityProjects), [sanityProjects]);
-  const [featured, ...rest] = items;
-
-  const counts = useMemo(() => {
-    const c = { All: items.length };
-    for (const cat of CATEGORIES) c[cat] = items.filter((i) => i.category === cat).length;
-    return c;
-  }, [items]);
-
-  const matches = (item) => filter === "All" || item.category === filter;
-  const visible = rest.filter(matches);
-  const showFeatured = featured && matches(featured);
+  const [featured, ...rest] = workRefresh.picks.map((slug) => items.find((item) => item.slug === slug)).filter(Boolean);
 
   return (
     <section id="work" className="py-20 md:py-28">
@@ -92,48 +58,25 @@ export function SelectedWork({ projects: sanityProjects }) {
         </h2>
         <p className="mt-4 max-w-reading text-content-secondary">{workRefresh.body}</p>
 
-        <div role="tablist" aria-label="Filter projects by category" className="mt-8 flex flex-wrap gap-2">
-          {["All", ...CATEGORIES].map((cat) => {
-            const active = filter === cat;
-            return (
-              <button
-                key={cat}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => setFilter(cat)}
-                className={`rounded-full border px-4 py-2 text-sm transition-colors duration-fast ${
-                  active
-                    ? "border-action bg-action text-action-fg"
-                    : "border-border-strong text-content-secondary hover:border-accent hover:text-content"
-                }`}
-              >
-                {cat}
-                <span className={`ml-2 ${active ? "opacity-70" : "opacity-60"}`}>{counts[cat]}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        {showFeatured ? <FeaturedCard project={featured} /> : null}
+        {featured ? <FeaturedCard project={featured} /> : null}
 
         <div className="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-          {visible.map((project) => (
+          {rest.map((project) => (
             <ProjectCard key={project.slug} project={project} />
           ))}
         </div>
 
         <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm">
           <Link href="/work" className="inline-flex items-center gap-2 font-semibold text-accent hover:underline">
-            <span>All case studies</span>
+            <span>See all {items.length} projects</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
           <Link
-            href="/work#downloads"
+            href="/products"
             className="inline-flex items-center gap-2 text-content-secondary hover:text-accent hover:underline"
           >
-            <Download className="h-4 w-4" aria-hidden="true" />
-            <span>Download high-quality images</span>
+            <span>Try the apps I&apos;ve built</span>
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
       </div>

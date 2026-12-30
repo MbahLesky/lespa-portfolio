@@ -16,8 +16,8 @@ export function SiteFooter() {
 
   return (
     <footer className="relative z-10 border-t border-border">
-      <div className="mx-auto grid w-full max-w-content gap-12 px-6 py-16 md:px-8 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
-        <div className="flex flex-col gap-4">
+      <div className="mx-auto grid w-full max-w-content grid-cols-2 gap-12 px-6 py-16 md:px-8 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+        <div className="col-span-2 flex flex-col gap-4 lg:col-span-1">
           <Image src="/global_assets/lespa_wordmark_green_dark.svg" alt="Lespa" width={80} height={60} className="h-9 w-auto self-start" />
           <p className="max-w-xs text-sm leading-relaxed text-content-secondary">{footerRefresh.tagline}</p>
         </div>

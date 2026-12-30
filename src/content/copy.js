@@ -392,7 +392,7 @@ export const introRefresh = {
 };
 
 export const servicesRefresh = {
-  eyebrow: "03 · Services",
+  eyebrow: "02 · Services",
   heading: "What I do",
   aside: "Each service can stand alone, or I can take your project from the first logo sketch to the app in the store.",
   cards: [
@@ -426,20 +426,22 @@ export const servicesRefresh = {
 };
 
 export const workRefresh = {
-  eyebrow: "02 · Work",
+  eyebrow: "01 · Work",
   heading: "Selected work",
   body: "Brands, websites and apps, designed and built for businesses in Cameroon and beyond.",
   featuredLabel: "Featured case study",
+  /** The case studies on the home page, by slug. The first is the wide one. */
+  picks: ["monilog", "diwa", "pikamgo", "ronixe"],
 };
 
 export const processRefresh = {
-  eyebrow: "04 · Process",
+  eyebrow: "03 · Process",
   heading: "Five steps, no shortcuts",
-  aside: "Pick a step to read it. Each one gets its own time, because that is how it comes out right.",
+  aside: "Each one gets its own time, because that is how it comes out right.",
 };
 
 export const aboutRefresh = {
-  eyebrow: "05 · About",
+  eyebrow: "04 · About",
   heading: "I'm Mbah Lesky. You can call me Lespa.",
   body: "A graphic designer and software engineer based in Bamenda, Cameroon. I taught myself all of it. No mentor, no bootcamp, just building things, breaking them and building again, until design and development stopped feeling like two jobs and became one.",
   stats: [
@@ -473,7 +475,7 @@ export const lexaRefresh = {
 };
 
 export const contactRefresh = {
-  eyebrow: "06 · Contact",
+  eyebrow: "05 · Contact",
   heading: "Let's build something that lasts.",
   body: "Have something to design or build? Tell me about it. I read every message myself.",
   availability: {

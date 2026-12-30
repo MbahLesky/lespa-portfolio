@@ -5,7 +5,7 @@ import { Eyebrow } from "@/components/brand/Eyebrow";
 import { LexaButton } from "@/components/brand/LexaButton";
 import { lexaRefresh } from "@/content/copy";
 
-/** Meet Lexa (2026 refresh): the assistant, introduced with a sample exchange. */
+/** Meet Lexa (2026 refresh): the assistant, introduced with a sample exchange (not on phones). */
 export function LexaStrip() {
   const { sample } = lexaRefresh;
   return (
@@ -23,7 +23,7 @@ export function LexaStrip() {
           </LexaButton>
         </div>
 
-        <figure className="rounded-xl bg-surface p-6" aria-label="A sample question to Lexa">
+        <figure className="hidden rounded-xl bg-surface p-6 sm:block" aria-label="A sample question to Lexa">
           <div className="flex items-center gap-3 border-b border-border pb-4">
             <Image src="/global_assets/lexa_icon.png" alt="" width={40} height={40} className="rounded-md" />
             <div className="flex flex-col">

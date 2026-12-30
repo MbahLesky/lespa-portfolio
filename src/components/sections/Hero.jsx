@@ -59,14 +59,14 @@ export function Hero({ content }) {
             </ul>
 
             <div className="mt-10 flex flex-wrap items-center gap-3">
-              <a href={primary.href} className="btn btn-primary px-7 py-4 text-base">
+              <a href={primary.href} className="btn btn-primary px-5 py-4 text-base sm:px-7">
                 {primary.label}
               </a>
               <a
                 href={secondary.href}
                 target="_blank"
                 rel="noreferrer"
-                className="btn btn-secondary px-7 py-4 text-base"
+                className="btn btn-secondary px-5 py-4 text-base sm:px-7"
               >
                 {secondary.label}
               </a>

@@ -13,5 +13,5 @@ export const contactSchema = z.object({
   message: z
     .string()
     .trim()
-    .min(20, "Tell me a little more — at least 20 characters."),
+    .min(10, "Tell me a little more, at least 10 characters."),
 });

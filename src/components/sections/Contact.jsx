@@ -3,12 +3,11 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ArrowUpRight, Sparkles } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 import { Eyebrow } from "@/components/brand/Eyebrow";
 import { contact, contactRefresh, links } from "@/content/copy";
 import { contactSchema } from "@/lib/contact-schema";
-import { openLexa } from "@/lib/lexa";
 
 const field =
   "mt-2 w-full rounded-md border border-border-strong bg-background px-4 py-3 text-sm text-content placeholder:text-content-secondary outline-none transition-colors focus:border-accent";
@@ -98,19 +97,6 @@ export function Contact({ content }) {
                 </a>
               </li>
             ))}
-            <li>
-              <button
-                type="button"
-                onClick={openLexa}
-                className="group flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition-colors hover:bg-raised"
-              >
-                <span className="flex flex-col">
-                  <span className="text-sm text-content-secondary">{contactRefresh.lexa.label}</span>
-                  <span className="font-semibold text-content">{contactRefresh.lexa.value}</span>
-                </span>
-                <Sparkles className="h-4 w-4 text-accent" aria-hidden="true" />
-              </button>
-            </li>
           </ul>
           <p className="mt-6 text-sm text-content-secondary">{contactRefresh.location}</p>
         </div>
