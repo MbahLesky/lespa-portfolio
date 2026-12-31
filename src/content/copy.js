@@ -376,6 +376,14 @@ export const heroRefresh = {
   },
 };
 
+/** The four facts in About. "{count}" is filled from the case studies. */
+export const proof = [
+  { value: "Since 2019", label: "building for the web" },
+  { value: "{count} brands", label: "in the portfolio" },
+  { value: "Design + code", label: "one person, start to finish" },
+  { value: "By hand", label: "no templates, no AI logos" },
+];
+
 export const introRefresh = {
   eyebrow: "01 · Intro",
   heading: "Design and code, as one job.",
@@ -434,11 +442,6 @@ export const aboutRefresh = {
   eyebrow: "04 · About",
   heading: "I'm Mbah Lesky. You can call me Lespa.",
   body: "A graphic designer and software engineer based in Bamenda, Cameroon. I taught myself all of it. No mentor, no bootcamp, just building things, breaking them and building again, until design and development stopped feeling like two jobs and became one.",
-  stats: [
-    { value: "2019", label: "first websites" },
-    { value: "{count} brands", label: "in the portfolio" },
-    { value: "Teacher", label: "web dev and design" },
-  ],
   timelineHeading: "How I got here",
   timeline: [
     { year: "2019", title: "Building websites", body: "They worked, but I didn't like how they looked, mine or most other people's." },
