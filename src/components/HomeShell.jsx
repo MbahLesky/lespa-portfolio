@@ -13,7 +13,7 @@ import { BackdropField } from "@/components/shared/BackdropField";
 /**
  * The home page (2026 "Calm signal" refresh).
  *
- * 1. Hero and proof strip
+ * 1. Hero
  * 2. Selected work (one featured case study, then three picks)
  * 3. Services
  * 4. Process

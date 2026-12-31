@@ -4,11 +4,12 @@ import { CornerFrame } from "@/components/brand/CornerFrame";
 import { Eyebrow } from "@/components/brand/Eyebrow";
 import { EmphasizedText } from "@/components/shared/EmphasizedText";
 import { about, aboutRefresh } from "@/content/copy";
+import { withCount } from "@/lib/portfolio";
 
 /**
  * About (2026 refresh). The wall of text becomes: a Bone header with the photo,
- * and a short bio; a four-step timeline; What I don't do; then the tools as one
- * quiet line.
+ * a short bio and three stats; a four-step timeline; What I don't do; then the
+ * tools as one quiet line.
  */
 export function About({ content }) {
   const boundaries = content?.aboutBoundariesParagraphs?.length
@@ -38,6 +39,16 @@ export function About({ content }) {
               {aboutRefresh.heading}
             </h2>
             <p className="mt-6 max-w-reading text-lg leading-relaxed text-bone-muted">{aboutRefresh.body}</p>
+            <dl className="mt-10 grid grid-cols-3 gap-4 sm:gap-8">
+              {aboutRefresh.stats.map((stat) => (
+                <div key={stat.label} className="flex flex-col gap-1 border-t-2 border-forest pt-4">
+                  <dt className="order-2 text-sm text-bone-muted">{stat.label}</dt>
+                  <dd className="order-1 font-heading text-xl font-semibold text-bone-text sm:text-3xl">
+                    {withCount(stat.value)}
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </div>
       </div>

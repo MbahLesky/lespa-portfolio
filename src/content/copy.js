@@ -357,7 +357,7 @@ export const links = {
 };
 
 export const heroRefresh = {
-  eyebrow: "Lespa · Bamenda, Cameroon",
+  eyebrow: "I am Lespa",
   /**
    * Readable in three seconds. Only the two words that say who Lespa is,
    * "designer" and "code", take the Leaf accent.
@@ -370,21 +370,11 @@ export const heroRefresh = {
     { text: "." },
   ],
   subtext: "I design your brand, then build the website or app it lives in.",
-  skills: ["Brand identity", "UI/UX design", "Web apps", "Mobile apps"],
   ctas: {
     primary: { label: "Start a project", href: "#contact" },
     secondary: { label: "Chat on WhatsApp", href: links.whatsapp },
   },
-  badge: { name: "Mbah Lesky", role: "Designer and developer" },
 };
-
-/** The proof strip under the hero. `brands` is filled from the project list. */
-export const proof = [
-  { value: "Since 2019", label: "building for the web" },
-  { value: "{count} brands", label: "in the portfolio" },
-  { value: "Design + code", label: "one person, start to finish" },
-  { value: "By hand", label: "no templates, no AI logos" },
-];
 
 export const introRefresh = {
   eyebrow: "01 · Intro",
