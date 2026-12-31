@@ -357,7 +357,6 @@ export const links = {
 };
 
 export const heroRefresh = {
-  eyebrow: "I am Lespa",
   /**
    * Readable in three seconds. Only the two words that say who Lespa is,
    * "designer" and "code", take the Leaf accent.
@@ -440,7 +439,7 @@ export const processRefresh = {
 
 export const aboutRefresh = {
   eyebrow: "04 · About",
-  heading: "I'm Mbah Lesky. You can call me Lespa.",
+  heading: "Hey, I am Lespa 👋",
   body: "A graphic designer and software engineer based in Bamenda, Cameroon. I taught myself all of it. No mentor, no bootcamp, just building things, breaking them and building again, until design and development stopped feeling like two jobs and became one.",
   timelineHeading: "How I got here",
   timeline: [

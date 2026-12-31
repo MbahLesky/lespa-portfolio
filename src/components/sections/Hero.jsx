@@ -1,7 +1,6 @@
 import Image from "next/image";
 
 import { CornerFrame } from "@/components/brand/CornerFrame";
-import { Eyebrow } from "@/components/brand/Eyebrow";
 import { heroRefresh } from "@/content/copy";
 import { urlForImage } from "@/sanity/image";
 
@@ -12,8 +11,8 @@ import { urlForImage } from "@/sanity/image";
  * typewriter and no entrance animation: the headline is on screen at first
  * paint, which is also the page's largest paint.
  *
- * Kept to four things at Lespa's request: a small "I am Lespa", the headline,
- * the subtitle and the buttons, beside an uncaptioned photo.
+ * Kept to three things at Lespa's request: the headline, the subtitle and the
+ * buttons, beside an uncaptioned photo.
  */
 export function Hero({ content }) {
   const subtext = heroRefresh.subtext;
@@ -30,9 +29,7 @@ export function Hero({ content }) {
       <div className="mx-auto w-full max-w-content px-6 md:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16">
           <div className="flex flex-col items-start">
-            <Eyebrow>{heroRefresh.eyebrow}</Eyebrow>
-
-            <h1 className="mt-6 font-heading font-semibold leading-[1.02] tracking-[-0.02em] text-content text-[2.6rem] sm:text-6xl lg:text-[5.25rem]">
+            <h1 className="font-heading font-semibold leading-[1.02] tracking-[-0.02em] text-content text-[2.6rem] sm:text-6xl lg:text-[5.25rem]">
               {heroRefresh.headline.map((part) =>
                 part.accent ? (
                   <span key={part.text} className="text-accent">
