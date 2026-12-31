@@ -226,9 +226,12 @@ Buttons should never feel small or rushed.
 
 ## Pattern System
 A structured SVG pattern is used to introduce subtle depth.  
+The pattern is **Short bends**: small single strokes that bend, then stop. It never forms one continuous line.  
+The tile is 440 × 440px and repeats without a seam. Show it at that size.  
 Files live in:  
-`/public/assets/pattern-light.svg`  
-`/public/assets/pattern-dark.svg`
+`/public/assets/patterns/pattern-light.svg`  
+`/public/assets/patterns/pattern-dark.svg`  
+`/public/assets/patterns/pattern-reveal-light.svg` and `pattern-reveal-dark.svg` (shown around the pointer)
 
 ### Rules
 - Only used on gradient backgrounds

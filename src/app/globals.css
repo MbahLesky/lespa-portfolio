@@ -94,7 +94,7 @@
 
   /* Pattern system — dark variant only in Phase 1, always at 50% opacity */
   --pattern-url: url("/assets/patterns/pattern-dark.svg");
-  --pattern-size: 1052px 1048px;
+  --pattern-size: 440px 440px;
   --pattern-opacity: 0.5;
   --pattern-reveal-url: url("/assets/patterns/pattern-reveal-dark.svg");
 
@@ -365,7 +365,7 @@ textarea {
   }
 
   /**
-   * The brand's Trace pattern (drawn from the logo's strokes), hidden until the
+   * The brand pattern, Short bends (small strokes that bend, then stop), hidden until the
    * pointer passes over it. A radial mask follows the pointer, so the pattern
    * shows only in a soft circle around it, at low opacity. It sits under the
    * content: cards and the Bone bands cover it, the open page shows it.
@@ -377,7 +377,7 @@ textarea {
     pointer-events: none;
     background-image: var(--pattern-reveal-url);
     background-repeat: repeat;
-    background-size: 526px 524px;
+    background-size: var(--pattern-size);
     opacity: calc(0.3 + 0.2 * var(--pointer-intensity, 0));
     --pointer-x: 50vw;
     --pointer-y: 50vh;

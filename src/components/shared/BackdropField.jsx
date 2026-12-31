@@ -17,7 +17,7 @@ import { useReducedMotion } from "@/hooks/useReducedMotion";
  * rate would be wasteful. The easing is a lerp on rAF, so the light trails the
  * cursor rather than snapping to it.
  *
- * A second layer reveals the brand's Trace pattern in a soft circle around the
+ * A second layer reveals the brand's Short bends pattern in a soft circle around the
  * pointer (2026 refresh), driven by the same variables.
  *
  * Absent for touch pointers and for reduced motion.
