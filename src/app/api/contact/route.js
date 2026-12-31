@@ -14,12 +14,18 @@ const emailTemplate = readFileSync(
   "utf-8",
 );
 
+const escapeHtml = (value) =>
+  value.replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`);
+
 /**
  * Replace all `{{key}}` placeholders in the template with the given values.
+ * Values are typed by visitors, so they are escaped: HTML in a message shows as
+ * text instead of running in the email. The replacement is a function so "$&"
+ * in a message stays as typed.
  */
 function renderTemplate(template, data) {
   return Object.entries(data).reduce(
-    (html, [key, value]) => html.replaceAll(`{{${key}}}`, value),
+    (html, [key, value]) => html.replaceAll(`{{${key}}}`, () => escapeHtml(value)),
     template,
   );
 }

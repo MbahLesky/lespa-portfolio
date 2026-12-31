@@ -5,10 +5,10 @@ import { MobileMenu } from "@/components/layout/MobileMenu";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
 
 const LINKS = [
-  { label: "All work", href: "/work" },
+  { label: "Work", href: "/work" },
   { label: "Products", href: "/products" },
   { label: "Services", href: "/services" },
-  { label: "Downloads", href: "/work#downloads" },
+  { label: "About", href: "/#about" },
 ];
 
 /**
