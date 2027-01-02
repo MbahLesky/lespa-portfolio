@@ -94,6 +94,9 @@ export function ProductDetails({ product, headingLevel: Heading = "h3" }) {
               Download for {d.platform}
             </a>
           ))}
+          <Link href={`/products/${product.slug}#feedback`} className="btn btn-secondary w-full sm:w-auto">
+            Rate this app
+          </Link>
         </div>
       ) : (
         <p className="max-w-reading text-content">{status.note}</p>

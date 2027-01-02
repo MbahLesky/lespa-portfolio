@@ -1,12 +1,10 @@
 import Link from "next/link";
 
-import { WorkHeader } from "@/components/work/WorkHeader";
 import { products } from "@/content/products";
 import { dayOf, readDownloads } from "@/lib/download-stats";
 import { appDownloads } from "@/lib/downloads";
 import { sourceLabel } from "@/lib/source";
-import { hasPassword, isSignedIn } from "@/lib/stats-auth";
-import { signInAction, signOutAction } from "./actions";
+import { PrivatePage } from "./PrivatePage";
 
 export const metadata = {
   title: "Downloads",
@@ -34,48 +32,9 @@ const total = (rows) => rows.reduce((sum, row) => sum + row.count, 0);
 export default async function StatsPage({ searchParams }) {
   const query = await searchParams;
   return (
-    <>
-      <WorkHeader />
-      <main id="main" className="relative z-10 min-h-screen bg-gradient-dark-surface pb-28 pt-24 md:pt-28">
-        <div className="mx-auto w-full max-w-content px-6 md:px-8">
-          {(await isSignedIn()) ? <Stats query={query} /> : <SignIn wrong={Boolean(query.wrong)} />}
-        </div>
-      </main>
-    </>
-  );
-}
-
-function SignIn({ wrong }) {
-  return (
-    <div className="max-w-md">
-      <Title>Downloads</Title>
-      {hasPassword() ? (
-        <form action={signInAction} className="mt-8">
-          <label htmlFor="password" className="text-sm text-content">
-            Password
-          </label>
-          <input
-            id="password"
-            name="password"
-            type="password"
-            autoComplete="current-password"
-            required
-            aria-describedby={wrong ? "wrong" : undefined}
-            className="mt-2 block w-full rounded-md border border-border-strong bg-surface px-4 py-3 text-content"
-          />
-          {wrong && (
-            <p id="wrong" role="alert" className="mt-2 text-sm text-content">
-              That password isn&apos;t right. Try again.
-            </p>
-          )}
-          <button type="submit" className="btn btn-primary mt-6">
-            Open stats
-          </button>
-        </form>
-      ) : (
-        <p className="mt-4 text-content-secondary">This page isn&apos;t set up yet.</p>
-      )}
-    </div>
+    <PrivatePage title="Downloads" path="/stats" wrong={Boolean(query.wrong)}>
+      <Stats query={query} />
+    </PrivatePage>
   );
 }
 
@@ -93,15 +52,6 @@ async function Stats({ query }) {
 
   return (
     <>
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <Title>Downloads</Title>
-        <form action={signOutAction}>
-          <button type="submit" className="btn btn-secondary px-4 py-2 text-sm">
-            Sign out
-          </button>
-        </form>
-      </div>
-
       <nav aria-label="Period" className="mt-8 flex flex-wrap gap-2">
         {RANGES.map(([key, label]) => (
           <Link
@@ -207,10 +157,6 @@ function byMonth(rows, today) {
     points.push({ key, label: month.format(at), count: total(rows.filter((row) => row.day.startsWith(key))) });
   }
   return points;
-}
-
-function Title({ children }) {
-  return <h1 className="font-heading text-4xl font-semibold tracking-tight text-content sm:text-5xl">{children}</h1>;
 }
 
 function Panel({ title, wide = false, children }) {

@@ -3,7 +3,7 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
 
 /**
- * The lock on /stats: one password, set as STATS_PASSWORD in Vercel. The cookie
+ * The lock on /stats and the pages under it: one password, set as STATS_PASSWORD in Vercel. The cookie
  * holds an expiry signed with that password, so changing it signs everyone out.
  */
 const COOKIE = "lespa_stats";

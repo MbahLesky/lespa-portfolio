@@ -8,7 +8,8 @@ export async function signInAction(formData) {
   const ok = await signIn(String(formData.get("password") ?? "").trim());
   // Slows down anyone guessing.
   if (!ok) await new Promise((resolve) => setTimeout(resolve, 1500));
-  redirect(ok ? "/stats" : "/stats?wrong=1");
+  const path = formData.get("path") === "/stats/feedback" ? "/stats/feedback" : "/stats";
+  redirect(ok ? path : `${path}?wrong=1`);
 }
 
 export async function signOutAction() {
