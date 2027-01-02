@@ -1,4 +1,5 @@
 import { caseStudies } from "@/content/caseStudies";
+import { getPolicy, policySlugs } from "@/content/privacy";
 import { products } from "@/content/products";
 import { services } from "@/content/services";
 import { siteUrl } from "@/lib/site";
@@ -27,5 +28,6 @@ export default function sitemap() {
         images: images([product.icon, ...product.screenshots.map((shot) => shot.src)]),
       }),
     ),
+    ...policySlugs.map((slug) => entry(`/products/${slug}/privacy`, { lastModified: getPolicy(slug).updated })),
   ];
 }

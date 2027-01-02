@@ -6,6 +6,7 @@ import { ProductDetails } from "@/components/products/ProductCard";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { LinkList } from "@/components/shared/LinkList";
 import { WorkHeader } from "@/components/work/WorkHeader";
+import { getPolicy } from "@/content/privacy";
 import { getProduct, products } from "@/content/products";
 import { servicesForProduct } from "@/content/services";
 import { pageMetadata, productJsonLd, shareImage } from "@/lib/seo";
@@ -56,6 +57,15 @@ export default async function ProductPage({ params }) {
           </div>
 
           <ProductDetails product={product} headingLevel="h2" />
+
+          {getPolicy(product.slug) && (
+            <Link
+              href={`/products/${product.slug}/privacy`}
+              className="mt-8 inline-block text-sm text-content-secondary underline underline-offset-4 hover:text-project"
+            >
+              Privacy policy
+            </Link>
+          )}
 
           <LinkList
             heading="More apps by Lespa"
