@@ -93,6 +93,16 @@ password in `STATS_PASSWORD`; until that is set, nobody can open it. The counts
 live in Sanity as `downloadCount` documents and need `SANITY_API_WRITE_TOKEN`.
 They hold no names, IP addresses or visitor ids. Preview sites count separately.
 
+## App feedback
+
+Each app's page has a form for a star rating and a comment. Send people to
+`/products/<app>#feedback`. Every entry is emailed to `CONTACT_TO_EMAIL` and kept
+in Sanity as an `appFeedback` document, which needs `SANITY_API_WRITE_TOKEN`.
+
+Nothing shows on the site until it is published at `/stats/feedback`, which opens
+with the `/stats` password. Entries the sender marked private can't be published,
+and the contact they leave is never shown. Preview sites keep theirs separately.
+
 ## SEO
 
 Every product, service and case study has its own page, so each can rank for its

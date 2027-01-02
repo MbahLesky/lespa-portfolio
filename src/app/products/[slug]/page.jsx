@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { Feedback } from "@/components/products/Feedback";
 import { ProductDetails } from "@/components/products/ProductCard";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { LinkList } from "@/components/shared/LinkList";
@@ -11,8 +12,8 @@ import { getProduct, products } from "@/content/products";
 import { servicesForProduct } from "@/content/services";
 import { pageMetadata, productJsonLd, shareImage } from "@/lib/seo";
 
-export const dynamicParams = false;
-
+// Don't set dynamicParams to false here: publishing feedback refreshes these pages
+// with revalidatePath, and Next would then answer 404 for them.
 export function generateStaticParams() {
   return products.map((product) => ({ slug: product.slug }));
 }
@@ -66,6 +67,8 @@ export default async function ProductPage({ params }) {
               Privacy policy
             </Link>
           )}
+
+          <Feedback product={product} />
 
           <LinkList
             heading="More apps by Lespa"
